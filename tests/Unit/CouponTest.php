@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use App\Models\Coupon;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class CouponTest extends TestCase
 {
