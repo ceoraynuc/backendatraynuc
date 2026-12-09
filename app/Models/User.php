@@ -2,31 +2,122 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    public const ROLES = ['admin' => 'Admin', 'editor' => 'Content editor', 'student' => 'Student'];
+
+    protected $fillable = ['name', 'email', 'password', 'phone', 'city', 'class_level', 'target_universities', 'avatar_path'];
+
+    protected $hidden = ['password', 'remember_token', 'google_id'];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'target_universities' => 'array',
+            'last_active_on' => 'date',
+            'is_banned' => 'boolean',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isEditor(): bool
+    {
+        return $this->role === 'editor';
+    }
+
+    public function isStaff(): bool
+    {
+        return in_array($this->role, ['admin', 'editor'], true);
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->isStaff() && ! $this->is_banned;
+    }
+
+    public function attempts(): HasMany
+    {
+        return $this->hasMany(Attempt::class);
+    }
+
+    public function topicStats(): HasMany
+    {
+        return $this->hasMany(UserTopicStat::class);
+    }
+
+    public function bookmarks(): HasMany
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function aiUsage(): HasMany
+    {
+        return $this->hasMany(AiUsageLog::class);
+    }
+
+    public function activeSubscription(): ?Subscription
+    {
+        return $this->subscriptions()
+            ->with('plan')
+            ->where('status', 'active')
+            ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()))
+            ->latest('ends_at')
+            ->first();
+    }
+
+    /** The plan currently in force: an active paid subscription or the default free plan. */
+    public function currentPlan(): ?Plan
+    {
+        return $this->activeSubscription()?->plan ?? Plan::free();
+    }
+
+    public function isPro(): bool
+    {
+        $plan = $this->currentPlan();
+
+        return $plan !== null && ! $plan->is_default;
+    }
+
+    /** Update the daily streak when the student does any learning activity. */
+    public function touchStreak(): void
+    {
+        $today = now()->startOfDay();
+        $last = $this->last_active_on;
+        if ($last && $last->equalTo($today)) {
+            return;
+        }
+        $this->current_streak = ($last && $last->equalTo($today->copy()->subDay())) ? $this->current_streak + 1 : 1;
+        $this->longest_streak = max($this->longest_streak, $this->current_streak);
+        $this->last_active_on = $today;
+        $this->save();
     }
 }
