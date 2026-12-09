@@ -278,7 +278,7 @@ paths:
         - { name: status, in: query, schema: { type: string, enum: [upcoming, live, finished] } }
       responses: { '200': { description: OK } }
   /events/{slug}:
-    get: { tags: [Events], security: [], summary: Event detail (+ my registration), parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: OK } } }
+    get: { tags: [Events], security: [], summary: 'Event detail (+ my registration). replay_mock {slug,title,duration_minutes} is set only after the event has finished, to replay the paper via /mocks/{slug}/start', parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: OK } } }
   /events/{slug}/leaderboard:
     get: { tags: [Events], security: [], summary: Live leaderboard (first name + city only), parameters: [{ $ref: '#/components/parameters/slug' }, { name: limit, in: query, schema: { type: integer, default: 100 } }], responses: { '200': { description: OK } } }
   /events/{slug}/register:

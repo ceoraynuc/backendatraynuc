@@ -38,6 +38,10 @@ class EventController extends Controller
         return response()->json(['data' => $this->present($e, (bool) $reg) + [
             'my_registration' => $reg ? ['attempt_id' => $reg->attempt_id, 'score' => $reg->score, 'rank' => $reg->rank] : null,
             'questions_count' => $e->mock?->questions()->count() ?? 0,
+            // The paper is only revealed for replay once the event is over, so nobody can open it early.
+            'replay_mock' => $e->status() === 'finished' && $e->mock
+                ? ['slug' => $e->mock->slug, 'title' => $e->mock->title, 'duration_minutes' => $e->mock->duration_minutes]
+                : null,
         ]]);
     }
 
