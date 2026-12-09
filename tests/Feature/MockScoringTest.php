@@ -123,6 +123,8 @@ class MockScoringTest extends TestCase
         $user = $this->student(['name' => 'Sana Iqbal']);
         $this->actingAs($user)->postJson('/api/v1/events/test-mockathon/register')->assertCreated();
         $this->postJson('/api/v1/events/test-mockathon/start')->assertStatus(422)->assertJsonPath('error.code', 'event_not_live');
+        // The paper must stay hidden until the event is over.
+        $this->getJson('/api/v1/events/test-mockathon')->assertOk()->assertJsonPath('data.replay_mock', null);
 
         $this->travel(2)->hours();
         $data = $this->postJson('/api/v1/events/test-mockathon/start')->assertCreated()->json('data');
@@ -134,5 +136,10 @@ class MockScoringTest extends TestCase
         $this->postJson("/api/v1/attempts/{$data['id']}/submit")->assertOk();
         $this->getJson('/api/v1/events/test-mockathon/leaderboard')->assertOk()
             ->assertJsonPath('data.rows.0.rank', 1)->assertJsonPath('data.rows.0.name', 'Sana')->assertJsonPath('data.rows.0.is_me', true);
+        $this->getJson('/api/v1/events/test-mockathon')->assertJsonPath('data.replay_mock', null);
+
+        // After the event ends, its paper can be replayed as a normal mock.
+        $this->travel(2)->hours();
+        $this->getJson('/api/v1/events/test-mockathon')->assertOk()->assertJsonPath('data.replay_mock.slug', $paper->slug);
     }
 }
