@@ -1,58 +1,116 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Raynuc Learning — backend & admin
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 13 API + Filament 5 admin panel for **Raynuc Learning**, an AI-assisted prep platform for Pakistani university entry tests (NUST NET, FAST, NED, GIKI, UET ECAT, IBA, LUMS, PIEAS, COMSATS, Air, MDCAT).
+The student app is the Next.js site in [`ceoraynuc/raynuclearning`](https://github.com/ceoraynuc/raynuclearning).
 
-## About Laravel
+- **Spec:** [`PLATFORM_BRIEF.md`](PLATFORM_BRIEF.md) · **Status:** [`PROGRESS.md`](PROGRESS.md) · **API reference:** [`docs/openapi.yaml`](docs/openapi.yaml) (rendered at `/docs/api`) · **Sources:** [`docs/SOURCES.md`](docs/SOURCES.md)
+- Screenshots and a short screen recording of the admin are in [`media/`](media/).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| | |
+|---|---|
+| Framework | Laravel 13 (PHP 8.3+) |
+| Auth | Sanctum: SPA cookie **or** Bearer tokens; email verification; password reset; roles `admin`, `editor`, `student` |
+| Admin | Filament 5 at `/admin` |
+| DB | MySQL / PostgreSQL in production, SQLite locally and in CI |
+| AI | Provider-agnostic service: `ollama`, `openai_compatible` (Groq, OpenRouter… serving open models), `fake` |
+| Import | OpenSpout (CSV / XLSX) |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Quick start (local)
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/ceoraynuc/backendatraynuc && cd backendatraynuc
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed      # 652 original sample MCQs, 11 entry tests, mocks, plans, sample event
+php artisan serve               # http://localhost:8000
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- Admin panel: <http://localhost:8000/admin> — sign in with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` from `.env` (defaults in `.env.example`: `admin@raynuclearning.local` / `change-me-now`; **local use only — change them before deploying**).
+- API docs: <http://localhost:8000/docs/api>
+- Live counts: <http://localhost:8000/api/v1/stats>
+- Tests: `php artisan test` (37 feature tests). Style: `vendor/bin/pint`.
 
-## Contributing
+### Docker
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env            # set APP_KEY (php artisan key:generate --show) and passwords
+docker compose up -d --build    # app on :8000, MySQL, queue worker
+docker compose exec app php artisan db:seed --force
+docker compose --profile ai up -d ollama   # optional self-hosted model
+```
 
-## Code of Conduct
+## Environment
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Everything is documented in [`.env.example`](.env.example). The important ones:
 
-## Security Vulnerabilities
+| Variable | Purpose |
+|---|---|
+| `APP_URL` | Public URL of this API |
+| `FRONTEND_URL` | Next.js URL, used in email links (verify / reset password) |
+| `CORS_ALLOWED_ORIGINS` | Comma list; defaults to `https://raynuclearning.vercel.app` and localhost:3000 |
+| `CORS_ALLOWED_ORIGIN_PATTERN` | Optional regex for Vercel preview URLs |
+| `SANCTUM_STATEFUL_DOMAINS`, `SESSION_DOMAIN` | Cookie auth. Cookies only work when API and site share a parent domain (e.g. `api.raynuclearning.com` + `raynuclearning.com`). On `*.vercel.app` + another domain, use **Bearer tokens** (`device_name` on login). |
+| `AI_DRIVER` + `AI_*` / `OLLAMA_*` | Raynuc AI provider (see below) |
+| `PAYMENT_GATEWAY_ENABLED` + `SAFEPAY_*` | Online checkout; off by default (manual receipts always work) |
+| `MAIL_*` | Needed for verification and password-reset emails (any SMTP: Brevo, Mailgun, Gmail app password…) |
+| `SEED_ADMIN_*` | Admin account created by the seeder |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Connecting Raynuc AI (free, open models)
 
-## License
+Raynuc never receives the answer key while a mock or event is in progress, and **Explain** is refused until the student submits. Daily limits per plan are in *Admin → Billing → Plans & pricing*. The driver and model can also be switched in *Admin → Raynuc AI → AI & site settings* (with a **Save & test AI** button).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Option A — hosted open model (easiest, free tier):**
+1. Create a free API key at Groq (<https://console.groq.com>) or OpenRouter (<https://openrouter.ai>, pick a `:free` model).
+2. In `.env`:
+   ```
+   AI_DRIVER=openai_compatible
+   AI_BASE_URL=https://api.groq.com/openai/v1        # or https://openrouter.ai/api/v1
+   AI_API_KEY=your-key
+   AI_MODEL=llama-3.1-8b-instant                      # or e.g. qwen/qwen-2.5-7b-instruct:free on OpenRouter
+   ```
+
+**Option B — self-hosted with Ollama (fully open source):**
+```bash
+ollama pull qwen2.5:7b-instruct
+# .env
+AI_DRIVER=ollama
+OLLAMA_BASE_URL=http://localhost:11434   # or http://ollama:11434 inside docker compose
+OLLAMA_MODEL=qwen2.5:7b-instruct
+```
+A 7B model needs ~8 GB RAM; a small VPS without GPU will answer in several seconds.
+
+`AI_DRIVER=fake` (default) returns a clearly labelled demo reply, for development and tests.
+
+## Deploying
+
+The API is a standard Laravel app; the frontend stays on Vercel. Whichever host you pick: set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, a real database, `MAIL_*`, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS`, then run `php artisan migrate --force` and (once) `php artisan db:seed --force`. Change the seeded admin password immediately. Make sure `storage/app` is on persistent storage (receipts and library files are private files there).
+
+| Option | Notes |
+|---|---|
+| **Railway** | New project → *Deploy from GitHub* (uses the `Dockerfile`) → add a MySQL plugin → set variables (`DB_*` from the plugin). Add a second service from the same repo with `CONTAINER_ROLE=queue`. Attach a volume at `/var/www/html/storage/app`. |
+| **Render** | *New Web Service* → Docker → add a Render PostgreSQL (`DB_CONNECTION=pgsql`) → persistent disk at `/var/www/html/storage/app`. Background worker with `CONTAINER_ROLE=queue`. |
+| **Hostinger (shared / Cloud)** | Upload via Git, point the domain's document root to `public/`, create a MySQL DB in hPanel, run `composer install --no-dev` and `php artisan migrate --force` over SSH, add a cron `* * * * * php artisan schedule:run`. Queue: `QUEUE_CONNECTION=sync` is fine at small scale. |
+| **VPS (Hetzner, DigitalOcean, Hostinger VPS…)** | `docker compose up -d --build` behind Caddy/Nginx with HTTPS. Add the `ai` profile to self-host Ollama on the same box (≥ 8 GB RAM). |
+
+Recommended domain setup: `api.<your-domain>` for this API and the Vercel site on `<your-domain>`, so Sanctum cookies work (`SESSION_DOMAIN=.<your-domain>`). Until then, the frontend can use Bearer tokens.
+
+## Admin panel
+
+| Group | What's there |
+|---|---|
+| Question bank | Subjects, topics, questions (options, key, explanation, difficulty, tags, exam mapping, image, LaTeX), **CSV/Excel import with validation + preview**, error-report queue |
+| Exams | Entry tests and patterns (sections, counts, time, marking, sources), mocks (**auto-build from pattern** or hand-pick), Prepathon/Mockathon events with registrations + leaderboard, aggregate formulas |
+| Library | Notes, slides, lectures, formula sheets, past papers (free/Pro), flashcard decks |
+| Billing | Plans & pricing (Free, Pro Rs 399/month), coupons, **payment approvals** (view receipt → approve/reject), subscriptions |
+| Raynuc AI | AI & site settings (driver, model, payment accounts, contact), AI usage logs |
+| Users & site | Users and roles (grant plan), announcements, FAQs, contact messages |
+
+Admins see everything; content editors see the content groups only.
+
+## Content honesty
+
+All seeded questions, notes and flashcards are original and flagged **sample** in the admin. The API exposes the **real** question count (`GET /api/v1/stats`); marketing copy should use it. No testimonials, student counts or payments are fabricated. See [`docs/SOURCES.md`](docs/SOURCES.md).

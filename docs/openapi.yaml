@@ -1,0 +1,532 @@
+openapi: 3.1.0
+info:
+  title: Raynuc Learning API
+  version: 1.0.0
+  description: |
+    REST API for the Raynuc Learning entry-test prep platform (frontend: `ceoraynuc/raynuclearning`).
+
+    **Base URL:** `{APP_URL}/api/v1`
+
+    **Authentication (Laravel Sanctum)** — two options:
+    1. **SPA cookie** (browser on an allowed origin): `GET /sanctum/csrf-cookie`, then `POST /auth/login` with
+       `credentials: "include"` and the `X-XSRF-TOKEN` header. No token is returned; the session cookie is used.
+    2. **Bearer token**: `POST /auth/login` with `device_name` → `{ token }`; send `Authorization: Bearer <token>`.
+
+    **Errors** always have this shape:
+    ```json
+    { "message": "Human readable", "error": { "code": "plan_limit_reached", "details": { } } }
+    ```
+    Common codes: `validation_failed` (422, `details.fields`), `unauthenticated` (401), `forbidden` (403),
+    `email_not_verified` (403), `not_found` (404), `pro_required` (402), `plan_limit_reached` (429),
+    `rate_limited` (429), `ai_blocked_live_exam` (423), `ai_unavailable` (503), `gateway_unavailable` (503).
+
+    **Rate limits:** 120 req/min per user (or IP), auth endpoints 10/min per IP, AI endpoints 15/min per user.
+
+    **Exam integrity:** during a live mock or event, attempt payloads never include `correct_option`/`explanation`,
+    answer feedback is `null`, and Raynuc AI refuses to explain until the attempt is submitted.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local
+security:
+  - bearerAuth: []
+  - cookieAuth: []
+
+tags:
+  - name: Auth
+  - name: Catalog
+  - name: Practice
+  - name: Mocks & attempts
+  - name: Events
+  - name: Analytics
+  - name: Library
+  - name: Raynuc AI
+  - name: Billing
+  - name: Site
+
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Create a student account (sends a verification email)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, password_confirmation]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                password_confirmation: { type: string }
+                city: { type: string }
+                class_level: { type: string, example: FSc Part 2 }
+                target_universities: { type: array, items: { type: string }, example: [NUST, GIKI] }
+                device_name: { type: string, description: Include to receive a Bearer token }
+      responses:
+        '201': { $ref: '#/components/responses/LoggedIn' }
+        '422': { $ref: '#/components/responses/Error' }
+  /auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Log in (cookie session for the SPA, or Bearer token when device_name is sent)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+                device_name: { type: string }
+                remember: { type: boolean }
+      responses:
+        '200': { $ref: '#/components/responses/LoggedIn' }
+        '422': { $ref: '#/components/responses/Error' }
+  /auth/logout:
+    post: { tags: [Auth], summary: Log out (revokes current token / ends session), responses: { '200': { description: OK } } }
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Current user with plan, subscription and streak
+      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, properties: { user: { $ref: '#/components/schemas/User' } } } } } } }
+    put:
+      tags: [Auth]
+      summary: Update profile (use POST multipart to upload `avatar`)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                phone: { type: string }
+                city: { type: string }
+                class_level: { type: string }
+                target_universities: { type: array, items: { type: string } }
+      responses: { '200': { description: OK } }
+  /auth/password:
+    put:
+      tags: [Auth]
+      summary: Change password
+      requestBody: { content: { application/json: { schema: { type: object, required: [current_password, password, password_confirmation], properties: { current_password: { type: string }, password: { type: string }, password_confirmation: { type: string } } } } } }
+      responses: { '200': { description: OK } }
+  /auth/forgot-password:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Email a reset link (links to FRONTEND_URL/reset-password?token=…&email=…)
+      requestBody: { content: { application/json: { schema: { type: object, properties: { email: { type: string } } } } } }
+      responses: { '200': { description: Always 200 (no account enumeration) } }
+  /auth/reset-password:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Reset password with the emailed token
+      requestBody: { content: { application/json: { schema: { type: object, required: [token, email, password, password_confirmation], properties: { token: { type: string }, email: { type: string }, password: { type: string }, password_confirmation: { type: string } } } } } }
+      responses: { '200': { description: OK }, '422': { $ref: '#/components/responses/Error' } }
+  /auth/email/verify/{id}/{hash}:
+    get:
+      tags: [Auth]
+      security: []
+      summary: Signed link from the verification email; redirects to FRONTEND_URL/dashboard?verified=1
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: hash, in: path, required: true, schema: { type: string } }
+      responses: { '302': { description: Redirect to frontend }, '403': { description: Invalid or expired link } }
+  /auth/email/resend:
+    post: { tags: [Auth], summary: Resend verification email, responses: { '200': { description: OK } } }
+
+  /stats:
+    get:
+      tags: [Catalog]
+      security: []
+      summary: Live counts from the database (use these numbers in marketing copy)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example: { data: { questions: 652, subjects: 7, topics: 70, entry_tests: 11, mocks: 22, library_items: 6, flashcard_decks: 2, upcoming_events: 1 } }
+  /entry-tests:
+    get: { tags: [Catalog], security: [], summary: Entry-test catalog, responses: { '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { type: array, items: { $ref: '#/components/schemas/EntryTest' } } } } } } } } }
+  /entry-tests/{slug}:
+    get:
+      tags: [Catalog]
+      security: []
+      summary: Test detail with pattern sections, sources, subjects, mocks and aggregate formulas
+      parameters: [{ $ref: '#/components/parameters/slug' }]
+      responses: { '200': { description: OK }, '404': { $ref: '#/components/responses/Error' } }
+  /subjects:
+    get: { tags: [Catalog], security: [], summary: Subjects with topics and live question counts, responses: { '200': { description: OK } } }
+  /subjects/{slug}:
+    get: { tags: [Catalog], security: [], summary: One subject with its topics, parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: OK } } }
+  /topics/{slug}/preview:
+    get: { tags: [Catalog], security: [], summary: Topic info + up to 5 sample questions (no answers), parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: OK } } }
+
+  /practice/sessions:
+    post:
+      tags: [Practice]
+      summary: Start a practice session (instant feedback per question)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                entry_test_id: { type: integer }
+                subject_id: { type: integer }
+                topic_id: { type: integer }
+                difficulty: { type: string, enum: [easy, medium, hard] }
+                count: { type: integer, default: 10, maximum: 50 }
+                unseen_only: { type: boolean }
+      responses: { '201': { $ref: '#/components/responses/Attempt' }, '422': { $ref: '#/components/responses/Error' } }
+  /adaptive/sessions:
+    post:
+      tags: [Practice]
+      summary: Start an adaptive test (weighted toward the student's weakest topics). Counts toward daily_adaptive_tests.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                entry_test_id: { type: integer }
+                subject_ids: { type: array, items: { type: integer } }
+                count: { type: integer, default: 20, minimum: 5, maximum: 50 }
+      responses: { '201': { $ref: '#/components/responses/Attempt' }, '429': { $ref: '#/components/responses/Error' } }
+  /bookmarks:
+    get: { tags: [Practice], summary: My bookmarked questions, responses: { '200': { description: OK } } }
+    post:
+      tags: [Practice]
+      summary: Bookmark a question
+      requestBody: { content: { application/json: { schema: { type: object, required: [question_id], properties: { question_id: { type: integer }, note: { type: string } } } } } }
+      responses: { '201': { description: Created } }
+  /bookmarks/{questionId}:
+    delete: { tags: [Practice], summary: Remove bookmark, parameters: [{ name: questionId, in: path, required: true, schema: { type: integer } }], responses: { '204': { description: Deleted } } }
+  /error-reports:
+    post:
+      tags: [Practice]
+      summary: Report a mistake in a question (goes to the admin queue)
+      requestBody: { content: { application/json: { schema: { type: object, required: [question_id, reason], properties: { question_id: { type: integer }, reason: { type: string, enum: [wrong_answer, typo, unclear, wrong_explanation, other] }, message: { type: string } } } } } }
+      responses: { '201': { description: Created } }
+
+  /mocks:
+    get:
+      tags: [Mocks & attempts]
+      security: []
+      summary: Published mocks (`locked` is true for Pro mocks when the viewer is not Pro)
+      parameters: [{ name: entry_test, in: query, schema: { type: string }, description: entry test slug }]
+      responses: { '200': { description: OK } }
+  /mocks/{slug}:
+    get: { tags: [Mocks & attempts], security: [], summary: Mock detail with pattern and my best attempt, parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: OK } } }
+  /mocks/{slug}/start:
+    post:
+      tags: [Mocks & attempts]
+      summary: Start (or resume) a timed mock. Answers are hidden until submit.
+      parameters: [{ $ref: '#/components/parameters/slug' }]
+      responses: { '201': { $ref: '#/components/responses/Attempt' }, '402': { $ref: '#/components/responses/Error' } }
+  /attempts:
+    get:
+      tags: [Mocks & attempts]
+      summary: My attempt history (paginated)
+      parameters:
+        - { name: mode, in: query, schema: { type: string, enum: [practice, adaptive, mock, event] } }
+        - { name: page, in: query, schema: { type: integer } }
+      responses: { '200': { description: OK } }
+  /attempts/{id}:
+    get: { tags: [Mocks & attempts], summary: Attempt with items (review screen after submit). Auto-submits if time ran out., parameters: [{ $ref: '#/components/parameters/id' }], responses: { '200': { $ref: '#/components/responses/Attempt' } } }
+  /attempts/{id}/answers:
+    post:
+      tags: [Mocks & attempts]
+      summary: Save an answer. Practice returns feedback; mocks/events return feedback null and allow changing answers.
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question_id]
+              properties:
+                question_id: { type: integer }
+                selected_option: { type: string, nullable: true, example: B }
+                time_spent_seconds: { type: integer }
+                flagged: { type: boolean, description: Mark for review }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example: { data: { question_id: 12, selected_option: B, flagged: false, feedback: { is_correct: false, correct_option: C, explanation: '…' } } }
+        '422': { description: 'already_answered, time_up, invalid_option, already_submitted' }
+        '429': { description: plan_limit_reached (daily_practice_questions) }
+  /attempts/{id}/submit:
+    post: { tags: [Mocks & attempts], summary: Submit and score (negative marking, section breakdown, percentile), parameters: [{ $ref: '#/components/parameters/id' }], responses: { '200': { $ref: '#/components/responses/Attempt' } } }
+
+  /events:
+    get:
+      tags: [Events]
+      security: []
+      summary: Prepathon / Mockathon events
+      parameters:
+        - { name: type, in: query, schema: { type: string, enum: [prepathon, mockathon] } }
+        - { name: status, in: query, schema: { type: string, enum: [upcoming, live, finished] } }
+      responses: { '200': { description: OK } }
+  /events/{slug}:
+    get: { tags: [Events], security: [], summary: Event detail (+ my registration), parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: OK } } }
+  /events/{slug}/leaderboard:
+    get: { tags: [Events], security: [], summary: Live leaderboard (first name + city only), parameters: [{ $ref: '#/components/parameters/slug' }, { name: limit, in: query, schema: { type: integer, default: 100 } }], responses: { '200': { description: OK } } }
+  /events/{slug}/register:
+    post: { tags: [Events], summary: Register for an event, parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '201': { description: Registered }, '422': { description: registration_closed / event_full } } }
+  /events/{slug}/start:
+    post: { tags: [Events], summary: Start the event paper while the event is live, parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '201': { $ref: '#/components/responses/Attempt' }, '422': { description: event_not_live / already_submitted } } }
+
+  /analytics/overview:
+    get: { tags: [Analytics], summary: Accuracy, avg time per question, mocks taken, streak, weak topics, plan usage, responses: { '200': { description: OK } } }
+  /analytics/subjects:
+    get: { tags: [Analytics], summary: Accuracy and time by subject, responses: { '200': { description: OK } } }
+  /analytics/topics:
+    get: { tags: [Analytics], summary: Per-topic accuracy and mastery (weakest first), parameters: [{ name: subject_id, in: query, schema: { type: integer } }], responses: { '200': { description: OK } } }
+  /analytics/history:
+    get: { tags: [Analytics], summary: Score history (exams) and daily practice accuracy for charts, responses: { '200': { description: OK } } }
+  /analytics/study-next:
+    get: { tags: [Analytics], summary: '"Study next" list: weak topics with notes/lectures and a practice link', responses: { '200': { description: OK } } }
+
+  /library:
+    get:
+      tags: [Library]
+      security: []
+      summary: Notes, slides, lectures, formula sheets, past papers (locked flag for Pro items)
+      parameters:
+        - { name: type, in: query, schema: { type: string, enum: [note, slide, lecture, formula_sheet, past_paper] } }
+        - { name: access, in: query, schema: { type: string, enum: [free, pro] } }
+        - { name: subject, in: query, schema: { type: string }, description: subject slug }
+        - { name: topic_id, in: query, schema: { type: integer } }
+        - { name: entry_test, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string } }
+      responses: { '200': { description: OK } }
+  /library/{slug}:
+    get: { tags: [Library], security: [], summary: Item detail; body/video/file_url only when unlocked, parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: OK } } }
+  /library/{slug}/file:
+    get: { tags: [Library], security: [], summary: Download the private file (402 if Pro is required), parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: File stream }, '402': { $ref: '#/components/responses/Error' } } }
+  /flashcard-decks:
+    get: { tags: [Library], security: [], summary: Flashcard decks, responses: { '200': { description: OK } } }
+  /flashcard-decks/{slug}:
+    get: { tags: [Library], security: [], summary: Deck with cards, parameters: [{ $ref: '#/components/parameters/slug' }], responses: { '200': { description: OK }, '402': { $ref: '#/components/responses/Error' } } }
+
+  /ai/explain:
+    post:
+      tags: [Raynuc AI]
+      summary: Step-by-step explanation of an answered question ("Explain with Raynuc")
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question_id]
+              properties:
+                question_id: { type: integer }
+                attempt_id: { type: integer }
+                selected_option: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              example: { data: { reply: '1. …', driver: openai_compatible, model: llama-3.1-8b-instant, usage: { limit: 5, remaining: 4 } } }
+        '423': { description: ai_blocked_live_exam }
+        '429': { description: plan_limit_reached (daily_ai_requests) }
+        '503': { description: ai_unavailable / ai_disabled }
+  /ai/ask:
+    post:
+      tags: [Raynuc AI]
+      summary: Chat with Raynuc, optionally about the question on screen (exam-safe during live mocks)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, maxLength: 2000 }
+                question_id: { type: integer }
+                attempt_id: { type: integer }
+                history: { type: array, maxItems: 12, items: { type: object, properties: { role: { type: string, enum: [user, assistant] }, content: { type: string } } } }
+      responses: { '200': { description: 'OK (data.exam_mode tells the UI the guard was active)' } }
+  /ai/usage:
+    get: { tags: [Raynuc AI], summary: Driver status and today's AI usage, responses: { '200': { description: OK } } }
+
+  /plans:
+    get: { tags: [Billing], security: [], summary: Plans with prices, limits and features (Free, Pro Rs 399/month), responses: { '200': { description: OK } } }
+  /payment-methods:
+    get: { tags: [Billing], security: [], summary: Manual payment accounts set by the admin + whether online checkout is available, responses: { '200': { description: OK } } }
+  /billing/subscription:
+    get: { tags: [Billing], summary: Current plan, subscription and usage, responses: { '200': { description: OK } } }
+  /billing/quote:
+    post:
+      tags: [Billing]
+      summary: Price after coupon
+      requestBody: { content: { application/json: { schema: { type: object, required: [plan], properties: { plan: { type: string, example: pro }, coupon: { type: string } } } } } }
+      responses: { '200': { description: OK }, '422': { description: invalid_coupon } }
+  /billing/payments:
+    get: { tags: [Billing], summary: My payments and their review status, responses: { '200': { description: OK } } }
+    post:
+      tags: [Billing]
+      summary: Submit a manual payment (JazzCash / Easypaisa / bank) with receipt. Requires a verified email.
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [plan, method, reference, receipt]
+              properties:
+                plan: { type: string, example: pro }
+                method: { type: string, enum: [jazzcash, easypaisa, bank_transfer] }
+                reference: { type: string, description: Transaction ID }
+                receipt: { type: string, format: binary, description: 'jpg, png, webp or pdf, max 5 MB' }
+                coupon: { type: string }
+                notes: { type: string }
+      responses: { '201': { description: Pending review }, '422': { description: payment_pending / invalid_coupon } }
+  /billing/checkout:
+    post:
+      tags: [Billing]
+      summary: Online checkout via the configured gateway (503 until merchant keys are configured)
+      requestBody: { content: { application/json: { schema: { type: object, required: [plan], properties: { plan: { type: string }, coupon: { type: string } } } } } }
+      responses: { '201': { description: '{ redirect_url, reference, payment_id }' }, '503': { description: gateway_unavailable } }
+  /payments/webhook:
+    post: { tags: [Billing], security: [], summary: Gateway webhook (signature verified; only active when the gateway is enabled), responses: { '200': { description: OK } } }
+
+  /faqs:
+    get: { tags: [Site], security: [], summary: FAQs, responses: { '200': { description: OK } } }
+  /announcements:
+    get: { tags: [Site], security: [], summary: Active announcements, responses: { '200': { description: OK } } }
+  /settings:
+    get: { tags: [Site], security: [], summary: Public site settings, responses: { '200': { description: OK } } }
+  /contact:
+    post:
+      tags: [Site]
+      security: []
+      summary: Contact form
+      requestBody: { content: { application/json: { schema: { type: object, required: [name, email, message], properties: { name: { type: string }, email: { type: string }, subject: { type: string }, message: { type: string } } } } } }
+      responses: { '201': { description: Sent } }
+  /aggregate-formulas:
+    get: { tags: [Site], security: [], summary: University merit formulas (stored in the DB), responses: { '200': { description: OK } } }
+  /aggregate/calculate:
+    post:
+      tags: [Site]
+      security: []
+      summary: Calculate an aggregate
+      requestBody:
+        content:
+          application/json:
+            example: { formula: nust-be-bs-engineering-computing-net-route, values: { net: { obtained: 150, total: 200 }, hssc: { obtained: 990, total: 1100 }, ssc: { obtained: 1045, total: 1100 } } }
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { example: { data: { aggregate: 79.25, breakdown: [{ key: net, label: NET score, weight: 75, contribution: 56.25 }] } } } }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+    cookieAuth: { type: apiKey, in: cookie, name: raynuc-learning-session }
+  parameters:
+    slug: { name: slug, in: path, required: true, schema: { type: string } }
+    id: { name: id, in: path, required: true, schema: { type: integer } }
+  responses:
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    LoggedIn:
+      description: Logged in
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              user: { $ref: '#/components/schemas/User' }
+              token: { type: string, description: Only in token mode }
+              token_type: { type: string, example: Bearer }
+    Attempt:
+      description: Attempt
+      content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Attempt' } } } } }
+  schemas:
+    Error:
+      type: object
+      properties:
+        message: { type: string }
+        error: { type: object, properties: { code: { type: string }, details: { type: object } } }
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        email_verified: { type: boolean }
+        role: { type: string, enum: [student, editor, admin] }
+        city: { type: string, nullable: true }
+        class_level: { type: string, nullable: true }
+        target_universities: { type: array, items: { type: string } }
+        streak: { type: object, properties: { current: { type: integer }, longest: { type: integer } } }
+        plan: { type: object, properties: { slug: { type: string }, name: { type: string }, is_pro: { type: boolean } } }
+        subscription: { type: object, nullable: true, properties: { plan: { type: string }, ends_at: { type: string, format: date-time } } }
+    EntryTest:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        short_name: { type: string, example: NUST NET }
+        slug: { type: string }
+        university: { type: string }
+        duration_minutes: { type: integer }
+        total_mcqs: { type: integer }
+        marks_per_correct: { type: number }
+        negative_marking: { type: number }
+    Question:
+      type: object
+      properties:
+        id: { type: integer }
+        stem: { type: string, description: 'May contain $...$ LaTeX and \n line breaks' }
+        options: { type: array, items: { type: object, properties: { key: { type: string }, text: { type: string } } } }
+        difficulty: { type: string }
+        has_latex: { type: boolean }
+        image_url: { type: string, nullable: true }
+        subject: { type: object }
+        topic: { type: object }
+        correct_option: { type: string, description: Only when revealed }
+        explanation: { type: string, description: Only when revealed }
+    Attempt:
+      type: object
+      properties:
+        id: { type: integer }
+        mode: { type: string, enum: [practice, adaptive, mock, event] }
+        status: { type: string, enum: [in_progress, submitted] }
+        title: { type: string }
+        started_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time, nullable: true }
+        server_time: { type: string, format: date-time, description: Use with expires_at for the countdown }
+        total_questions: { type: integer }
+        correct_count: { type: integer }
+        wrong_count: { type: integer }
+        skipped_count: { type: integer }
+        score: { type: number, nullable: true }
+        max_score: { type: number, nullable: true }
+        accuracy: { type: number, nullable: true }
+        percentile: { type: number, nullable: true }
+        sections: { type: object, nullable: true, description: 'Per-section correct/wrong/skipped/score after submit' }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              position: { type: integer }
+              section: { type: object, nullable: true }
+              question: { $ref: '#/components/schemas/Question' }
+              selected_option: { type: string, nullable: true }
+              is_correct: { type: boolean, nullable: true }
+              flagged: { type: boolean }
+              time_spent_seconds: { type: integer }
