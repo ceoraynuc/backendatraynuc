@@ -1,0 +1,977 @@
+[
+  {
+    "topic": "Synonyms",
+    "difficulty": "easy",
+    "stem": "Choose the word closest in meaning to: ABUNDANT",
+    "options": [
+      "Plentiful",
+      "Scarce",
+      "Abrupt",
+      "Absent"
+    ],
+    "answer": 0,
+    "explanation": "Abundant means existing in large quantities. Plentiful has the same meaning, while scarce is its opposite.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Synonyms",
+    "difficulty": "easy",
+    "stem": "Choose the word closest in meaning to: CANDID",
+    "options": [
+      "Cunning",
+      "Cautious",
+      "Frank",
+      "Timid"
+    ],
+    "answer": 2,
+    "explanation": "Candid means open and honest in what one says. Frank expresses the same idea of speaking plainly.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Synonyms",
+    "difficulty": "medium",
+    "stem": "Choose the word closest in meaning to: METICULOUS",
+    "options": [
+      "Careless",
+      "Hasty",
+      "Painstaking",
+      "Generous"
+    ],
+    "answer": 2,
+    "explanation": "Meticulous means showing great attention to detail. Painstaking means done with great care, so it is the closest match.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Synonyms",
+    "difficulty": "medium",
+    "stem": "Choose the word closest in meaning to: BENEVOLENT",
+    "options": [
+      "Hostile",
+      "Wealthy",
+      "Talkative",
+      "Kind-hearted"
+    ],
+    "answer": 3,
+    "explanation": "Benevolent describes someone well-meaning and kindly. Kind-hearted has the same sense; hostile is roughly the opposite.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Synonyms",
+    "difficulty": "medium",
+    "stem": "Choose the word closest in meaning to: EPHEMERAL",
+    "options": [
+      "Everlasting",
+      "Ethereal",
+      "Enormous",
+      "Short-lived"
+    ],
+    "answer": 3,
+    "explanation": "Ephemeral means lasting for a very short time. Ethereal (delicate, heavenly) only looks similar; everlasting is the opposite.",
+    "tags": [
+      "vocabulary",
+      "look-alike words"
+    ]
+  },
+  {
+    "topic": "Synonyms",
+    "difficulty": "easy",
+    "stem": "Choose the word closest in meaning to: DILIGENT",
+    "options": [
+      "Hardworking",
+      "Lazy",
+      "Clever",
+      "Delightful"
+    ],
+    "answer": 0,
+    "explanation": "A diligent person works carefully and steadily. Hardworking is the synonym; lazy is the antonym.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Synonyms",
+    "difficulty": "hard",
+    "stem": "Choose the word closest in meaning to: OBDURATE",
+    "options": [
+      "Obedient",
+      "Stubborn",
+      "Obscure",
+      "Durable"
+    ],
+    "answer": 1,
+    "explanation": "Obdurate means stubbornly refusing to change one's opinion. Stubborn matches; obedient is nearly the opposite and the others only share letters.",
+    "tags": [
+      "vocabulary",
+      "advanced"
+    ]
+  },
+  {
+    "topic": "Synonyms",
+    "difficulty": "hard",
+    "stem": "Choose the word closest in meaning to: LACONIC",
+    "options": [
+      "Terse",
+      "Verbose",
+      "Sluggish",
+      "Cheerful"
+    ],
+    "answer": 0,
+    "explanation": "Laconic means using very few words. Terse also means brief to the point of abruptness; verbose is the opposite.",
+    "tags": [
+      "vocabulary",
+      "advanced"
+    ]
+  },
+  {
+    "topic": "Antonyms",
+    "difficulty": "easy",
+    "stem": "Choose the word most nearly opposite in meaning to: ANCIENT",
+    "options": [
+      "Old",
+      "Antique",
+      "Ancestral",
+      "Modern"
+    ],
+    "answer": 3,
+    "explanation": "Ancient means belonging to the distant past. Its opposite is modern; old and antique are near-synonyms.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Antonyms",
+    "difficulty": "easy",
+    "stem": "Choose the word most nearly opposite in meaning to: EXPAND",
+    "options": [
+      "Contract",
+      "Enlarge",
+      "Explain",
+      "Extend"
+    ],
+    "answer": 0,
+    "explanation": "Expand means to become larger. Contract means to become smaller, so it is the opposite.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Antonyms",
+    "difficulty": "medium",
+    "stem": "Choose the word most nearly opposite in meaning to: FRUGAL",
+    "options": [
+      "Extravagant",
+      "Thrifty",
+      "Fragile",
+      "Careful"
+    ],
+    "answer": 0,
+    "explanation": "Frugal means economical with money. Extravagant means spending too much, the opposite; thrifty is a synonym.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Antonyms",
+    "difficulty": "medium",
+    "stem": "Choose the word most nearly opposite in meaning to: TRANSPARENT",
+    "options": [
+      "Lucid",
+      "Opaque",
+      "Transient",
+      "Obvious"
+    ],
+    "answer": 1,
+    "explanation": "Transparent means allowing light to pass through so objects are clearly seen. Opaque means not letting light through, the opposite.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Antonyms",
+    "difficulty": "medium",
+    "stem": "Choose the word most nearly opposite in meaning to: GREGARIOUS",
+    "options": [
+      "Outgoing",
+      "Generous",
+      "Reclusive",
+      "Gracious"
+    ],
+    "answer": 2,
+    "explanation": "Gregarious means fond of company. Reclusive means avoiding other people, so it is the opposite; outgoing is a synonym.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Antonyms",
+    "difficulty": "easy",
+    "stem": "Choose the word most nearly opposite in meaning to: CONCEAL",
+    "options": [
+      "Hide",
+      "Conceive",
+      "Reveal",
+      "Confine"
+    ],
+    "answer": 2,
+    "explanation": "Conceal means to hide. Reveal means to make known or visible, the opposite.",
+    "tags": [
+      "vocabulary"
+    ]
+  },
+  {
+    "topic": "Antonyms",
+    "difficulty": "medium",
+    "stem": "Choose the word most nearly opposite in meaning to: ZENITH",
+    "options": [
+      "Summit",
+      "Zeal",
+      "Horizon",
+      "Nadir"
+    ],
+    "answer": 3,
+    "explanation": "Zenith is the highest point. Nadir is the lowest point, its exact opposite; summit is a synonym.",
+    "tags": [
+      "vocabulary",
+      "advanced"
+    ]
+  },
+  {
+    "topic": "Antonyms",
+    "difficulty": "hard",
+    "stem": "Choose the word most nearly opposite in meaning to: GARRULOUS",
+    "options": [
+      "Taciturn",
+      "Talkative",
+      "Gracious",
+      "Quarrelsome"
+    ],
+    "answer": 0,
+    "explanation": "Garrulous means excessively talkative. Taciturn means saying very little, the opposite.",
+    "tags": [
+      "vocabulary",
+      "advanced"
+    ]
+  },
+  {
+    "topic": "Tenses",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: She ___ to school every day.",
+    "options": [
+      "go",
+      "going",
+      "goes",
+      "gone"
+    ],
+    "answer": 2,
+    "explanation": "A habitual action takes the simple present. With a third-person singular subject (she), the verb takes -es: goes.",
+    "tags": [
+      "simple present"
+    ]
+  },
+  {
+    "topic": "Tenses",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: They ___ football when it started to rain.",
+    "options": [
+      "are playing",
+      "have played",
+      "will play",
+      "were playing"
+    ],
+    "answer": 3,
+    "explanation": "An action in progress in the past, interrupted by another past action, uses the past continuous: were playing.",
+    "tags": [
+      "past continuous"
+    ]
+  },
+  {
+    "topic": "Tenses",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: By the time we reached the station, the train ___.",
+    "options": [
+      "has left",
+      "leaves",
+      "will leave",
+      "had left"
+    ],
+    "answer": 3,
+    "explanation": "Of two past actions, the earlier one takes the past perfect. The train left before we reached, so 'had left' is correct.",
+    "tags": [
+      "past perfect"
+    ]
+  },
+  {
+    "topic": "Tenses",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: I ___ in Lahore since 2015.",
+    "options": [
+      "live",
+      "have lived",
+      "lived",
+      "am living"
+    ],
+    "answer": 1,
+    "explanation": "'Since' with a point of time and an action continuing to the present needs the present perfect (or present perfect continuous): have lived.",
+    "tags": [
+      "present perfect",
+      "since/for"
+    ]
+  },
+  {
+    "topic": "Tenses",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: If it rains tomorrow, we ___ the match.",
+    "options": [
+      "would postpone",
+      "postponed",
+      "will postpone",
+      "had postponed"
+    ],
+    "answer": 2,
+    "explanation": "This is a first conditional (real future possibility): if + simple present, will + base verb.",
+    "tags": [
+      "conditionals"
+    ]
+  },
+  {
+    "topic": "Tenses",
+    "difficulty": "hard",
+    "stem": "Fill in the blank: If I ___ about the meeting, I would have attended it.",
+    "options": [
+      "had known",
+      "knew",
+      "have known",
+      "would know"
+    ],
+    "answer": 0,
+    "explanation": "A third conditional (unreal past) uses if + past perfect, with would have + past participle in the main clause.",
+    "tags": [
+      "conditionals",
+      "third conditional"
+    ]
+  },
+  {
+    "topic": "Tenses",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: By next June, she ___ at this company for ten years.",
+    "options": [
+      "will work",
+      "has worked",
+      "worked",
+      "will have worked"
+    ],
+    "answer": 3,
+    "explanation": "An action that will be complete up to a future point ('by next June') takes the future perfect: will have worked.",
+    "tags": [
+      "future perfect"
+    ]
+  },
+  {
+    "topic": "Prepositions",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: He was born ___ 2004.",
+    "options": [
+      "on",
+      "at",
+      "in",
+      "since"
+    ],
+    "answer": 2,
+    "explanation": "'In' is used with years, months and seasons. 'On' is for dates and days; 'at' is for clock times.",
+    "tags": [
+      "time prepositions"
+    ]
+  },
+  {
+    "topic": "Prepositions",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: She is good ___ mathematics.",
+    "options": [
+      "in",
+      "on",
+      "for",
+      "at"
+    ],
+    "answer": 3,
+    "explanation": "The fixed expression is 'good at' a subject or skill.",
+    "tags": [
+      "fixed expressions"
+    ]
+  },
+  {
+    "topic": "Prepositions",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: He has been absent ___ Monday.",
+    "options": [
+      "for",
+      "since",
+      "at",
+      "during"
+    ],
+    "answer": 1,
+    "explanation": "'Since' is used with a starting point in time; 'for' is used with a length of time (for three days).",
+    "tags": [
+      "since/for"
+    ]
+  },
+  {
+    "topic": "Prepositions",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: She insisted ___ paying the bill.",
+    "options": [
+      "in",
+      "on",
+      "at",
+      "for"
+    ],
+    "answer": 1,
+    "explanation": "The verb 'insist' takes the preposition 'on' followed by a gerund: insisted on paying.",
+    "tags": [
+      "verb + preposition"
+    ]
+  },
+  {
+    "topic": "Prepositions",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: He is senior ___ me by two years.",
+    "options": [
+      "than",
+      "from",
+      "to",
+      "of"
+    ],
+    "answer": 2,
+    "explanation": "Latin comparatives such as senior, junior, superior and inferior take 'to', not 'than'.",
+    "tags": [
+      "comparatives"
+    ]
+  },
+  {
+    "topic": "Prepositions",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: We should abstain ___ junk food.",
+    "options": [
+      "of",
+      "from",
+      "to",
+      "against"
+    ],
+    "answer": 1,
+    "explanation": "'Abstain' is always followed by 'from' when naming the thing avoided.",
+    "tags": [
+      "verb + preposition"
+    ]
+  },
+  {
+    "topic": "Prepositions",
+    "difficulty": "hard",
+    "stem": "Fill in the blank: The decision was taken in accordance ___ the rules.",
+    "options": [
+      "to",
+      "of",
+      "with",
+      "by"
+    ],
+    "answer": 2,
+    "explanation": "The fixed phrase is 'in accordance with'. It means following or agreeing with something.",
+    "tags": [
+      "fixed expressions"
+    ]
+  },
+  {
+    "topic": "Sentence Correction",
+    "difficulty": "easy",
+    "stem": "Choose the grammatically correct sentence.",
+    "options": [
+      "He doesn't know nothing about it.",
+      "He don't know anything about it.",
+      "He not knows anything about it.",
+      "He doesn't know anything about it."
+    ],
+    "answer": 3,
+    "explanation": "Standard English avoids double negatives, so 'doesn't ... anything' is right. With 'he', the auxiliary must be 'doesn't', not 'don't'.",
+    "tags": [
+      "double negative"
+    ]
+  },
+  {
+    "topic": "Sentence Correction",
+    "difficulty": "easy",
+    "stem": "Choose the grammatically correct sentence.",
+    "options": [
+      "She is the most tallest girl in the class.",
+      "She is taller girl in the class.",
+      "She is the more tall girl in the class.",
+      "She is the tallest girl in the class."
+    ],
+    "answer": 3,
+    "explanation": "Comparing one person with the whole class needs the superlative 'the tallest'. Adding 'most' to 'tallest' is a double superlative.",
+    "tags": [
+      "degrees of comparison"
+    ]
+  },
+  {
+    "topic": "Sentence Correction",
+    "difficulty": "medium",
+    "stem": "Choose the grammatically correct sentence.",
+    "options": [
+      "Hardly had he arrived when the phone rang.",
+      "Hardly he had arrived when the phone rang.",
+      "Hardly had he arrived than the phone rang.",
+      "Hardly did he arrived when the phone rang."
+    ],
+    "answer": 0,
+    "explanation": "A sentence starting with 'hardly' uses inversion (had he arrived) and pairs 'hardly' with 'when', not 'than'.",
+    "tags": [
+      "inversion",
+      "hardly...when"
+    ]
+  },
+  {
+    "topic": "Sentence Correction",
+    "difficulty": "medium",
+    "stem": "Choose the grammatically correct sentence.",
+    "options": [
+      "I look forward to meet you.",
+      "I look forward to meeting you.",
+      "I look forward for meeting you.",
+      "I look forward to met you."
+    ],
+    "answer": 1,
+    "explanation": "In 'look forward to', 'to' is a preposition, so it is followed by a gerund (meeting), not a base verb.",
+    "tags": [
+      "gerund"
+    ]
+  },
+  {
+    "topic": "Sentence Correction",
+    "difficulty": "hard",
+    "stem": "Choose the grammatically correct sentence.",
+    "options": [
+      "Having finished the exam, the hall was left by the students.",
+      "Having finished the exam, the students left the hall.",
+      "Having finish the exam, the students left the hall.",
+      "Having finished the exam, the students leaving the hall."
+    ],
+    "answer": 1,
+    "explanation": "The opening participle phrase must describe the subject that follows. The students finished the exam, so 'the students' must be the subject; the other options have a dangling modifier or broken verb forms.",
+    "tags": [
+      "dangling modifier",
+      "participles"
+    ]
+  },
+  {
+    "topic": "Sentence Correction",
+    "difficulty": "medium",
+    "stem": "Choose the grammatically correct sentence.",
+    "options": [
+      "Please return back the book by Friday.",
+      "Please return the book by Friday.",
+      "Please returned the book by Friday.",
+      "Please return the book till Friday."
+    ],
+    "answer": 1,
+    "explanation": "'Return' already means 'give back', so 'return back' is redundant. A deadline uses 'by', not 'till'.",
+    "tags": [
+      "redundancy"
+    ]
+  },
+  {
+    "topic": "Sentence Correction",
+    "difficulty": "medium",
+    "stem": "Choose the grammatically correct sentence.",
+    "options": [
+      "The reason he failed is because he did not study.",
+      "The reason why he failed is because of he did not study.",
+      "The reason he failed was due to he did not study.",
+      "The reason he failed is that he did not study."
+    ],
+    "answer": 3,
+    "explanation": "After 'the reason ... is', formal English uses a 'that' clause. 'The reason is because' is redundant, as both words express cause.",
+    "tags": [
+      "redundancy",
+      "formal usage"
+    ]
+  },
+  {
+    "topic": "Sentence Correction",
+    "difficulty": "hard",
+    "stem": "Choose the grammatically correct sentence.",
+    "options": [
+      "Not only she won the race, but she also broke the record.",
+      "Not only did she won the race, but also she broke the record.",
+      "Not only did she win the race, but she also broke the record.",
+      "Not only did she win the race, but also broke she the record."
+    ],
+    "answer": 2,
+    "explanation": "When a sentence opens with 'Not only', the clause is inverted (did she win), using the base verb after 'did'. The second clause keeps normal order: but she also broke.",
+    "tags": [
+      "inversion",
+      "not only...but also"
+    ]
+  },
+  {
+    "topic": "Word Analogies",
+    "difficulty": "easy",
+    "stem": "PEN : WRITE :: KNIFE : ?",
+    "options": [
+      "Sharp",
+      "Kitchen",
+      "Steel",
+      "Cut"
+    ],
+    "answer": 3,
+    "explanation": "A pen is the tool used to write. A knife is the tool used to cut (tool : function).",
+    "tags": [
+      "tool-function"
+    ]
+  },
+  {
+    "topic": "Word Analogies",
+    "difficulty": "easy",
+    "stem": "BIRD : FLOCK :: FISH : ?",
+    "options": [
+      "Herd",
+      "School",
+      "Pack",
+      "Colony"
+    ],
+    "answer": 1,
+    "explanation": "A group of birds is a flock; a group of fish is a school. Herd and pack are used for land animals.",
+    "tags": [
+      "collective nouns"
+    ]
+  },
+  {
+    "topic": "Word Analogies",
+    "difficulty": "medium",
+    "stem": "THERMOMETER : TEMPERATURE :: BAROMETER : ?",
+    "options": [
+      "Humidity",
+      "Wind speed",
+      "Pressure",
+      "Rainfall"
+    ],
+    "answer": 2,
+    "explanation": "A thermometer measures temperature; a barometer measures atmospheric pressure (instrument : quantity measured).",
+    "tags": [
+      "instrument-measure"
+    ]
+  },
+  {
+    "topic": "Word Analogies",
+    "difficulty": "medium",
+    "stem": "AUTHOR : NOVEL :: COMPOSER : ?",
+    "options": [
+      "Orchestra",
+      "Instrument",
+      "Conductor",
+      "Symphony"
+    ],
+    "answer": 3,
+    "explanation": "An author creates a novel; a composer creates a symphony (creator : creation).",
+    "tags": [
+      "creator-creation"
+    ]
+  },
+  {
+    "topic": "Word Analogies",
+    "difficulty": "easy",
+    "stem": "CATERPILLAR : BUTTERFLY :: TADPOLE : ?",
+    "options": [
+      "Fish",
+      "Pond",
+      "Frog",
+      "Lizard"
+    ],
+    "answer": 2,
+    "explanation": "A caterpillar develops into a butterfly; a tadpole develops into a frog (young stage : adult form).",
+    "tags": [
+      "life cycle"
+    ]
+  },
+  {
+    "topic": "Word Analogies",
+    "difficulty": "hard",
+    "stem": "ORNITHOLOGY : BIRDS :: ENTOMOLOGY : ?",
+    "options": [
+      "Words",
+      "Insects",
+      "Fungi",
+      "Fossils"
+    ],
+    "answer": 1,
+    "explanation": "Ornithology is the study of birds; entomology is the study of insects. 'Words' is a trap: that is etymology.",
+    "tags": [
+      "fields of study"
+    ]
+  },
+  {
+    "topic": "Word Analogies",
+    "difficulty": "hard",
+    "stem": "PEDANTIC : LEARNING :: SANCTIMONIOUS : ?",
+    "options": [
+      "Morality",
+      "Wealth",
+      "Humility",
+      "Courage"
+    ],
+    "answer": 0,
+    "explanation": "A pedantic person makes an excessive show of learning. A sanctimonious person makes an excessive show of moral superiority.",
+    "tags": [
+      "advanced",
+      "character traits"
+    ]
+  },
+  {
+    "topic": "Articles & Determiners",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: She is ___ honest woman.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article needed"
+    ],
+    "answer": 1,
+    "explanation": "'Honest' begins with a silent h, so it starts with a vowel sound. 'An' is used before vowel sounds.",
+    "tags": [
+      "a/an"
+    ]
+  },
+  {
+    "topic": "Articles & Determiners",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: He is ___ European by birth.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article needed"
+    ],
+    "answer": 0,
+    "explanation": "'European' begins with a 'yoo' (consonant y) sound, so it takes 'a' even though it is spelled with a vowel.",
+    "tags": [
+      "a/an",
+      "sound rule"
+    ]
+  },
+  {
+    "topic": "Articles & Determiners",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: ___ sun rises in the east.",
+    "options": [
+      "The",
+      "A",
+      "An",
+      "No article needed"
+    ],
+    "answer": 0,
+    "explanation": "Things that are unique, such as the sun and the moon, take the definite article 'the'.",
+    "tags": [
+      "definite article"
+    ]
+  },
+  {
+    "topic": "Articles & Determiners",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: There isn't ___ milk left in the bottle.",
+    "options": [
+      "many",
+      "much",
+      "few",
+      "a few"
+    ],
+    "answer": 1,
+    "explanation": "Milk is uncountable. 'Much' goes with uncountable nouns, especially in negatives; 'many', 'few' and 'a few' go with countable nouns.",
+    "tags": [
+      "countable/uncountable"
+    ]
+  },
+  {
+    "topic": "Articles & Determiners",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: He has ___ friends, so he never feels lonely.",
+    "options": [
+      "few",
+      "little",
+      "many",
+      "much"
+    ],
+    "answer": 2,
+    "explanation": "'Friends' is countable, so 'little' and 'much' are wrong. 'Few' (hardly any) would contradict 'never feels lonely', so 'many' fits.",
+    "tags": [
+      "quantifiers"
+    ]
+  },
+  {
+    "topic": "Articles & Determiners",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: ___ Indus is the longest river in Pakistan.",
+    "options": [
+      "A",
+      "An",
+      "No article needed",
+      "The"
+    ],
+    "answer": 3,
+    "explanation": "Names of rivers, seas and oceans take 'the': the Indus, the Arabian Sea.",
+    "tags": [
+      "definite article",
+      "proper nouns"
+    ]
+  },
+  {
+    "topic": "Articles & Determiners",
+    "difficulty": "hard",
+    "stem": "Fill in the blank: He gave me ___ advice that proved very useful.",
+    "options": [
+      "some",
+      "an",
+      "many",
+      "a few"
+    ],
+    "answer": 0,
+    "explanation": "'Advice' is uncountable, so it cannot take 'an', 'many' or 'a few'. 'Some' works with uncountable nouns.",
+    "tags": [
+      "uncountable nouns"
+    ]
+  },
+  {
+    "topic": "Subject-Verb Agreement",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: The list of items ___ on the desk.",
+    "options": [
+      "are",
+      "were",
+      "is",
+      "be"
+    ],
+    "answer": 2,
+    "explanation": "The subject is 'list' (singular); 'of items' is only a modifying phrase. A singular subject takes 'is'.",
+    "tags": [
+      "intervening phrase"
+    ]
+  },
+  {
+    "topic": "Subject-Verb Agreement",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: Neither the teacher nor the students ___ present.",
+    "options": [
+      "were",
+      "was",
+      "is",
+      "has been"
+    ],
+    "answer": 0,
+    "explanation": "With 'neither ... nor', the verb agrees with the nearer subject. 'Students' is plural and in the past context, so 'were' is correct.",
+    "tags": [
+      "neither/nor",
+      "proximity"
+    ]
+  },
+  {
+    "topic": "Subject-Verb Agreement",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: Mathematics ___ my favourite subject.",
+    "options": [
+      "are",
+      "is",
+      "were",
+      "have"
+    ],
+    "answer": 1,
+    "explanation": "Names of subjects ending in -s, such as mathematics and physics, are singular and take a singular verb.",
+    "tags": [
+      "singular nouns ending in s"
+    ]
+  },
+  {
+    "topic": "Subject-Verb Agreement",
+    "difficulty": "easy",
+    "stem": "Fill in the blank: Each of the players ___ given a medal.",
+    "options": [
+      "were",
+      "are",
+      "was",
+      "have been"
+    ],
+    "answer": 2,
+    "explanation": "'Each' is singular, so it takes a singular verb even when followed by 'of the players'.",
+    "tags": [
+      "each/every"
+    ]
+  },
+  {
+    "topic": "Subject-Verb Agreement",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: The committee ___ reached its decision.",
+    "options": [
+      "has",
+      "have",
+      "are",
+      "were"
+    ],
+    "answer": 0,
+    "explanation": "The committee is acting as one unit, shown by 'its'. A collective noun acting as a unit takes a singular verb: has.",
+    "tags": [
+      "collective nouns"
+    ]
+  },
+  {
+    "topic": "Subject-Verb Agreement",
+    "difficulty": "medium",
+    "stem": "Fill in the blank: Bread and butter ___ his usual breakfast.",
+    "options": [
+      "are",
+      "is",
+      "were",
+      "have"
+    ],
+    "answer": 1,
+    "explanation": "Two nouns joined by 'and' that name one idea or dish (bread and butter) take a singular verb.",
+    "tags": [
+      "compound subject"
+    ]
+  },
+  {
+    "topic": "Subject-Verb Agreement",
+    "difficulty": "hard",
+    "stem": "Fill in the blank: A number of students ___ absent today.",
+    "options": [
+      "are",
+      "is",
+      "was",
+      "has"
+    ],
+    "answer": 0,
+    "explanation": "'A number of' means 'many' and takes a plural verb. In contrast, 'the number of' is singular.",
+    "tags": [
+      "a number/the number"
+    ]
+  },
+  {
+    "topic": "Subject-Verb Agreement",
+    "difficulty": "hard",
+    "stem": "Fill in the blank: Physics, as well as chemistry, ___ taught by Mr. Khan.",
+    "options": [
+      "are",
+      "were",
+      "have been",
+      "is"
+    ],
+    "answer": 3,
+    "explanation": "With 'as well as', the verb agrees with the first subject (physics), which is singular, so 'is' is correct.",
+    "tags": [
+      "as well as"
+    ]
+  }
+]

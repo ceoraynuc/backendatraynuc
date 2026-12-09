@@ -1,0 +1,814 @@
+[
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "easy",
+    "stem": "Which component is often called the 'brain' of the computer?",
+    "options": [
+      "RAM",
+      "Hard disk",
+      "CPU",
+      "Monitor"
+    ],
+    "answer": 2,
+    "explanation": "The Central Processing Unit carries out instructions and controls the other components, so it is called the brain of the computer.",
+    "tags": [
+      "CPU"
+    ]
+  },
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "easy",
+    "stem": "Which of the following is an input device?",
+    "options": [
+      "Printer",
+      "Scanner",
+      "Monitor",
+      "Speaker"
+    ],
+    "answer": 1,
+    "explanation": "A scanner sends data (an image of a page) into the computer. Printers, monitors and speakers are output devices.",
+    "tags": [
+      "input devices"
+    ]
+  },
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "easy",
+    "stem": "Which type of memory loses its contents when the power is switched off?",
+    "options": [
+      "ROM",
+      "Hard disk",
+      "Solid-state drive (SSD)",
+      "RAM"
+    ],
+    "answer": 3,
+    "explanation": "RAM is volatile memory: it needs power to keep data. ROM, hard disks and SSDs are non-volatile.",
+    "tags": [
+      "memory",
+      "volatile"
+    ]
+  },
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "hard",
+    "stem": "Which of the following is the fastest storage that the CPU can access?",
+    "options": [
+      "Main memory (RAM)",
+      "Solid-state drive (SSD)",
+      "CPU registers",
+      "Hard disk drive"
+    ],
+    "answer": 2,
+    "explanation": "Registers are built into the CPU itself and are accessed within a single clock cycle. RAM is slower, and SSDs and hard disks are slower still.",
+    "tags": [
+      "memory hierarchy"
+    ]
+  },
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "medium",
+    "stem": "The Arithmetic Logic Unit (ALU) is part of the:",
+    "options": [
+      "CPU",
+      "RAM",
+      "Hard disk",
+      "Power supply unit"
+    ],
+    "answer": 0,
+    "explanation": "The CPU contains the ALU (which does arithmetic and logical operations), the control unit and registers.",
+    "tags": [
+      "ALU",
+      "CPU"
+    ]
+  },
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "medium",
+    "stem": "In traditional binary units, 1 kilobyte (KB) is equal to:",
+    "options": [
+      "1000 bits",
+      "1024 bytes",
+      "1024 bits",
+      "512 bytes"
+    ],
+    "answer": 1,
+    "explanation": "In binary units, 1 KB = 2¹⁰ = 1024 bytes. (A byte is 8 bits, so a kilobyte is far more than 1024 bits.)",
+    "tags": [
+      "storage units"
+    ]
+  },
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "medium",
+    "stem": "Which component converts AC mains electricity into the low-voltage DC used inside a desktop computer?",
+    "options": [
+      "Motherboard",
+      "CMOS battery",
+      "Graphics card",
+      "Power supply unit (PSU)"
+    ],
+    "answer": 3,
+    "explanation": "The PSU (often a switched-mode power supply) converts AC from the wall socket into DC voltages such as 12 V, 5 V and 3.3 V for the components.",
+    "tags": [
+      "PSU"
+    ]
+  },
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "hard",
+    "stem": "Which type of memory must be refreshed thousands of times per second to keep its data?",
+    "options": [
+      "SRAM",
+      "ROM",
+      "DRAM",
+      "Flash memory"
+    ],
+    "answer": 2,
+    "explanation": "DRAM stores each bit as charge in a tiny capacitor that leaks, so it must be refreshed regularly. SRAM uses flip-flops and needs no refresh while powered.",
+    "tags": [
+      "DRAM",
+      "SRAM"
+    ]
+  },
+  {
+    "topic": "Hardware & Components",
+    "difficulty": "medium",
+    "stem": "Which firmware runs the Power-On Self-Test (POST) when a PC is switched on?",
+    "options": [
+      "Device driver",
+      "BIOS/UEFI",
+      "Operating system kernel",
+      "Compiler"
+    ],
+    "answer": 1,
+    "explanation": "BIOS or UEFI firmware, stored on a chip on the motherboard, runs first: it performs POST and then loads the operating system.",
+    "tags": [
+      "BIOS",
+      "boot"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "easy",
+    "stem": "What is the binary representation of decimal 10?",
+    "options": [
+      "1100",
+      "1001",
+      "1010",
+      "0110"
+    ],
+    "answer": 2,
+    "explanation": "10 = 8 + 2 = 1×2³ + 0×2² + 1×2¹ + 0×2⁰, which is 1010.",
+    "tags": [
+      "decimal to binary"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "easy",
+    "stem": "What is the decimal value of binary 1111?",
+    "options": [
+      "16",
+      "14",
+      "31",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "1111₂ = 8 + 4 + 2 + 1 = 15.",
+    "tags": [
+      "binary to decimal"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "medium",
+    "stem": "What is decimal 255 in hexadecimal?",
+    "options": [
+      "FE",
+      "F0",
+      "FF",
+      "100"
+    ],
+    "answer": 2,
+    "explanation": "255 = 15 × 16 + 15. Fifteen is F in hexadecimal, so 255 = FF. (100 in hex is 256.)",
+    "tags": [
+      "hexadecimal"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "medium",
+    "stem": "What is the octal number 17 in decimal?",
+    "options": [
+      "17",
+      "13",
+      "71",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "17₈ = 1 × 8 + 7 = 15.",
+    "tags": [
+      "octal"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "medium",
+    "stem": "What is the binary sum 1011 + 0110?",
+    "options": [
+      "1101",
+      "10001",
+      "10011",
+      "11001"
+    ],
+    "answer": 1,
+    "explanation": "1011 is 11 and 0110 is 6 in decimal. 11 + 6 = 17, which is 10001 in binary.",
+    "tags": [
+      "binary addition"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "medium",
+    "stem": "What is the decimal value of binary 110.1?",
+    "options": [
+      "6.5",
+      "6.1",
+      "12.5",
+      "3.5"
+    ],
+    "answer": 0,
+    "explanation": "The integer part 110₂ is 6. The first place after the binary point is worth 2⁻¹ = 0.5. Total: 6.5.",
+    "tags": [
+      "binary fractions"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "hard",
+    "stem": "What is the 8-bit two's complement representation of −5?",
+    "options": [
+      "11111010",
+      "10000101",
+      "11111011",
+      "11111100"
+    ],
+    "answer": 2,
+    "explanation": "Write +5 as 00000101, invert the bits to get 11111010 (one's complement), then add 1: 11111011.",
+    "tags": [
+      "two's complement"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "medium",
+    "stem": "What range of integers can an 8-bit two's complement number represent?",
+    "options": [
+      "−127 to 127",
+      "−128 to 127",
+      "0 to 255",
+      "−128 to 128"
+    ],
+    "answer": 1,
+    "explanation": "With n bits, two's complement covers −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. For n = 8 that is −128 to 127. (0 to 255 is the unsigned range.)",
+    "tags": [
+      "two's complement",
+      "range"
+    ]
+  },
+  {
+    "topic": "Number Systems",
+    "difficulty": "easy",
+    "stem": "How many bits make up a nibble?",
+    "options": [
+      "8",
+      "4",
+      "2",
+      "16"
+    ],
+    "answer": 1,
+    "explanation": "A nibble is half a byte, so it has 4 bits. One hexadecimal digit represents exactly one nibble.",
+    "tags": [
+      "units"
+    ]
+  },
+  {
+    "topic": "Software & Operating Systems",
+    "difficulty": "easy",
+    "stem": "Which of the following is an operating system?",
+    "options": [
+      "Linux",
+      "Microsoft Excel",
+      "Google Chrome",
+      "Adobe Photoshop"
+    ],
+    "answer": 0,
+    "explanation": "Linux manages hardware and runs other programs, so it is an operating system. Excel, Chrome and Photoshop are application software.",
+    "tags": [
+      "operating systems"
+    ]
+  },
+  {
+    "topic": "Software & Operating Systems",
+    "difficulty": "easy",
+    "stem": "Which of the following is system software?",
+    "options": [
+      "Device driver",
+      "Spreadsheet program",
+      "Web browser",
+      "Media player"
+    ],
+    "answer": 0,
+    "explanation": "System software helps run and control the computer. A device driver lets the OS communicate with hardware; the others are applications for users.",
+    "tags": [
+      "system software"
+    ]
+  },
+  {
+    "topic": "Software & Operating Systems",
+    "difficulty": "medium",
+    "stem": "Which program translates an entire high-level program into machine code before it is run?",
+    "options": [
+      "Interpreter",
+      "Loader",
+      "Linker",
+      "Compiler"
+    ],
+    "answer": 3,
+    "explanation": "A compiler translates the whole source program at once into an executable. An interpreter translates and runs one statement at a time.",
+    "tags": [
+      "translators"
+    ]
+  },
+  {
+    "topic": "Software & Operating Systems",
+    "difficulty": "medium",
+    "stem": "Which operating-system technique uses disk space so that programs can use more memory than the physical RAM?",
+    "options": [
+      "Virtual memory",
+      "Cache memory",
+      "Spooling",
+      "Defragmentation"
+    ],
+    "answer": 0,
+    "explanation": "Virtual memory keeps parts of programs on disk (in a page file or swap space) and moves them into RAM when needed.",
+    "tags": [
+      "memory management"
+    ]
+  },
+  {
+    "topic": "Software & Operating Systems",
+    "difficulty": "easy",
+    "stem": "Which of the following is NOT a function of an operating system?",
+    "options": [
+      "Memory management",
+      "Editing photographs",
+      "Process scheduling",
+      "File management"
+    ],
+    "answer": 1,
+    "explanation": "Managing memory, scheduling processes and managing files are core OS jobs. Photo editing is done by application software.",
+    "tags": [
+      "OS functions"
+    ]
+  },
+  {
+    "topic": "Software & Operating Systems",
+    "difficulty": "hard",
+    "stem": "A deadlock in an operating system occurs when:",
+    "options": [
+      "Two or more processes each wait for a resource held by another, so none can proceed",
+      "A process uses too much CPU time",
+      "The system runs out of disk space",
+      "A program contains a syntax error"
+    ],
+    "answer": 0,
+    "explanation": "In a deadlock, processes hold resources while waiting for resources that other waiting processes hold. The circular wait means none of them can continue.",
+    "tags": [
+      "deadlock",
+      "processes"
+    ]
+  },
+  {
+    "topic": "Software & Operating Systems",
+    "difficulty": "medium",
+    "stem": "Which CPU scheduling algorithm gives each ready process a fixed time slice in turn?",
+    "options": [
+      "First-Come, First-Served",
+      "Shortest Job First",
+      "Priority scheduling",
+      "Round Robin"
+    ],
+    "answer": 3,
+    "explanation": "Round Robin gives every process a fixed time quantum in a circular queue. A process that does not finish goes to the back of the queue.",
+    "tags": [
+      "scheduling"
+    ]
+  },
+  {
+    "topic": "Software & Operating Systems",
+    "difficulty": "hard",
+    "stem": "In operating systems, 'thrashing' refers to:",
+    "options": [
+      "Overheating of the CPU",
+      "Deleting temporary files",
+      "A virus spreading through files",
+      "Excessive paging, so the system spends more time swapping pages than doing useful work"
+    ],
+    "answer": 3,
+    "explanation": "When processes have too few memory frames, page faults happen constantly. The CPU then spends most of its time moving pages between RAM and disk, which is called thrashing.",
+    "tags": [
+      "virtual memory",
+      "paging"
+    ]
+  },
+  {
+    "topic": "Networking & Internet",
+    "difficulty": "easy",
+    "stem": "What does WWW stand for?",
+    "options": [
+      "World Web Window",
+      "World Wide Web",
+      "Wide World Web",
+      "World Wireless Web"
+    ],
+    "answer": 1,
+    "explanation": "WWW is the World Wide Web: a system of linked web pages accessed over the Internet using browsers.",
+    "tags": [
+      "abbreviations"
+    ]
+  },
+  {
+    "topic": "Networking & Internet",
+    "difficulty": "easy",
+    "stem": "Which device forwards data packets between different networks using IP addresses?",
+    "options": [
+      "Hub",
+      "Router",
+      "Repeater",
+      "Switch"
+    ],
+    "answer": 1,
+    "explanation": "A router works at the network layer and chooses paths between networks using IP addresses. Hubs and repeaters simply pass signals on, and a switch forwards frames within one network using MAC addresses.",
+    "tags": [
+      "network devices"
+    ]
+  },
+  {
+    "topic": "Networking & Internet",
+    "difficulty": "easy",
+    "stem": "Which protocol is used to send email?",
+    "options": [
+      "FTP",
+      "HTTP",
+      "SMTP",
+      "DNS"
+    ],
+    "answer": 2,
+    "explanation": "SMTP (Simple Mail Transfer Protocol) sends email. FTP transfers files, HTTP transfers web pages, and DNS resolves names.",
+    "tags": [
+      "protocols"
+    ]
+  },
+  {
+    "topic": "Networking & Internet",
+    "difficulty": "medium",
+    "stem": "What is the main function of DNS?",
+    "options": [
+      "Translating domain names into IP addresses",
+      "Assigning IP addresses to devices automatically",
+      "Encrypting web traffic",
+      "Transferring files between computers"
+    ],
+    "answer": 0,
+    "explanation": "DNS (Domain Name System) turns names like example.com into IP addresses. Automatic IP assignment is done by DHCP.",
+    "tags": [
+      "DNS"
+    ]
+  },
+  {
+    "topic": "Networking & Internet",
+    "difficulty": "medium",
+    "stem": "What is the default port number for HTTPS?",
+    "options": [
+      "80",
+      "21",
+      "25",
+      "443"
+    ],
+    "answer": 3,
+    "explanation": "HTTPS uses port 443 by default. Port 80 is HTTP, 21 is FTP and 25 is SMTP.",
+    "tags": [
+      "ports"
+    ]
+  },
+  {
+    "topic": "Networking & Internet",
+    "difficulty": "medium",
+    "stem": "How many bits are there in an IPv4 address?",
+    "options": [
+      "64",
+      "128",
+      "48",
+      "32"
+    ],
+    "answer": 3,
+    "explanation": "An IPv4 address has 32 bits, written as four 8-bit numbers (e.g. 192.168.1.1). IPv6 uses 128 bits, and MAC addresses use 48.",
+    "tags": [
+      "IP addressing"
+    ]
+  },
+  {
+    "topic": "Networking & Internet",
+    "difficulty": "medium",
+    "stem": "Which layer of the OSI model is responsible for routing packets between networks?",
+    "options": [
+      "Data link layer",
+      "Network layer",
+      "Transport layer",
+      "Session layer"
+    ],
+    "answer": 1,
+    "explanation": "The network layer (layer 3) handles logical addressing and routing, for example with IP. The data link layer handles delivery within one local network.",
+    "tags": [
+      "OSI model"
+    ]
+  },
+  {
+    "topic": "Networking & Internet",
+    "difficulty": "hard",
+    "stem": "How many usable host addresses are there in a /24 IPv4 subnet?",
+    "options": [
+      "256",
+      "255",
+      "254",
+      "252"
+    ],
+    "answer": 2,
+    "explanation": "A /24 leaves 8 host bits, giving 2⁸ = 256 addresses. Two are reserved (the network address and the broadcast address), so 254 are usable.",
+    "tags": [
+      "subnetting"
+    ]
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "difficulty": "easy",
+    "stem": "Which of the following is NOT a loop statement in C/C++?",
+    "options": [
+      "if",
+      "for",
+      "while",
+      "do-while"
+    ],
+    "answer": 0,
+    "explanation": "for, while and do-while repeat code. 'if' is a selection (decision) statement, not a loop.",
+    "tags": [
+      "control structures"
+    ]
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "difficulty": "easy",
+    "stem": "In C, C++, Java and Python, what is the value of 17 % 5?",
+    "options": [
+      "2",
+      "3",
+      "3.4",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The % operator gives the remainder. 17 = 3 × 5 + 2, so the remainder is 2.",
+    "tags": [
+      "operators",
+      "modulus"
+    ]
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "difficulty": "medium",
+    "stem": "In C, if a and b are int variables with a = 7 and b = 2, what is the value of a / b?",
+    "options": [
+      "3",
+      "3.5",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "Dividing two integers in C performs integer division, which drops the fractional part. 7 / 2 = 3.",
+    "tags": [
+      "integer division"
+    ]
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "difficulty": "medium",
+    "stem": "After the statements x = 5; x += 3; x *= 2; what is the value of x?",
+    "options": [
+      "13",
+      "11",
+      "16",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "x += 3 makes x = 8. Then x *= 2 makes x = 16.",
+    "tags": [
+      "assignment operators"
+    ]
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "difficulty": "easy",
+    "stem": "Which data structure follows the Last-In, First-Out (LIFO) principle?",
+    "options": [
+      "Queue",
+      "Array",
+      "Hash table",
+      "Stack"
+    ],
+    "answer": 3,
+    "explanation": "In a stack, the last item pushed is the first one popped (LIFO). A queue is First-In, First-Out.",
+    "tags": [
+      "data structures"
+    ]
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "difficulty": "medium",
+    "stem": "How many times does the body of for (i = 0; i < 10; i += 3) execute?",
+    "options": [
+      "3",
+      "10",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "i takes the values 0, 3, 6 and 9. The next value, 12, fails the condition i < 10, so the body runs 4 times.",
+    "tags": [
+      "loops",
+      "tracing"
+    ]
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "difficulty": "hard",
+    "stem": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "answer": 0,
+    "explanation": "Each comparison halves the remaining search range, so at most about log₂ n steps are needed.",
+    "tags": [
+      "complexity",
+      "searching"
+    ]
+  },
+  {
+    "topic": "Programming Fundamentals",
+    "difficulty": "hard",
+    "stem": "In Python, what does print(2 ** 3 ** 2) output?",
+    "options": [
+      "64",
+      "512",
+      "36",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "The ** operator is right-associative, so the expression is 2 ** (3 ** 2) = 2 ** 9 = 512. Evaluating left to right would give 64.",
+    "tags": [
+      "operator precedence",
+      "Python"
+    ]
+  },
+  {
+    "topic": "Logic Gates & Data Representation",
+    "difficulty": "easy",
+    "stem": "Which logic gate gives output 1 only when all of its inputs are 1?",
+    "options": [
+      "OR",
+      "AND",
+      "NOR",
+      "XOR"
+    ],
+    "answer": 1,
+    "explanation": "An AND gate outputs 1 only if every input is 1. OR outputs 1 if at least one input is 1.",
+    "tags": [
+      "basic gates"
+    ]
+  },
+  {
+    "topic": "Logic Gates & Data Representation",
+    "difficulty": "easy",
+    "stem": "Which logic gate is also known as an inverter?",
+    "options": [
+      "AND",
+      "NOT",
+      "OR",
+      "XOR"
+    ],
+    "answer": 1,
+    "explanation": "A NOT gate has one input and outputs its opposite (0 becomes 1, 1 becomes 0), so it is called an inverter.",
+    "tags": [
+      "basic gates"
+    ]
+  },
+  {
+    "topic": "Logic Gates & Data Representation",
+    "difficulty": "easy",
+    "stem": "The ASCII code of 'A' is 65. What is the ASCII code of 'D'?",
+    "options": [
+      "68",
+      "67",
+      "69",
+      "100"
+    ],
+    "answer": 0,
+    "explanation": "Capital letters have consecutive ASCII codes: A = 65, B = 66, C = 67, D = 68.",
+    "tags": [
+      "ASCII"
+    ]
+  },
+  {
+    "topic": "Logic Gates & Data Representation",
+    "difficulty": "medium",
+    "stem": "A two-input XOR gate gives output 1 when:",
+    "options": [
+      "The two inputs are different",
+      "Both inputs are 1",
+      "Both inputs are 0",
+      "Both inputs are the same"
+    ],
+    "answer": 0,
+    "explanation": "XOR (exclusive OR) outputs 1 for inputs 01 and 10, and 0 for 00 and 11. In other words, it outputs 1 exactly when the inputs differ.",
+    "tags": [
+      "XOR"
+    ]
+  },
+  {
+    "topic": "Logic Gates & Data Representation",
+    "difficulty": "medium",
+    "stem": "Which pair of gates are called universal gates?",
+    "options": [
+      "AND and OR",
+      "XOR and XNOR",
+      "NOT and AND",
+      "NAND and NOR"
+    ],
+    "answer": 3,
+    "explanation": "Any Boolean function can be built using only NAND gates, or only NOR gates. That is why they are called universal.",
+    "tags": [
+      "universal gates"
+    ]
+  },
+  {
+    "topic": "Logic Gates & Data Representation",
+    "difficulty": "medium",
+    "stem": "Using Boolean algebra, $A + A \\cdot B$ simplifies to:",
+    "options": [
+      "$B$",
+      "$A \\cdot B$",
+      "$A$",
+      "$A + B$"
+    ],
+    "answer": 2,
+    "explanation": "Factor out $A$: $A(1 + B) = A \\cdot 1 = A$. This is the absorption law.",
+    "tags": [
+      "Boolean algebra",
+      "absorption"
+    ]
+  },
+  {
+    "topic": "Logic Gates & Data Representation",
+    "difficulty": "hard",
+    "stem": "By De Morgan's theorem, $\\overline{A \\cdot B}$ equals:",
+    "options": [
+      "$\\overline{A} \\cdot \\overline{B}$",
+      "$A + B$",
+      "$\\overline{A} + \\overline{B}$",
+      "$\\overline{A + B}$"
+    ],
+    "answer": 2,
+    "explanation": "De Morgan's theorem says the complement of a product is the sum of the complements: $\\overline{A \\cdot B} = \\overline{A} + \\overline{B}$. So a NAND gate equals an OR gate with inverted inputs.",
+    "tags": [
+      "De Morgan"
+    ]
+  },
+  {
+    "topic": "Logic Gates & Data Representation",
+    "difficulty": "hard",
+    "stem": "Simplify $(A + B)(A + \\overline{B})$.",
+    "options": [
+      "$B$",
+      "$A + B$",
+      "$A$",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "Expand: $AA + A\\overline{B} + AB + B\\overline{B} = A + A(\\overline{B} + B) + 0 = A + A = A$.",
+    "tags": [
+      "Boolean algebra"
+    ]
+  }
+]

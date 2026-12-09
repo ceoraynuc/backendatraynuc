@@ -1,0 +1,1001 @@
+[
+  {
+    "topic": "Measurements & Units",
+    "difficulty": "easy",
+    "stem": "What is the dimensional formula of power?",
+    "options": [
+      "$[ML^2T^{-3}]$",
+      "$[ML^2T^{-2}]$",
+      "$[MLT^{-2}]$",
+      "$[ML^2T^{-1}]$"
+    ],
+    "answer": 0,
+    "explanation": "Power is work divided by time. Work has dimensions $[ML^2T^{-2}]$; dividing by time $[T]$ gives $[ML^2T^{-3}]$.",
+    "tags": [
+      "dimensions",
+      "power"
+    ]
+  },
+  {
+    "topic": "Measurements & Units",
+    "difficulty": "medium",
+    "stem": "Which pair of physical quantities has the same dimensions?",
+    "options": [
+      "Impulse and force",
+      "Work and torque",
+      "Momentum and energy",
+      "Pressure and force"
+    ],
+    "answer": 1,
+    "explanation": "Work is force times displacement and torque is force times perpendicular distance, so both are $[ML^2T^{-2}]$. Impulse equals momentum, not force; momentum and energy differ by a factor of velocity; pressure is force per area.",
+    "tags": [
+      "dimensions"
+    ]
+  },
+  {
+    "topic": "Measurements & Units",
+    "difficulty": "easy",
+    "stem": "Which of the following is an SI base unit?",
+    "options": [
+      "Newton",
+      "Joule",
+      "Kelvin",
+      "Coulomb"
+    ],
+    "answer": 2,
+    "explanation": "The seven SI base units are metre, kilogram, second, ampere, kelvin, mole and candela. Newton, joule and coulomb are derived units built from these.",
+    "tags": [
+      "si-units"
+    ]
+  },
+  {
+    "topic": "Measurements & Units",
+    "difficulty": "medium",
+    "stem": "How many significant figures are there in 0.004050?",
+    "options": [
+      "7",
+      "3",
+      "6",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Leading zeros are never significant, so start counting at the 4. The digits 4, 0, 5 and the trailing 0 after the decimal point are significant, giving 4 significant figures.",
+    "tags": [
+      "significant-figures"
+    ]
+  },
+  {
+    "topic": "Measurements & Units",
+    "difficulty": "hard",
+    "stem": "A quantity is calculated as $P = \\dfrac{a^2 b}{\\sqrt{c}}$. If the percentage errors in a, b and c are 1%, 2% and 4% respectively, what is the maximum percentage error in P?",
+    "options": [
+      "6%",
+      "7%",
+      "4%",
+      "9%"
+    ],
+    "answer": 0,
+    "explanation": "Percentage errors add after multiplying by the powers: $2(1\\%) + 1(2\\%) + \\tfrac{1}{2}(4\\%)$. This gives 2% + 2% + 2% = 6%.",
+    "tags": [
+      "errors",
+      "uncertainty"
+    ]
+  },
+  {
+    "topic": "Kinematics",
+    "difficulty": "easy",
+    "stem": "The slope of a velocity-time graph represents:",
+    "options": [
+      "Displacement",
+      "Acceleration",
+      "Distance travelled",
+      "Momentum"
+    ],
+    "answer": 1,
+    "explanation": "Slope is the change in velocity divided by the change in time, which is the definition of acceleration. The area under the graph, not its slope, gives displacement.",
+    "tags": [
+      "graphs"
+    ]
+  },
+  {
+    "topic": "Kinematics",
+    "difficulty": "easy",
+    "stem": "The area under a velocity-time graph gives:",
+    "options": [
+      "Acceleration",
+      "Average force",
+      "Displacement",
+      "Jerk"
+    ],
+    "answer": 2,
+    "explanation": "Area under a v-t graph is velocity multiplied by time, which is displacement. Acceleration is the slope of the same graph.",
+    "tags": [
+      "graphs"
+    ]
+  },
+  {
+    "topic": "Kinematics",
+    "difficulty": "medium",
+    "stem": "A ball is thrown vertically upward. Ignoring air resistance, at the highest point of its motion:",
+    "options": [
+      "Both velocity and acceleration are zero",
+      "Its velocity is maximum and acceleration is zero",
+      "Its acceleration reverses direction to point upward",
+      "Its velocity is zero but its acceleration is g downward"
+    ],
+    "answer": 3,
+    "explanation": "At the top the ball momentarily stops, so velocity is zero. Gravity still acts, so the acceleration stays g directed downward throughout the flight.",
+    "tags": [
+      "free-fall",
+      "vertical-motion"
+    ]
+  },
+  {
+    "topic": "Kinematics",
+    "difficulty": "medium",
+    "stem": "Two projectiles are launched with the same speed from level ground. For which pair of launch angles will their horizontal ranges be equal?",
+    "options": [
+      "30° and 60°",
+      "30° and 45°",
+      "20° and 60°",
+      "45° and 60°"
+    ],
+    "answer": 0,
+    "explanation": "Range is $R = \\dfrac{v^2 \\sin 2\\theta}{g}$. Since $\\sin 2\\theta = \\sin(180^\\circ - 2\\theta)$, complementary angles (summing to 90°) give equal ranges; 30° + 60° = 90°.",
+    "tags": [
+      "projectile",
+      "range"
+    ]
+  },
+  {
+    "topic": "Kinematics",
+    "difficulty": "hard",
+    "stem": "A body is dropped from rest. The distances it falls in the 1st, 2nd and 3rd seconds are in the ratio:",
+    "options": [
+      "1 : 2 : 3",
+      "1 : 3 : 5",
+      "1 : 4 : 9",
+      "1 : 1 : 1"
+    ],
+    "answer": 1,
+    "explanation": "Total distances after 1, 2, 3 s are proportional to $1^2, 2^2, 3^2$ = 1, 4, 9. Distances in each separate second are the differences: 1, 4 − 1 = 3, 9 − 4 = 5.",
+    "tags": [
+      "free-fall",
+      "equations-of-motion"
+    ]
+  },
+  {
+    "topic": "Newton's Laws & Dynamics",
+    "difficulty": "easy",
+    "stem": "The inertia of a body depends on its:",
+    "options": [
+      "Velocity",
+      "Volume",
+      "Mass",
+      "Net force acting on it"
+    ],
+    "answer": 2,
+    "explanation": "Inertia is the tendency to resist a change in motion, and mass is its measure. A body's inertia is the same whether it is moving or at rest.",
+    "tags": [
+      "inertia",
+      "first-law"
+    ]
+  },
+  {
+    "topic": "Newton's Laws & Dynamics",
+    "difficulty": "medium",
+    "stem": "A person of mass m stands in a lift that is accelerating upward with acceleration a. The reading of a weighing scale under the person is:",
+    "options": [
+      "$m(g - a)$",
+      "$mg$",
+      "Zero",
+      "$m(g + a)$"
+    ],
+    "answer": 3,
+    "explanation": "Taking upward as positive, $N - mg = ma$, so $N = m(g + a)$. The scale reads the normal force, so the person appears heavier.",
+    "tags": [
+      "apparent-weight",
+      "lift"
+    ]
+  },
+  {
+    "topic": "Newton's Laws & Dynamics",
+    "difficulty": "medium",
+    "stem": "The upward motion of a rocket is best explained by:",
+    "options": [
+      "Newton's third law of motion",
+      "Newton's first law of motion",
+      "The law of universal gravitation",
+      "Pascal's law"
+    ],
+    "answer": 0,
+    "explanation": "The rocket pushes exhaust gases backward and the gases push the rocket forward with an equal and opposite force. This action-reaction pair is Newton's third law (equivalently, conservation of momentum).",
+    "tags": [
+      "third-law",
+      "rocket"
+    ]
+  },
+  {
+    "topic": "Newton's Laws & Dynamics",
+    "difficulty": "hard",
+    "stem": "Blocks of 2 kg and 3 kg are in contact on a frictionless surface. A 10 N horizontal force pushes the 2 kg block, which pushes the 3 kg block. What is the contact force between the blocks?",
+    "options": [
+      "4 N",
+      "6 N",
+      "10 N",
+      "5 N"
+    ],
+    "answer": 1,
+    "explanation": "The common acceleration is $a = 10/(2+3) = 2\\ \\text{m s}^{-2}$. The only horizontal force on the 3 kg block is the contact force, so it equals $3 \\times 2 = 6$ N.",
+    "tags": [
+      "connected-bodies",
+      "second-law"
+    ]
+  },
+  {
+    "topic": "Newton's Laws & Dynamics",
+    "difficulty": "medium",
+    "stem": "Impulse acting on a body is equal to its:",
+    "options": [
+      "Change in kinetic energy",
+      "Rate of change of momentum",
+      "Change in momentum",
+      "Force multiplied by distance"
+    ],
+    "answer": 2,
+    "explanation": "Impulse is force multiplied by the time for which it acts, $F\\Delta t$. From Newton's second law, $F\\Delta t = \\Delta p$. Rate of change of momentum is force itself, and force times distance is work.",
+    "tags": [
+      "impulse",
+      "momentum"
+    ]
+  },
+  {
+    "topic": "Work, Energy & Power",
+    "difficulty": "easy",
+    "stem": "How much work does the centripetal force do on a body in uniform circular motion?",
+    "options": [
+      "$mv^2$",
+      "$\\tfrac{1}{2}mv^2$ per revolution",
+      "A negative amount equal to $mv^2/r$",
+      "Zero"
+    ],
+    "answer": 3,
+    "explanation": "The centripetal force is always perpendicular to the velocity, so $W = Fd\\cos 90^\\circ = 0$. This is why the speed (and kinetic energy) stays constant.",
+    "tags": [
+      "work",
+      "circular-motion"
+    ]
+  },
+  {
+    "topic": "Work, Energy & Power",
+    "difficulty": "medium",
+    "stem": "If the momentum of a body is doubled while its mass stays the same, its kinetic energy becomes:",
+    "options": [
+      "4 times",
+      "2 times",
+      "Half",
+      "8 times"
+    ],
+    "answer": 0,
+    "explanation": "Kinetic energy can be written $K = \\dfrac{p^2}{2m}$. Doubling p multiplies $p^2$ by 4, so K becomes 4 times.",
+    "tags": [
+      "kinetic-energy",
+      "momentum"
+    ]
+  },
+  {
+    "topic": "Work, Energy & Power",
+    "difficulty": "easy",
+    "stem": "The kilowatt-hour (kWh) is a unit of:",
+    "options": [
+      "Power",
+      "Energy",
+      "Force",
+      "Electric current"
+    ],
+    "answer": 1,
+    "explanation": "A kilowatt-hour is power multiplied by time: 1 kWh = 1000 W × 3600 s = $3.6 \\times 10^6$ J. Power multiplied by time is energy.",
+    "tags": [
+      "units",
+      "energy"
+    ]
+  },
+  {
+    "topic": "Work, Energy & Power",
+    "difficulty": "medium",
+    "stem": "A pump raises 100 kg of water through a height of 10 m in 10 s. Taking g = 10 m s⁻², what is the power output of the pump?",
+    "options": [
+      "100 W",
+      "10 000 W",
+      "1000 W",
+      "10 W"
+    ],
+    "answer": 2,
+    "explanation": "Work done = mgh = 100 × 10 × 10 = 10 000 J. Power = work / time = 10 000 / 10 = 1000 W.",
+    "tags": [
+      "power"
+    ]
+  },
+  {
+    "topic": "Work, Energy & Power",
+    "difficulty": "hard",
+    "stem": "Two bodies of masses 1 kg and 4 kg have equal kinetic energies. What is the ratio of their momenta $p_1 : p_2$?",
+    "options": [
+      "1 : 4",
+      "2 : 1",
+      "1 : 16",
+      "1 : 2"
+    ],
+    "answer": 3,
+    "explanation": "From $K = p^2/2m$, $p = \\sqrt{2mK}$. With equal K, $p \\propto \\sqrt{m}$, so $p_1 : p_2 = \\sqrt{1} : \\sqrt{4} = 1 : 2$.",
+    "tags": [
+      "kinetic-energy",
+      "momentum"
+    ]
+  },
+  {
+    "topic": "Circular Motion & Gravitation",
+    "difficulty": "easy",
+    "stem": "For a body in uniform circular motion, the acceleration is directed:",
+    "options": [
+      "Towards the centre of the circle",
+      "Along the tangent to the circle",
+      "Away from the centre",
+      "Perpendicular to the plane of the circle"
+    ],
+    "answer": 0,
+    "explanation": "Although the speed is constant, the direction of velocity keeps changing. The resulting acceleration $v^2/r$ always points toward the centre, which is why it is called centripetal.",
+    "tags": [
+      "centripetal"
+    ]
+  },
+  {
+    "topic": "Circular Motion & Gravitation",
+    "difficulty": "medium",
+    "stem": "Which statement about the escape velocity from the Earth's surface is correct?",
+    "options": [
+      "It increases with the mass of the escaping body",
+      "It does not depend on the mass of the escaping body",
+      "It is equal to the orbital speed of a satellite close to the surface",
+      "It is zero at the Earth's surface"
+    ],
+    "answer": 1,
+    "explanation": "Escape velocity is $v_e = \\sqrt{2GM/R}$, which contains only the Earth's mass and radius. The body's mass cancels when kinetic energy is equated to gravitational binding energy. It is $\\sqrt{2}$ times the near-surface orbital speed, not equal to it.",
+    "tags": [
+      "escape-velocity"
+    ]
+  },
+  {
+    "topic": "Circular Motion & Gravitation",
+    "difficulty": "medium",
+    "stem": "If the orbital speed of a satellite just above the Earth's surface is v, the escape speed from the surface is:",
+    "options": [
+      "2v",
+      "$v/\\sqrt{2}$",
+      "$\\sqrt{2}\\,v$",
+      "v"
+    ],
+    "answer": 2,
+    "explanation": "Orbital speed near the surface is $\\sqrt{GM/R}$ and escape speed is $\\sqrt{2GM/R}$. Their ratio is $\\sqrt{2}$.",
+    "tags": [
+      "escape-velocity",
+      "orbital-velocity"
+    ]
+  },
+  {
+    "topic": "Circular Motion & Gravitation",
+    "difficulty": "hard",
+    "stem": "At a height above the Earth's surface equal to the Earth's radius R, the acceleration due to gravity is:",
+    "options": [
+      "g/2",
+      "$g/\\sqrt{2}$",
+      "g/9",
+      "g/4"
+    ],
+    "answer": 3,
+    "explanation": "Gravity varies as $1/r^2$ where r is the distance from the Earth's centre. At height R, r = 2R, so $g' = g(R/2R)^2 = g/4$.",
+    "tags": [
+      "gravity",
+      "variation-of-g"
+    ]
+  },
+  {
+    "topic": "Circular Motion & Gravitation",
+    "difficulty": "medium",
+    "stem": "An astronaut inside a satellite orbiting the Earth feels weightless because:",
+    "options": [
+      "The astronaut and the satellite are both in free fall with the same acceleration",
+      "Gravity is zero at the height of the satellite",
+      "The outward centrifugal force exceeds gravity",
+      "There is no air inside the satellite"
+    ],
+    "answer": 0,
+    "explanation": "Gravity at orbital heights is still strong (about 90% of surface value for low orbits). Both the astronaut and the craft fall toward Earth with the same acceleration, so the floor exerts no normal force, and the astronaut feels weightless.",
+    "tags": [
+      "weightlessness",
+      "satellites"
+    ]
+  },
+  {
+    "topic": "Oscillations & Waves",
+    "difficulty": "easy",
+    "stem": "In simple harmonic motion, the acceleration of the particle is proportional to its:",
+    "options": [
+      "Velocity, and directed along the velocity",
+      "Displacement from the mean position, and directed towards the mean position",
+      "Displacement from the mean position, and directed away from it",
+      "Square of the displacement"
+    ],
+    "answer": 1,
+    "explanation": "SHM is defined by $a = -\\omega^2 x$. The acceleration is proportional to displacement and the negative sign shows it always points back toward the mean position.",
+    "tags": [
+      "shm"
+    ]
+  },
+  {
+    "topic": "Oscillations & Waves",
+    "difficulty": "medium",
+    "stem": "If the length of a simple pendulum is made four times larger, its time period becomes:",
+    "options": [
+      "Four times as large",
+      "Half as large",
+      "Twice as large",
+      "Unchanged"
+    ],
+    "answer": 2,
+    "explanation": "The period is $T = 2\\pi\\sqrt{L/g}$, so $T \\propto \\sqrt{L}$. Multiplying L by 4 multiplies T by $\\sqrt{4} = 2$.",
+    "tags": [
+      "pendulum"
+    ]
+  },
+  {
+    "topic": "Oscillations & Waves",
+    "difficulty": "easy",
+    "stem": "Sound waves travelling through air are:",
+    "options": [
+      "Transverse mechanical waves",
+      "Electromagnetic waves",
+      "Able to travel through a vacuum",
+      "Longitudinal mechanical waves"
+    ],
+    "answer": 3,
+    "explanation": "In air, sound travels as compressions and rarefactions, with particles vibrating along the direction of travel, which makes it longitudinal. It needs a material medium, so it cannot travel through a vacuum.",
+    "tags": [
+      "sound",
+      "wave-types"
+    ]
+  },
+  {
+    "topic": "Oscillations & Waves",
+    "difficulty": "hard",
+    "stem": "A pipe open at both ends has a fundamental frequency f. A pipe of the same length closed at one end will have a fundamental frequency of:",
+    "options": [
+      "f/2",
+      "2f",
+      "f",
+      "f/4"
+    ],
+    "answer": 0,
+    "explanation": "Open pipe: $f = v/2L$. Closed pipe: $f' = v/4L$. So $f' = f/2$.",
+    "tags": [
+      "stationary-waves",
+      "pipes"
+    ]
+  },
+  {
+    "topic": "Oscillations & Waves",
+    "difficulty": "medium",
+    "stem": "Two tuning forks of frequencies 256 Hz and 260 Hz are sounded together. How many beats are heard per second?",
+    "options": [
+      "2",
+      "4",
+      "516",
+      "258"
+    ],
+    "answer": 1,
+    "explanation": "Beat frequency equals the difference of the two frequencies: 260 − 256 = 4 Hz. So 4 beats are heard each second.",
+    "tags": [
+      "beats",
+      "sound"
+    ]
+  },
+  {
+    "topic": "Thermodynamics",
+    "difficulty": "easy",
+    "stem": "For an ideal gas undergoing an isothermal process, the change in internal energy is:",
+    "options": [
+      "Equal to the heat supplied",
+      "Equal to the work done on the gas",
+      "Zero",
+      "Maximum"
+    ],
+    "answer": 2,
+    "explanation": "The internal energy of an ideal gas depends only on its temperature. Since temperature is constant in an isothermal process, $\\Delta U = 0$, and all heat supplied is converted to work.",
+    "tags": [
+      "isothermal",
+      "internal-energy"
+    ]
+  },
+  {
+    "topic": "Thermodynamics",
+    "difficulty": "medium",
+    "stem": "When an ideal gas expands adiabatically:",
+    "options": [
+      "Its temperature increases",
+      "Its temperature remains constant",
+      "Its pressure remains constant",
+      "Its temperature decreases"
+    ],
+    "answer": 3,
+    "explanation": "In an adiabatic process Q = 0, so $\\Delta U = -W$. During expansion the gas does positive work, so its internal energy, and hence temperature, falls.",
+    "tags": [
+      "adiabatic"
+    ]
+  },
+  {
+    "topic": "Thermodynamics",
+    "difficulty": "medium",
+    "stem": "A Carnot engine works between a source at 527 °C and a sink at 127 °C. Its efficiency is:",
+    "options": [
+      "50%",
+      "76%",
+      "25%",
+      "100%"
+    ],
+    "answer": 0,
+    "explanation": "Convert to kelvin: $T_1 = 800$ K, $T_2 = 400$ K. Efficiency $= 1 - T_2/T_1 = 1 - 400/800 = 0.5$, i.e. 50%.",
+    "tags": [
+      "carnot",
+      "efficiency"
+    ]
+  },
+  {
+    "topic": "Thermodynamics",
+    "difficulty": "hard",
+    "stem": "An ideal gas is taken through a complete cyclic process. Which statement is correct?",
+    "options": [
+      "The net work done by the gas over the cycle is always zero",
+      "The change in internal energy is zero, so the net heat absorbed equals the net work done by the gas",
+      "The net heat absorbed over the cycle is always zero",
+      "The change in internal energy equals the net work done"
+    ],
+    "answer": 1,
+    "explanation": "Internal energy is a state function, so after returning to the initial state $\\Delta U = 0$. By the first law, $Q = \\Delta U + W$, hence $Q = W$. Net work is generally not zero; it equals the area enclosed on the P-V diagram.",
+    "tags": [
+      "first-law",
+      "cyclic-process"
+    ]
+  },
+  {
+    "topic": "Thermodynamics",
+    "difficulty": "easy",
+    "stem": "For one mole of an ideal gas, the molar heat capacities are related by:",
+    "options": [
+      "$C_p + C_v = R$",
+      "$C_p / C_v = R$",
+      "$C_p - C_v = R$",
+      "$C_p = C_v$"
+    ],
+    "answer": 2,
+    "explanation": "At constant pressure, extra heat is needed to do expansion work, which for one mole and 1 K rise equals R. This gives Mayer's relation $C_p - C_v = R$.",
+    "tags": [
+      "heat-capacity"
+    ]
+  },
+  {
+    "topic": "Electrostatics",
+    "difficulty": "easy",
+    "stem": "The electric field inside a charged hollow conducting sphere is:",
+    "options": [
+      "Maximum",
+      "$kq/r^2$",
+      "Infinite",
+      "Zero"
+    ],
+    "answer": 3,
+    "explanation": "Charge on a conductor resides on its outer surface. A Gaussian surface drawn inside encloses no charge, so by Gauss's law the field inside is zero.",
+    "tags": [
+      "gauss-law",
+      "conductors"
+    ]
+  },
+  {
+    "topic": "Electrostatics",
+    "difficulty": "medium",
+    "stem": "If the distance between two point charges is doubled, the electrostatic force between them becomes:",
+    "options": [
+      "One quarter",
+      "Half",
+      "Double",
+      "Four times"
+    ],
+    "answer": 0,
+    "explanation": "Coulomb's law gives $F \\propto 1/r^2$. Doubling r reduces F by a factor of $2^2 = 4$.",
+    "tags": [
+      "coulomb-law"
+    ]
+  },
+  {
+    "topic": "Electrostatics",
+    "difficulty": "medium",
+    "stem": "A parallel-plate capacitor of capacitance C has the space between its plates completely filled with a dielectric of constant K. The new capacitance is:",
+    "options": [
+      "C/K",
+      "KC",
+      "C",
+      "$K^2C$"
+    ],
+    "answer": 1,
+    "explanation": "For a parallel-plate capacitor, $C = K\\varepsilon_0 A/d$. Filling the gap with a dielectric multiplies the capacitance by K.",
+    "tags": [
+      "capacitors",
+      "dielectric"
+    ]
+  },
+  {
+    "topic": "Electrostatics",
+    "difficulty": "hard",
+    "stem": "Capacitors of 2 μF and 3 μF are connected in series. Their equivalent capacitance is:",
+    "options": [
+      "5 μF",
+      "6 μF",
+      "1.2 μF",
+      "0.83 μF"
+    ],
+    "answer": 2,
+    "explanation": "For series capacitors, $1/C = 1/2 + 1/3 = 5/6$. So $C = 6/5 = 1.2$ μF, which is less than the smallest individual capacitance, as expected.",
+    "tags": [
+      "capacitors",
+      "series"
+    ]
+  },
+  {
+    "topic": "Electrostatics",
+    "difficulty": "medium",
+    "stem": "The total electric flux through a closed surface enclosing a charge q (in vacuum) is:",
+    "options": [
+      "$\\varepsilon_0 q$",
+      "Zero",
+      "$q/(4\\pi\\varepsilon_0)$",
+      "$q/\\varepsilon_0$"
+    ],
+    "answer": 3,
+    "explanation": "Gauss's law states that the net flux through any closed surface equals the enclosed charge divided by $\\varepsilon_0$. The shape and size of the surface do not matter.",
+    "tags": [
+      "gauss-law",
+      "flux"
+    ]
+  },
+  {
+    "topic": "Current Electricity",
+    "difficulty": "easy",
+    "stem": "Ohm's law holds for a metallic conductor provided that:",
+    "options": [
+      "Its temperature and other physical conditions remain constant",
+      "The current through it is zero",
+      "It is used only with alternating current",
+      "Its resistance changes with the applied voltage"
+    ],
+    "answer": 0,
+    "explanation": "Ohm's law says V ∝ I when physical conditions such as temperature stay the same. If temperature changes, resistance changes and the V-I graph is no longer a straight line.",
+    "tags": [
+      "ohms-law"
+    ]
+  },
+  {
+    "topic": "Current Electricity",
+    "difficulty": "medium",
+    "stem": "A wire of resistance R is stretched uniformly to twice its original length (its volume stays constant). Its new resistance is:",
+    "options": [
+      "2R",
+      "4R",
+      "R/2",
+      "8R"
+    ],
+    "answer": 1,
+    "explanation": "Doubling the length at constant volume halves the cross-sectional area. Since $R = \\rho L/A$, R is multiplied by 2 / (1/2) = 4.",
+    "tags": [
+      "resistance",
+      "resistivity"
+    ]
+  },
+  {
+    "topic": "Current Electricity",
+    "difficulty": "medium",
+    "stem": "Kirchhoff's junction (current) rule is a consequence of the conservation of:",
+    "options": [
+      "Energy",
+      "Momentum",
+      "Charge",
+      "Mass"
+    ],
+    "answer": 2,
+    "explanation": "Charge cannot accumulate at a junction, so the total current entering equals the total current leaving. The loop (voltage) rule, by contrast, follows from conservation of energy.",
+    "tags": [
+      "kirchhoff"
+    ]
+  },
+  {
+    "topic": "Current Electricity",
+    "difficulty": "hard",
+    "stem": "Two 6 Ω resistors are connected in parallel, and this combination is connected in series with a third 6 Ω resistor. The equivalent resistance is:",
+    "options": [
+      "18 Ω",
+      "2 Ω",
+      "12 Ω",
+      "9 Ω"
+    ],
+    "answer": 3,
+    "explanation": "Two equal 6 Ω resistors in parallel give 6/2 = 3 Ω. Adding 6 Ω in series gives 3 + 6 = 9 Ω.",
+    "tags": [
+      "resistor-combinations"
+    ]
+  },
+  {
+    "topic": "Current Electricity",
+    "difficulty": "easy",
+    "stem": "A Wheatstone bridge is said to be balanced when:",
+    "options": [
+      "No current flows through the galvanometer",
+      "Maximum current flows through the galvanometer",
+      "All four resistances are equal",
+      "The battery current is zero"
+    ],
+    "answer": 0,
+    "explanation": "At balance the two ends of the galvanometer are at the same potential, so no current flows through it. This happens when P/Q = R/S; the resistances need not all be equal.",
+    "tags": [
+      "wheatstone-bridge"
+    ]
+  },
+  {
+    "topic": "Magnetism & Electromagnetic Induction",
+    "difficulty": "easy",
+    "stem": "A charged particle moves parallel to a uniform magnetic field. The magnetic force on it is:",
+    "options": [
+      "qvB",
+      "Zero",
+      "Maximum",
+      "qv/B"
+    ],
+    "answer": 1,
+    "explanation": "Magnetic force is $F = qvB\\sin\\theta$. For motion parallel to the field, θ = 0 and sin 0 = 0, so there is no force.",
+    "tags": [
+      "lorentz-force"
+    ]
+  },
+  {
+    "topic": "Magnetism & Electromagnetic Induction",
+    "difficulty": "medium",
+    "stem": "Lenz's law is a consequence of the law of conservation of:",
+    "options": [
+      "Charge",
+      "Momentum",
+      "Energy",
+      "Mass"
+    ],
+    "answer": 2,
+    "explanation": "The induced current opposes the change producing it, so work must be done to keep the change going. If it aided the change, energy would be created from nothing, violating conservation of energy.",
+    "tags": [
+      "lenz-law"
+    ]
+  },
+  {
+    "topic": "Magnetism & Electromagnetic Induction",
+    "difficulty": "medium",
+    "stem": "A transformer operates on the principle of:",
+    "options": [
+      "Self induction, and it works with steady DC",
+      "Electrostatic induction",
+      "Mutual induction, and it works equally well with steady DC",
+      "Mutual induction, and it works only with changing (AC) current"
+    ],
+    "answer": 3,
+    "explanation": "An alternating current in the primary produces a changing flux that links the secondary, inducing an emf there (mutual induction). Steady DC produces a constant flux, so no emf is induced in the secondary.",
+    "tags": [
+      "transformer",
+      "mutual-induction"
+    ]
+  },
+  {
+    "topic": "Magnetism & Electromagnetic Induction",
+    "difficulty": "hard",
+    "stem": "A charged particle enters a uniform magnetic field perpendicular to it and moves in a circle. If its speed is doubled, then:",
+    "options": [
+      "The radius doubles and the time period is unchanged",
+      "The radius doubles and the time period doubles",
+      "The radius is unchanged and the time period halves",
+      "The radius becomes four times and the time period is unchanged"
+    ],
+    "answer": 0,
+    "explanation": "Radius $r = mv/qB$, so r ∝ v and doubles. Period $T = 2\\pi m/qB$ has no v in it, so it stays the same.",
+    "tags": [
+      "charged-particle",
+      "cyclotron"
+    ]
+  },
+  {
+    "topic": "Magnetism & Electromagnetic Induction",
+    "difficulty": "medium",
+    "stem": "The current in a circular loop is doubled and its radius is also doubled. The magnetic field at the centre of the loop:",
+    "options": [
+      "Doubles",
+      "Remains the same",
+      "Becomes four times",
+      "Becomes half"
+    ],
+    "answer": 1,
+    "explanation": "The field at the centre is $B = \\mu_0 I/2r$, so B ∝ I/r. Doubling both I and r leaves the ratio unchanged.",
+    "tags": [
+      "magnetic-field",
+      "current-loop"
+    ]
+  },
+  {
+    "topic": "Optics",
+    "difficulty": "easy",
+    "stem": "Total internal reflection can occur when light travels:",
+    "options": [
+      "From a rarer to a denser medium at any angle",
+      "From a denser to a rarer medium at an angle smaller than the critical angle",
+      "From a denser to a rarer medium at an angle greater than the critical angle",
+      "From a rarer to a denser medium at an angle greater than the critical angle"
+    ],
+    "answer": 2,
+    "explanation": "Refracted light bends away from the normal only when going into a rarer medium. When the angle of incidence exceeds the critical angle, no refracted ray exists and all light is reflected.",
+    "tags": [
+      "total-internal-reflection"
+    ]
+  },
+  {
+    "topic": "Optics",
+    "difficulty": "medium",
+    "stem": "The power of a convex lens of focal length 25 cm is:",
+    "options": [
+      "+0.25 D",
+      "−4 D",
+      "+25 D",
+      "+4 D"
+    ],
+    "answer": 3,
+    "explanation": "Power is $P = 1/f$ with f in metres: 1/0.25 = 4 D. A convex (converging) lens has positive power.",
+    "tags": [
+      "lens",
+      "power"
+    ]
+  },
+  {
+    "topic": "Optics",
+    "difficulty": "medium",
+    "stem": "In Young's double-slit experiment, if the separation between the slits is doubled (all else unchanged), the fringe width:",
+    "options": [
+      "Becomes half",
+      "Doubles",
+      "Remains unchanged",
+      "Becomes four times"
+    ],
+    "answer": 0,
+    "explanation": "Fringe width is $\\beta = \\lambda D/d$, so β ∝ 1/d. Doubling d halves the fringe width.",
+    "tags": [
+      "interference",
+      "ydse"
+    ]
+  },
+  {
+    "topic": "Optics",
+    "difficulty": "hard",
+    "stem": "The critical angle for light going from glass of refractive index $\\sqrt{2}$ into air is:",
+    "options": [
+      "30°",
+      "45°",
+      "60°",
+      "90°"
+    ],
+    "answer": 1,
+    "explanation": "$\\sin C = 1/n = 1/\\sqrt{2}$. The angle whose sine is $1/\\sqrt{2}$ is 45°.",
+    "tags": [
+      "critical-angle",
+      "refractive-index"
+    ]
+  },
+  {
+    "topic": "Optics",
+    "difficulty": "easy",
+    "stem": "The splitting of white light into its component colours by a prism is called:",
+    "options": [
+      "Diffraction",
+      "Polarization",
+      "Dispersion",
+      "Interference"
+    ],
+    "answer": 2,
+    "explanation": "Different wavelengths have slightly different refractive indices in glass, so they bend by different amounts. This separation of colours is dispersion.",
+    "tags": [
+      "dispersion",
+      "prism"
+    ]
+  },
+  {
+    "topic": "Modern Physics",
+    "difficulty": "easy",
+    "stem": "In the photoelectric effect, the maximum kinetic energy of the emitted electrons depends on the:",
+    "options": [
+      "Intensity of the incident light",
+      "Duration of exposure",
+      "Area of the metal surface",
+      "Frequency of the incident light"
+    ],
+    "answer": 3,
+    "explanation": "Einstein's equation is $K_{max} = hf - \\phi$. It depends on frequency (and the work function); intensity only changes the number of electrons emitted.",
+    "tags": [
+      "photoelectric-effect"
+    ]
+  },
+  {
+    "topic": "Modern Physics",
+    "difficulty": "medium",
+    "stem": "A radioactive sample has a half-life of 10 days. What fraction of it remains undecayed after 30 days?",
+    "options": [
+      "1/8",
+      "1/3",
+      "1/6",
+      "1/4"
+    ],
+    "answer": 0,
+    "explanation": "30 days is 3 half-lives. The remaining fraction is $(1/2)^3 = 1/8$.",
+    "tags": [
+      "radioactivity",
+      "half-life"
+    ]
+  },
+  {
+    "topic": "Modern Physics",
+    "difficulty": "medium",
+    "stem": "An alpha particle consists of:",
+    "options": [
+      "2 electrons and 2 protons",
+      "2 protons and 2 neutrons",
+      "4 protons",
+      "1 proton and 1 neutron"
+    ],
+    "answer": 1,
+    "explanation": "An alpha particle is a helium-4 nucleus. It has 2 protons and 2 neutrons, so its charge is +2e and its mass number is 4.",
+    "tags": [
+      "radioactivity",
+      "alpha"
+    ]
+  },
+  {
+    "topic": "Modern Physics",
+    "difficulty": "hard",
+    "stem": "If the kinetic energy of an electron is made four times larger, its de Broglie wavelength becomes:",
+    "options": [
+      "Double",
+      "One quarter",
+      "Half",
+      "Unchanged"
+    ],
+    "answer": 2,
+    "explanation": "$\\lambda = h/p$ and $p = \\sqrt{2mK}$, so $\\lambda \\propto 1/\\sqrt{K}$. Multiplying K by 4 divides λ by $\\sqrt{4} = 2$.",
+    "tags": [
+      "de-broglie",
+      "wave-particle"
+    ]
+  },
+  {
+    "topic": "Modern Physics",
+    "difficulty": "medium",
+    "stem": "When a nucleus emits a beta-minus particle:",
+    "options": [
+      "Its mass number stays the same and its atomic number decreases by 1",
+      "Its mass number decreases by 4 and its atomic number decreases by 2",
+      "Both its mass number and atomic number increase by 1",
+      "Its mass number stays the same and its atomic number increases by 1"
+    ],
+    "answer": 3,
+    "explanation": "In β⁻ decay a neutron changes into a proton, releasing an electron and an antineutrino. The total nucleon count is unchanged, but the proton count rises by one.",
+    "tags": [
+      "radioactivity",
+      "beta-decay"
+    ]
+  }
+]

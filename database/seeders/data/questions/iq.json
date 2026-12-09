@@ -1,0 +1,814 @@
+[
+  {
+    "topic": "Number Series",
+    "difficulty": "easy",
+    "stem": "Find the next term: 2, 4, 8, 16, ?",
+    "options": [
+      "24",
+      "30",
+      "64",
+      "32"
+    ],
+    "answer": 3,
+    "explanation": "Each term is double the previous one. 16 × 2 = 32.",
+    "tags": [
+      "geometric"
+    ]
+  },
+  {
+    "topic": "Number Series",
+    "difficulty": "easy",
+    "stem": "Find the next term: 5, 11, 17, 23, ?",
+    "options": [
+      "28",
+      "31",
+      "35",
+      "29"
+    ],
+    "answer": 3,
+    "explanation": "The terms increase by 6 each time. 23 + 6 = 29.",
+    "tags": [
+      "arithmetic"
+    ]
+  },
+  {
+    "topic": "Number Series",
+    "difficulty": "medium",
+    "stem": "Find the next term: 3, 5, 9, 17, 33, ?",
+    "options": [
+      "49",
+      "64",
+      "66",
+      "65"
+    ],
+    "answer": 3,
+    "explanation": "The differences are 2, 4, 8, 16, doubling each time. The next difference is 32, so 33 + 32 = 65.",
+    "tags": [
+      "differences"
+    ]
+  },
+  {
+    "topic": "Number Series",
+    "difficulty": "medium",
+    "stem": "Find the next term: 2, 6, 12, 20, 30, ?",
+    "options": [
+      "42",
+      "40",
+      "36",
+      "44"
+    ],
+    "answer": 0,
+    "explanation": "The terms are 1×2, 2×3, 3×4, 4×5, 5×6. The next is 6×7 = 42 (differences 4, 6, 8, 10, 12).",
+    "tags": [
+      "n(n+1)"
+    ]
+  },
+  {
+    "topic": "Number Series",
+    "difficulty": "medium",
+    "stem": "Find the next term: 7, 10, 8, 11, 9, 12, ?",
+    "options": [
+      "13",
+      "14",
+      "10",
+      "15"
+    ],
+    "answer": 2,
+    "explanation": "The pattern alternates +3 and −2: 7→10→8→11→9→12. The next step is −2, giving 10.",
+    "tags": [
+      "alternating"
+    ]
+  },
+  {
+    "topic": "Number Series",
+    "difficulty": "medium",
+    "stem": "Find the next term: 4, 6, 9, 13.5, ?",
+    "options": [
+      "18",
+      "19.5",
+      "20.25",
+      "20"
+    ],
+    "answer": 2,
+    "explanation": "Each term is 1.5 times the previous one. 13.5 × 1.5 = 20.25.",
+    "tags": [
+      "geometric",
+      "decimals"
+    ]
+  },
+  {
+    "topic": "Number Series",
+    "difficulty": "hard",
+    "stem": "Find the next term: 2, 3, 10, 15, 26, 35, ?",
+    "options": [
+      "48",
+      "50",
+      "49",
+      "51"
+    ],
+    "answer": 1,
+    "explanation": "The terms are n² + 1 for odd n and n² − 1 for even n: 1+1, 4−1, 9+1, 16−1, 25+1, 36−1. The 7th term is 49 + 1 = 50.",
+    "tags": [
+      "squares",
+      "alternating"
+    ]
+  },
+  {
+    "topic": "Letter Series",
+    "difficulty": "easy",
+    "stem": "Find the next term: A, C, E, G, ?",
+    "options": [
+      "H",
+      "J",
+      "I",
+      "K"
+    ],
+    "answer": 2,
+    "explanation": "Each letter skips one letter: A(1), C(3), E(5), G(7). The next is the 9th letter, I.",
+    "tags": [
+      "skip letters"
+    ]
+  },
+  {
+    "topic": "Letter Series",
+    "difficulty": "easy",
+    "stem": "Find the next term: Z, X, V, T, ?",
+    "options": [
+      "S",
+      "R",
+      "Q",
+      "P"
+    ],
+    "answer": 1,
+    "explanation": "The series moves backwards two places at a time: Z(26), X(24), V(22), T(20). Next is 18, R.",
+    "tags": [
+      "backward"
+    ]
+  },
+  {
+    "topic": "Letter Series",
+    "difficulty": "medium",
+    "stem": "Find the next term: AB, DE, GH, JK, ?",
+    "options": [
+      "LM",
+      "NO",
+      "MN",
+      "KL"
+    ],
+    "answer": 2,
+    "explanation": "Each pair is two consecutive letters, and each new pair starts 3 letters after the previous start (A, D, G, J, M). So the next pair is MN.",
+    "tags": [
+      "letter pairs"
+    ]
+  },
+  {
+    "topic": "Letter Series",
+    "difficulty": "medium",
+    "stem": "Find the next term: B, E, I, N, ?",
+    "options": [
+      "S",
+      "T",
+      "U",
+      "R"
+    ],
+    "answer": 1,
+    "explanation": "Positions are 2, 5, 9, 14, with gaps of +3, +4, +5. The next gap is +6, giving 20, which is T.",
+    "tags": [
+      "increasing gaps"
+    ]
+  },
+  {
+    "topic": "Letter Series",
+    "difficulty": "hard",
+    "stem": "Find the next term: AZ, CX, EV, GT, ?",
+    "options": [
+      "IR",
+      "HS",
+      "IS",
+      "JR"
+    ],
+    "answer": 0,
+    "explanation": "The first letters go forward by 2 (A, C, E, G, I). The second letters go backward by 2 (Z, X, V, T, R). So the next pair is IR.",
+    "tags": [
+      "letter pairs",
+      "two series"
+    ]
+  },
+  {
+    "topic": "Letter Series",
+    "difficulty": "medium",
+    "stem": "Find the next term: Z, W, S, N, ?",
+    "options": [
+      "H",
+      "I",
+      "G",
+      "J"
+    ],
+    "answer": 0,
+    "explanation": "Positions are 26, 23, 19, 14, with gaps of −3, −4, −5. The next gap is −6, giving 8, which is H.",
+    "tags": [
+      "increasing gaps",
+      "backward"
+    ]
+  },
+  {
+    "topic": "Analogies & Classification",
+    "difficulty": "easy",
+    "stem": "Which one is the odd one out: Apple, Mango, Banana, Carrot?",
+    "options": [
+      "Carrot",
+      "Apple",
+      "Mango",
+      "Banana"
+    ],
+    "answer": 0,
+    "explanation": "Apple, mango and banana are fruits. A carrot is a root vegetable.",
+    "tags": [
+      "classification"
+    ]
+  },
+  {
+    "topic": "Analogies & Classification",
+    "difficulty": "easy",
+    "stem": "Which number is the odd one out: 3, 5, 7, 9, 11?",
+    "options": [
+      "5",
+      "7",
+      "9",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "3, 5, 7 and 11 are prime numbers. 9 = 3 × 3 is not prime.",
+    "tags": [
+      "primes"
+    ]
+  },
+  {
+    "topic": "Analogies & Classification",
+    "difficulty": "medium",
+    "stem": "2 : 8 :: 3 : ?",
+    "options": [
+      "27",
+      "9",
+      "12",
+      "18"
+    ],
+    "answer": 0,
+    "explanation": "8 is the cube of 2. In the same way, the cube of 3 is 27.",
+    "tags": [
+      "cubes",
+      "number analogy"
+    ]
+  },
+  {
+    "topic": "Analogies & Classification",
+    "difficulty": "medium",
+    "stem": "Which number is the odd one out: 121, 169, 196, 210?",
+    "options": [
+      "210",
+      "121",
+      "169",
+      "196"
+    ],
+    "answer": 0,
+    "explanation": "121 = 11², 169 = 13² and 196 = 14² are perfect squares. 210 is not a perfect square.",
+    "tags": [
+      "squares"
+    ]
+  },
+  {
+    "topic": "Analogies & Classification",
+    "difficulty": "medium",
+    "stem": "Which letter pair is the odd one out: BD, FH, JL, MP?",
+    "options": [
+      "BD",
+      "FH",
+      "JL",
+      "MP"
+    ],
+    "answer": 3,
+    "explanation": "In BD, FH and JL the second letter is two places after the first. In MP it is three places after, so MP is the odd one.",
+    "tags": [
+      "letter gaps"
+    ]
+  },
+  {
+    "topic": "Analogies & Classification",
+    "difficulty": "hard",
+    "stem": "6 : 35 :: 8 : ?",
+    "options": [
+      "63",
+      "64",
+      "48",
+      "72"
+    ],
+    "answer": 0,
+    "explanation": "35 = 6² − 1. Applying the same rule, 8² − 1 = 63. (48 would come from 7.)",
+    "tags": [
+      "squares",
+      "number analogy"
+    ]
+  },
+  {
+    "topic": "Analogies & Classification",
+    "difficulty": "hard",
+    "stem": "Which number is the odd one out: 17, 37, 47, 57?",
+    "options": [
+      "17",
+      "37",
+      "57",
+      "47"
+    ],
+    "answer": 2,
+    "explanation": "17, 37 and 47 are prime numbers. 57 = 3 × 19, so it is composite and is the odd one out.",
+    "tags": [
+      "primes"
+    ]
+  },
+  {
+    "topic": "Logical Deduction",
+    "difficulty": "easy",
+    "stem": "All cats are animals. All animals need water. Which conclusion definitely follows?",
+    "options": [
+      "All animals are cats.",
+      "All cats need water.",
+      "Some animals do not need water.",
+      "No cat needs water."
+    ],
+    "answer": 1,
+    "explanation": "Cats are a subset of animals, and every animal needs water. So every cat must need water. The other options either reverse the statement or contradict it.",
+    "tags": [
+      "syllogism"
+    ]
+  },
+  {
+    "topic": "Logical Deduction",
+    "difficulty": "medium",
+    "stem": "All doctors are graduates. Some graduates are athletes. Which conclusion necessarily follows?",
+    "options": [
+      "None of the given conclusions necessarily follows",
+      "Some doctors are athletes.",
+      "All athletes are graduates.",
+      "No doctor is an athlete."
+    ],
+    "answer": 0,
+    "explanation": "The athletes among graduates may or may not include any doctors, so 'some doctors are athletes' and 'no doctor is an athlete' are both uncertain. Nothing says all athletes are graduates.",
+    "tags": [
+      "syllogism",
+      "possibility"
+    ]
+  },
+  {
+    "topic": "Logical Deduction",
+    "difficulty": "easy",
+    "stem": "Ali is taller than Bilal. Bilal is taller than Hamza. Hamza is taller than Danish. Who is the shortest?",
+    "options": [
+      "Ali",
+      "Danish",
+      "Bilal",
+      "Hamza"
+    ],
+    "answer": 1,
+    "explanation": "The order from tallest is Ali > Bilal > Hamza > Danish. So Danish is the shortest.",
+    "tags": [
+      "ordering"
+    ]
+  },
+  {
+    "topic": "Logical Deduction",
+    "difficulty": "medium",
+    "stem": "Five people P, Q, R, S and T sit in a row facing north. P is at the extreme left and Q is immediately to his right. S is at the extreme right and T is immediately to her left. Who sits in the middle?",
+    "options": [
+      "Q",
+      "R",
+      "T",
+      "S"
+    ],
+    "answer": 1,
+    "explanation": "Seats from left: 1 = P, 2 = Q, 5 = S, 4 = T. The only empty seat is 3, the middle, and the only person left is R.",
+    "tags": [
+      "seating arrangement"
+    ]
+  },
+  {
+    "topic": "Logical Deduction",
+    "difficulty": "medium",
+    "stem": "Some A are B. All B are C. Which statement must be true?",
+    "options": [
+      "All A are C.",
+      "All C are A.",
+      "Some A are C.",
+      "No A is C."
+    ],
+    "answer": 2,
+    "explanation": "The A's that are B are also C, because all B are C. So at least some A are C. Nothing guarantees that every A is C.",
+    "tags": [
+      "syllogism"
+    ]
+  },
+  {
+    "topic": "Logical Deduction",
+    "difficulty": "hard",
+    "stem": "No teacher is lazy. Some lazy people are rich. Which statement must be true?",
+    "options": [
+      "No teacher is rich.",
+      "Some rich people are not teachers.",
+      "Some teachers are rich.",
+      "All rich people are lazy."
+    ],
+    "answer": 1,
+    "explanation": "The rich people who are lazy cannot be teachers, since no teacher is lazy. So some rich people are not teachers. Whether any teacher is rich is unknown.",
+    "tags": [
+      "syllogism",
+      "negative premise"
+    ]
+  },
+  {
+    "topic": "Data Sufficiency",
+    "difficulty": "easy",
+    "stem": "What is the value of x?\nStatement I: 2x + 3 = 11\nStatement II: x > 0",
+    "options": [
+      "Statement I alone is sufficient, but Statement II alone is not",
+      "Statement II alone is sufficient, but Statement I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Each statement alone is sufficient"
+    ],
+    "answer": 0,
+    "explanation": "Statement I gives 2x = 8, so x = 4: sufficient. Statement II only says x is positive and cannot fix its value.",
+    "tags": [
+      "equations"
+    ]
+  },
+  {
+    "topic": "Data Sufficiency",
+    "difficulty": "medium",
+    "stem": "Is the integer n even?\nStatement I: n is divisible by 4.\nStatement II: n is a multiple of 6.",
+    "options": [
+      "Statement I alone is sufficient, but Statement II alone is not",
+      "Statement II alone is sufficient, but Statement I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Each statement alone is sufficient"
+    ],
+    "answer": 3,
+    "explanation": "Any multiple of 4 is even, and any multiple of 6 is even. So each statement alone answers the question.",
+    "tags": [
+      "divisibility"
+    ]
+  },
+  {
+    "topic": "Data Sufficiency",
+    "difficulty": "easy",
+    "stem": "What is the area of a rectangle?\nStatement I: Its length is 8 cm.\nStatement II: Its width is 5 cm.",
+    "options": [
+      "Statement I alone is sufficient, but Statement II alone is not",
+      "Statement II alone is sufficient, but Statement I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Each statement alone is sufficient"
+    ],
+    "answer": 2,
+    "explanation": "Area = length × width, so both values are needed. Together they give 8 × 5 = 40 cm²; neither alone is enough.",
+    "tags": [
+      "area"
+    ]
+  },
+  {
+    "topic": "Data Sufficiency",
+    "difficulty": "medium",
+    "stem": "What is the value of y?\nStatement I: y² = 25\nStatement II: y³ = −125",
+    "options": [
+      "Statement I alone is sufficient, but Statement II alone is not",
+      "Statement II alone is sufficient, but Statement I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Each statement alone is sufficient"
+    ],
+    "answer": 1,
+    "explanation": "Statement I allows y = 5 or y = −5, so it is not sufficient. Statement II has the single real solution y = −5.",
+    "tags": [
+      "powers"
+    ]
+  },
+  {
+    "topic": "Data Sufficiency",
+    "difficulty": "hard",
+    "stem": "Is x greater than y?\nStatement I: x + y = 10\nStatement II: x − y = 4",
+    "options": [
+      "Statement I alone is sufficient, but Statement II alone is not",
+      "Statement II alone is sufficient, but Statement I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Each statement alone is sufficient"
+    ],
+    "answer": 1,
+    "explanation": "Statement II gives x − y = 4 > 0, so x > y: sufficient on its own. Statement I allows both x > y and x < y (for example 6 and 4, or 4 and 6).",
+    "tags": [
+      "inequalities"
+    ]
+  },
+  {
+    "topic": "Data Sufficiency",
+    "difficulty": "medium",
+    "stem": "What is the speed of a train?\nStatement I: It crosses a 200 m long platform in 20 seconds.\nStatement II: It crosses a pole in 10 seconds.",
+    "options": [
+      "Statement I alone is sufficient, but Statement II alone is not",
+      "Statement II alone is sufficient, but Statement I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Each statement alone is sufficient"
+    ],
+    "answer": 2,
+    "explanation": "Let the length be L and the speed v. II gives L = 10v; I gives L + 200 = 20v. Together 10v + 200 = 20v, so v = 20 m/s. Each alone has two unknowns.",
+    "tags": [
+      "speed",
+      "trains"
+    ]
+  },
+  {
+    "topic": "Directions & Distance",
+    "difficulty": "easy",
+    "stem": "Ali walks 4 km north and then 3 km east. How far is he from his starting point?",
+    "options": [
+      "7 km",
+      "1 km",
+      "12 km",
+      "5 km"
+    ],
+    "answer": 3,
+    "explanation": "His path forms a right angle, so use Pythagoras: √(4² + 3²) = √25 = 5 km.",
+    "tags": [
+      "pythagoras"
+    ]
+  },
+  {
+    "topic": "Directions & Distance",
+    "difficulty": "easy",
+    "stem": "A man faces north. He turns right, and then turns right again. Which direction is he facing now?",
+    "options": [
+      "South",
+      "East",
+      "West",
+      "North"
+    ],
+    "answer": 0,
+    "explanation": "Turning right from north faces east. Turning right again from east faces south.",
+    "tags": [
+      "turns"
+    ]
+  },
+  {
+    "topic": "Directions & Distance",
+    "difficulty": "medium",
+    "stem": "Sara walks 10 m south, turns left and walks 5 m, then turns left again and walks 10 m. Where is she now relative to her starting point?",
+    "options": [
+      "5 m West",
+      "15 m North",
+      "10 m East",
+      "5 m East"
+    ],
+    "answer": 3,
+    "explanation": "Facing south, a left turn means facing east: she walks 5 m east. Another left turn faces north, and 10 m north cancels the 10 m south. She ends 5 m east of the start.",
+    "tags": [
+      "turns",
+      "displacement"
+    ]
+  },
+  {
+    "topic": "Directions & Distance",
+    "difficulty": "hard",
+    "stem": "Late one afternoon, a man's shadow falls to his right. Which direction is he facing?",
+    "options": [
+      "South",
+      "North",
+      "East",
+      "West"
+    ],
+    "answer": 1,
+    "explanation": "In the afternoon the sun is in the west, so shadows point east. If the shadow is on his right, his right hand points east, which means he is facing north.",
+    "tags": [
+      "shadows"
+    ]
+  },
+  {
+    "topic": "Directions & Distance",
+    "difficulty": "medium",
+    "stem": "Hamid walks 6 km east, then 8 km north, then 12 km west. How far and in which direction is he from the start?",
+    "options": [
+      "10 km North-West",
+      "10 km North-East",
+      "14 km North-West",
+      "26 km North"
+    ],
+    "answer": 0,
+    "explanation": "Net east-west movement: 6 − 12 = 6 km west. Net north: 8 km. Distance = √(6² + 8²) = 10 km, and west plus north gives north-west.",
+    "tags": [
+      "displacement",
+      "pythagoras"
+    ]
+  },
+  {
+    "topic": "Directions & Distance",
+    "difficulty": "hard",
+    "stem": "At 3:00, the minute hand of a clock points north. In which direction does the hour hand point?",
+    "options": [
+      "West",
+      "South",
+      "East",
+      "North-East"
+    ],
+    "answer": 2,
+    "explanation": "At 3:00 the hour hand is at 3, a quarter-turn clockwise from 12. If 12 points north, a quarter-turn clockwise points east.",
+    "tags": [
+      "clock",
+      "rotation"
+    ]
+  },
+  {
+    "topic": "Blood Relations",
+    "difficulty": "easy",
+    "stem": "Ahmed is the brother of Sana. Sana is the daughter of Kamran. How is Ahmed related to Kamran?",
+    "options": [
+      "Nephew",
+      "Brother",
+      "Grandson",
+      "Son"
+    ],
+    "answer": 3,
+    "explanation": "Ahmed and Sana are siblings, and Sana is Kamran's daughter. So Kamran is Ahmed's parent, and Ahmed is his son.",
+    "tags": [
+      "family tree"
+    ]
+  },
+  {
+    "topic": "Blood Relations",
+    "difficulty": "easy",
+    "stem": "My father's only brother's son is my:",
+    "options": [
+      "Brother",
+      "Cousin",
+      "Nephew",
+      "Uncle"
+    ],
+    "answer": 1,
+    "explanation": "My father's only brother is my uncle. My uncle's son is my cousin.",
+    "tags": [
+      "cousin"
+    ]
+  },
+  {
+    "topic": "Blood Relations",
+    "difficulty": "medium",
+    "stem": "Pointing to a boy, Zara says, \"He is the son of my paternal grandfather's only son.\" How is the boy related to Zara?",
+    "options": [
+      "Cousin",
+      "Uncle",
+      "Brother",
+      "Nephew"
+    ],
+    "answer": 2,
+    "explanation": "The only son of Zara's paternal grandfather is Zara's father. The son of Zara's father is her brother.",
+    "tags": [
+      "pointing puzzle"
+    ]
+  },
+  {
+    "topic": "Blood Relations",
+    "difficulty": "medium",
+    "stem": "A is B's sister. C is B's mother. D is C's father. How is A related to D?",
+    "options": [
+      "Granddaughter",
+      "Daughter",
+      "Grandmother",
+      "Niece"
+    ],
+    "answer": 0,
+    "explanation": "C is the mother of both A and B. D is C's father, so D is A's grandfather. A is female (a sister), so A is D's granddaughter.",
+    "tags": [
+      "generations"
+    ]
+  },
+  {
+    "topic": "Blood Relations",
+    "difficulty": "hard",
+    "stem": "X is the husband of Y. Y is the sister of Z. Z is the father of W. How is X related to W?",
+    "options": [
+      "Father",
+      "Grandfather",
+      "Brother-in-law",
+      "Uncle"
+    ],
+    "answer": 3,
+    "explanation": "Y is the sister of W's father, so Y is W's aunt. X is Y's husband, which makes X W's uncle (by marriage). X is Z's brother-in-law, not W's.",
+    "tags": [
+      "in-laws"
+    ]
+  },
+  {
+    "topic": "Blood Relations",
+    "difficulty": "medium",
+    "stem": "P is the son of Q. Q is the daughter of R. S is R's wife. How is S related to P?",
+    "options": [
+      "Mother",
+      "Aunt",
+      "Great-grandmother",
+      "Grandmother"
+    ],
+    "answer": 3,
+    "explanation": "S is R's wife and so is Q's mother. Q is P's mother, so S is P's maternal grandmother.",
+    "tags": [
+      "generations"
+    ]
+  },
+  {
+    "topic": "Coding-Decoding",
+    "difficulty": "easy",
+    "stem": "If CAT is coded as DBU, how is DOG coded?",
+    "options": [
+      "EPG",
+      "CNF",
+      "EPH",
+      "FQI"
+    ],
+    "answer": 2,
+    "explanation": "Each letter is moved one place forward: C→D, A→B, T→U. For DOG: D→E, O→P, G→H, giving EPH.",
+    "tags": [
+      "letter shift"
+    ]
+  },
+  {
+    "topic": "Coding-Decoding",
+    "difficulty": "easy",
+    "stem": "If APPLE is coded as 1-16-16-12-5, how is BALL coded?",
+    "options": [
+      "2-1-11-11",
+      "2-1-12-12",
+      "3-1-12-12",
+      "2-2-12-12"
+    ],
+    "answer": 1,
+    "explanation": "Each letter is replaced by its position in the alphabet (A = 1, P = 16, L = 12, E = 5). So B = 2, A = 1, L = 12, L = 12.",
+    "tags": [
+      "number coding"
+    ]
+  },
+  {
+    "topic": "Coding-Decoding",
+    "difficulty": "medium",
+    "stem": "In a code, MANGO is written as OGNAM. How is LEMON written in that code?",
+    "options": [
+      "NOMLE",
+      "NOMEL",
+      "MELON",
+      "NMOEL"
+    ],
+    "answer": 1,
+    "explanation": "OGNAM is MANGO written backwards. Reversing LEMON gives NOMEL.",
+    "tags": [
+      "reversal"
+    ]
+  },
+  {
+    "topic": "Coding-Decoding",
+    "difficulty": "medium",
+    "stem": "If BOOK is written as DQQM, how is SHELF written?",
+    "options": [
+      "UJGNG",
+      "TIFMG",
+      "UIGNH",
+      "UJGNH"
+    ],
+    "answer": 3,
+    "explanation": "Each letter moves two places forward: B→D, O→Q, K→M. For SHELF: S→U, H→J, E→G, L→N, F→H.",
+    "tags": [
+      "letter shift"
+    ]
+  },
+  {
+    "topic": "Coding-Decoding",
+    "difficulty": "hard",
+    "stem": "If GOOD is coded as TLLW, how is BEST coded?",
+    "options": [
+      "YVHG",
+      "YVGH",
+      "XVHG",
+      "ZVHG"
+    ],
+    "answer": 0,
+    "explanation": "Each letter is replaced by its mirror in the alphabet (A↔Z, B↔Y, ...), so position p becomes 27 − p. B→Y, E→V, S→H, T→G.",
+    "tags": [
+      "reverse alphabet"
+    ]
+  },
+  {
+    "topic": "Coding-Decoding",
+    "difficulty": "hard",
+    "stem": "If FRIEND is coded as HUMJTK, how is CANDLE coded?",
+    "options": [
+      "EDRIRK",
+      "ECRIRL",
+      "EDQIRL",
+      "EDRIRL"
+    ],
+    "answer": 3,
+    "explanation": "The shifts increase: +2, +3, +4, +5, +6, +7 (F→H, R→U, I→M, E→J, N→T, D→K). For CANDLE: C+2 = E, A+3 = D, N+4 = R, D+5 = I, L+6 = R, E+7 = L.",
+    "tags": [
+      "increasing shift"
+    ]
+  }
+]

@@ -1,0 +1,832 @@
+[
+  {
+    "topic": "Algebra & Quadratics",
+    "difficulty": "easy",
+    "stem": "If $\\alpha$ and $\\beta$ are the roots of $x^2 - 7x + 10 = 0$, what is $\\alpha^2 + \\beta^2$?",
+    "options": [
+      "49",
+      "29",
+      "39",
+      "69"
+    ],
+    "answer": 1,
+    "explanation": "Sum of roots $\\alpha+\\beta = 7$ and product $\\alpha\\beta = 10$. Use $\\alpha^2+\\beta^2 = (\\alpha+\\beta)^2 - 2\\alpha\\beta = 49 - 20 = 29$.",
+    "tags": [
+      "roots",
+      "quadratic"
+    ]
+  },
+  {
+    "topic": "Algebra & Quadratics",
+    "difficulty": "medium",
+    "stem": "For what positive value of $k$ does $x^2 + kx + 9 = 0$ have equal roots?",
+    "options": [
+      "6",
+      "3",
+      "9",
+      "18"
+    ],
+    "answer": 0,
+    "explanation": "Equal roots need discriminant zero: $k^2 - 4(1)(9) = 0$, so $k^2 = 36$. The positive value is $k = 6$.",
+    "tags": [
+      "discriminant"
+    ]
+  },
+  {
+    "topic": "Algebra & Quadratics",
+    "difficulty": "medium",
+    "stem": "Which equation has roots that are the reciprocals of the roots of $2x^2 - 5x + 3 = 0$?",
+    "options": [
+      "$2x^2 + 5x + 3 = 0$",
+      "$3x^2 - 5x + 2 = 0$",
+      "$3x^2 + 5x + 2 = 0$",
+      "$2x^2 - 3x + 5 = 0$"
+    ],
+    "answer": 1,
+    "explanation": "Replace $x$ by $\\frac{1}{x}$: $\\frac{2}{x^2} - \\frac{5}{x} + 3 = 0$. Multiplying by $x^2$ gives $3x^2 - 5x + 2 = 0$ (the coefficients reverse).",
+    "tags": [
+      "roots",
+      "transformation"
+    ]
+  },
+  {
+    "topic": "Algebra & Quadratics",
+    "difficulty": "hard",
+    "stem": "If one root of $x^2 - px + q = 0$ is twice the other, which relation must hold?",
+    "options": [
+      "$p^2 = 9q$",
+      "$2p^2 = 9q$",
+      "$9p^2 = 2q$",
+      "$p^2 = 4q$"
+    ],
+    "answer": 1,
+    "explanation": "Let the roots be $a$ and $2a$. Then $3a = p$ and $2a^2 = q$. Substituting $a = p/3$ gives $q = 2p^2/9$, i.e. $2p^2 = 9q$.",
+    "tags": [
+      "roots",
+      "relations"
+    ]
+  },
+  {
+    "topic": "Algebra & Quadratics",
+    "difficulty": "easy",
+    "stem": "What is the nature of the roots of $x^2 + x + 1 = 0$?",
+    "options": [
+      "Real and equal",
+      "Real, distinct and rational",
+      "Real, distinct and irrational",
+      "Non-real complex conjugates"
+    ],
+    "answer": 3,
+    "explanation": "Discriminant $= 1^2 - 4(1)(1) = -3 < 0$. A negative discriminant means the roots are non-real and occur as a complex-conjugate pair.",
+    "tags": [
+      "discriminant",
+      "nature of roots"
+    ]
+  },
+  {
+    "topic": "Sequences & Series",
+    "difficulty": "easy",
+    "stem": "What is the 10th term of the arithmetic sequence 3, 7, 11, 15, ...?",
+    "options": [
+      "43",
+      "40",
+      "39",
+      "35"
+    ],
+    "answer": 2,
+    "explanation": "Here $a = 3$ and $d = 4$. $a_{10} = a + 9d = 3 + 36 = 39$.",
+    "tags": [
+      "AP",
+      "nth term"
+    ]
+  },
+  {
+    "topic": "Sequences & Series",
+    "difficulty": "medium",
+    "stem": "What is the sum to infinity of the geometric series $6 + 2 + \\frac{2}{3} + \\dots$?",
+    "options": [
+      "12",
+      "8",
+      "18",
+      "9"
+    ],
+    "answer": 3,
+    "explanation": "First term $a = 6$, common ratio $r = \\frac{1}{3}$, and $|r| < 1$. $S_\\infty = \\frac{a}{1-r} = \\frac{6}{2/3} = 9$.",
+    "tags": [
+      "GP",
+      "infinite series"
+    ]
+  },
+  {
+    "topic": "Sequences & Series",
+    "difficulty": "medium",
+    "stem": "The arithmetic mean of two positive numbers is 10 and their geometric mean is 8. What are the numbers?",
+    "options": [
+      "16 and 4",
+      "12 and 8",
+      "18 and 2",
+      "14 and 6"
+    ],
+    "answer": 0,
+    "explanation": "AM = 10 gives $a + b = 20$; GM = 8 gives $ab = 64$. The numbers are roots of $x^2 - 20x + 64 = 0$, i.e. 16 and 4.",
+    "tags": [
+      "AM",
+      "GM"
+    ]
+  },
+  {
+    "topic": "Sequences & Series",
+    "difficulty": "medium",
+    "stem": "The sum of the first n odd natural numbers is 400. What is n?",
+    "options": [
+      "20",
+      "40",
+      "200",
+      "21"
+    ],
+    "answer": 0,
+    "explanation": "The sum of the first $n$ odd numbers is $n^2$ (1, 1+3=4, 1+3+5=9, ...). So $n^2 = 400$ and $n = 20$.",
+    "tags": [
+      "odd numbers",
+      "sum"
+    ]
+  },
+  {
+    "topic": "Trigonometry",
+    "difficulty": "easy",
+    "stem": "What is the value of $\\sin^2 35^\\circ + \\sin^2 55^\\circ$?",
+    "options": [
+      "1",
+      "0",
+      "2",
+      "$\\frac{1}{2}$"
+    ],
+    "answer": 0,
+    "explanation": "Since $55^\\circ = 90^\\circ - 35^\\circ$, $\\sin 55^\\circ = \\cos 35^\\circ$. So the expression is $\\sin^2 35^\\circ + \\cos^2 35^\\circ = 1$.",
+    "tags": [
+      "complementary angles",
+      "identity"
+    ]
+  },
+  {
+    "topic": "Trigonometry",
+    "difficulty": "medium",
+    "stem": "If $\\tan\\theta = \\frac{3}{4}$ and $\\theta$ lies in the third quadrant, what is $\\cos\\theta$?",
+    "options": [
+      "$\\frac{4}{5}$",
+      "$-\\frac{3}{5}$",
+      "$-\\frac{4}{5}$",
+      "$\\frac{3}{5}$"
+    ],
+    "answer": 2,
+    "explanation": "With opposite 3 and adjacent 4 the hypotenuse is 5, so $|\\cos\\theta| = \\frac{4}{5}$. In the third quadrant cosine is negative, giving $-\\frac{4}{5}$.",
+    "tags": [
+      "quadrants",
+      "ratios"
+    ]
+  },
+  {
+    "topic": "Trigonometry",
+    "difficulty": "medium",
+    "stem": "What is the fundamental period of $\\sin 3x$?",
+    "options": [
+      "$\\frac{\\pi}{3}$",
+      "$\\frac{2\\pi}{3}$",
+      "$6\\pi$",
+      "$2\\pi$"
+    ],
+    "answer": 1,
+    "explanation": "$\\sin x$ has period $2\\pi$. For $\\sin(kx)$ the period is $\\frac{2\\pi}{k}$, so here it is $\\frac{2\\pi}{3}$.",
+    "tags": [
+      "period"
+    ]
+  },
+  {
+    "topic": "Trigonometry",
+    "difficulty": "hard",
+    "stem": "What is the maximum value of $3\\sin x + 4\\cos x$?",
+    "options": [
+      "7",
+      "5",
+      "4",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "$a\\sin x + b\\cos x$ can be written as $R\\sin(x+\\phi)$ with $R = \\sqrt{a^2+b^2}$. Here $R = \\sqrt{9+16} = 5$, and the maximum of $R\\sin(\\cdot)$ is 5.",
+    "tags": [
+      "maximum",
+      "amplitude"
+    ]
+  },
+  {
+    "topic": "Functions & Graphs",
+    "difficulty": "easy",
+    "stem": "If $f(x) = 2x + 3$, what is $f^{-1}(7)$?",
+    "options": [
+      "17",
+      "2",
+      "5",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "Solve $2x + 3 = 7$, giving $x = 2$. So $f^{-1}(7) = 2$. (Alternatively $f^{-1}(x) = \\frac{x-3}{2}$.)",
+    "tags": [
+      "inverse function"
+    ]
+  },
+  {
+    "topic": "Functions & Graphs",
+    "difficulty": "medium",
+    "stem": "What is the domain of $f(x) = \\sqrt{4 - x^2}$ over the real numbers?",
+    "options": [
+      "$(-2, 2)$",
+      "$[0, 2]$",
+      "All real numbers",
+      "$[-2, 2]$"
+    ],
+    "answer": 3,
+    "explanation": "We need $4 - x^2 \\ge 0$, i.e. $x^2 \\le 4$, so $-2 \\le x \\le 2$. The endpoints are included because $\\sqrt{0} = 0$ is defined.",
+    "tags": [
+      "domain"
+    ]
+  },
+  {
+    "topic": "Functions & Graphs",
+    "difficulty": "easy",
+    "stem": "If $f(x) = x^2$ and $g(x) = x + 1$, what is $(f \\circ g)(2)$?",
+    "options": [
+      "5",
+      "9",
+      "6",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "$(f \\circ g)(2) = f(g(2))$. First $g(2) = 3$, then $f(3) = 9$. (Note $g(f(2)) = 5$ is the other order.)",
+    "tags": [
+      "composition"
+    ]
+  },
+  {
+    "topic": "Functions & Graphs",
+    "difficulty": "medium",
+    "stem": "Which of the following functions is odd?",
+    "options": [
+      "$f(x) = x^3 - \\sin x$",
+      "$f(x) = x^2 + \\cos x$",
+      "$f(x) = x^3 + 1$",
+      "$f(x) = |x|$"
+    ],
+    "answer": 0,
+    "explanation": "An odd function satisfies $f(-x) = -f(x)$. For $x^3 - \\sin x$: $(-x)^3 - \\sin(-x) = -x^3 + \\sin x = -(x^3 - \\sin x)$. The others are even or neither.",
+    "tags": [
+      "odd function",
+      "even function"
+    ]
+  },
+  {
+    "topic": "Matrices & Determinants",
+    "difficulty": "easy",
+    "stem": "What is the determinant of $\\begin{pmatrix} 3 & 2 \\\\ 1 & 4 \\end{pmatrix}$?",
+    "options": [
+      "14",
+      "11",
+      "5",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "For a 2x2 matrix, $\\det = ad - bc = 3 \\cdot 4 - 2 \\cdot 1 = 12 - 2 = 10$.",
+    "tags": [
+      "determinant",
+      "2x2"
+    ]
+  },
+  {
+    "topic": "Matrices & Determinants",
+    "difficulty": "medium",
+    "stem": "$A$ is a $3 \\times 3$ matrix with $|A| = 4$. What is $|2A|$?",
+    "options": [
+      "8",
+      "16",
+      "32",
+      "64"
+    ],
+    "answer": 2,
+    "explanation": "For an $n \\times n$ matrix, $|kA| = k^n |A|$. Here $|2A| = 2^3 \\times 4 = 32$.",
+    "tags": [
+      "determinant",
+      "scalar multiple"
+    ]
+  },
+  {
+    "topic": "Matrices & Determinants",
+    "difficulty": "medium",
+    "stem": "For what value of $x$ is $\\begin{pmatrix} x & 2 \\\\ 3 & 6 \\end{pmatrix}$ singular?",
+    "options": [
+      "1",
+      "-1",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "A matrix is singular when its determinant is zero: $6x - 6 = 0$, so $x = 1$.",
+    "tags": [
+      "singular matrix"
+    ]
+  },
+  {
+    "topic": "Matrices & Determinants",
+    "difficulty": "hard",
+    "stem": "What is the inverse of $\\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}$?",
+    "options": [
+      "$\\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -3 & 1 \\\\ 5 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$"
+    ],
+    "answer": 3,
+    "explanation": "$\\det = 2 \\cdot 3 - 1 \\cdot 5 = 1$. The inverse is $\\frac{1}{\\det}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$.",
+    "tags": [
+      "inverse",
+      "adjoint"
+    ]
+  },
+  {
+    "topic": "Permutations, Combinations & Probability",
+    "difficulty": "easy",
+    "stem": "In how many ways can the letters of the word CAT be arranged?",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "27"
+    ],
+    "answer": 1,
+    "explanation": "Three distinct letters can be arranged in $3! = 3 \\times 2 \\times 1 = 6$ ways.",
+    "tags": [
+      "permutations",
+      "factorial"
+    ]
+  },
+  {
+    "topic": "Permutations, Combinations & Probability",
+    "difficulty": "medium",
+    "stem": "In how many ways can a committee of 3 be chosen from 7 people?",
+    "options": [
+      "35",
+      "210",
+      "21",
+      "343"
+    ],
+    "answer": 0,
+    "explanation": "Order does not matter, so use combinations: $\\binom{7}{3} = \\frac{7 \\cdot 6 \\cdot 5}{3 \\cdot 2 \\cdot 1} = 35$. (210 would count ordered selections.)",
+    "tags": [
+      "combinations"
+    ]
+  },
+  {
+    "topic": "Permutations, Combinations & Probability",
+    "difficulty": "medium",
+    "stem": "Two fair dice are thrown. What is the probability that the sum is 7?",
+    "options": [
+      "$\\frac{1}{12}$",
+      "$\\frac{7}{36}$",
+      "$\\frac{1}{6}$",
+      "$\\frac{5}{36}$"
+    ],
+    "answer": 2,
+    "explanation": "There are 36 equally likely outcomes. The pairs (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) give 7, so $P = \\frac{6}{36} = \\frac{1}{6}$.",
+    "tags": [
+      "probability",
+      "dice"
+    ]
+  },
+  {
+    "topic": "Permutations, Combinations & Probability",
+    "difficulty": "hard",
+    "stem": "How many distinct arrangements of the letters of LEVEL are possible?",
+    "options": [
+      "120",
+      "60",
+      "30",
+      "20"
+    ],
+    "answer": 2,
+    "explanation": "LEVEL has 5 letters with L repeated twice and E repeated twice. Arrangements $= \\frac{5!}{2!\\,2!} = \\frac{120}{4} = 30$.",
+    "tags": [
+      "permutations",
+      "repetition"
+    ]
+  },
+  {
+    "topic": "Permutations, Combinations & Probability",
+    "difficulty": "hard",
+    "stem": "A bag has 3 red and 5 blue balls. Two balls are drawn without replacement. What is the probability that both are red?",
+    "options": [
+      "$\\frac{9}{64}$",
+      "$\\frac{3}{8}$",
+      "$\\frac{3}{28}$",
+      "$\\frac{1}{4}$"
+    ],
+    "answer": 2,
+    "explanation": "$P(\\text{1st red}) = \\frac{3}{8}$ and then $P(\\text{2nd red}) = \\frac{2}{7}$. Multiply: $\\frac{3}{8} \\times \\frac{2}{7} = \\frac{6}{56} = \\frac{3}{28}$. ($\\frac{9}{64}$ would be with replacement.)",
+    "tags": [
+      "probability",
+      "without replacement"
+    ]
+  },
+  {
+    "topic": "Coordinate Geometry",
+    "difficulty": "easy",
+    "stem": "What is the slope of the line through (1, 2) and (3, 8)?",
+    "options": [
+      "$\\frac{1}{3}$",
+      "2",
+      "-3",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Slope $m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{8 - 2}{3 - 1} = \\frac{6}{2} = 3$.",
+    "tags": [
+      "slope"
+    ]
+  },
+  {
+    "topic": "Coordinate Geometry",
+    "difficulty": "medium",
+    "stem": "What is the slope of a line perpendicular to $2x - 3y + 5 = 0$?",
+    "options": [
+      "$\\frac{2}{3}$",
+      "$-\\frac{3}{2}$",
+      "$\\frac{3}{2}$",
+      "$-\\frac{2}{3}$"
+    ],
+    "answer": 1,
+    "explanation": "Rewrite as $y = \\frac{2}{3}x + \\frac{5}{3}$, so its slope is $\\frac{2}{3}$. Perpendicular slopes multiply to $-1$, giving $-\\frac{3}{2}$.",
+    "tags": [
+      "perpendicular lines",
+      "slope"
+    ]
+  },
+  {
+    "topic": "Coordinate Geometry",
+    "difficulty": "medium",
+    "stem": "What are the centre and radius of the circle $x^2 + y^2 - 6x + 4y - 3 = 0$?",
+    "options": [
+      "Centre (-3, 2), radius 4",
+      "Centre (3, -2), radius 4",
+      "Centre (3, -2), radius 16",
+      "Centre (-3, 2), radius $\\sqrt{10}$"
+    ],
+    "answer": 1,
+    "explanation": "Compare with $x^2 + y^2 + 2gx + 2fy + c = 0$: $g = -3$, $f = 2$, $c = -3$. Centre $(-g, -f) = (3, -2)$ and radius $\\sqrt{g^2 + f^2 - c} = \\sqrt{9 + 4 + 3} = 4$.",
+    "tags": [
+      "circle",
+      "centre",
+      "radius"
+    ]
+  },
+  {
+    "topic": "Coordinate Geometry",
+    "difficulty": "hard",
+    "stem": "What is the perpendicular distance from the point (2, 3) to the line $3x + 4y - 8 = 0$?",
+    "options": [
+      "10",
+      "2",
+      "4",
+      "$\\frac{6}{5}$"
+    ],
+    "answer": 1,
+    "explanation": "Distance $= \\frac{|3(2) + 4(3) - 8|}{\\sqrt{3^2 + 4^2}} = \\frac{|6 + 12 - 8|}{5} = \\frac{10}{5} = 2$.",
+    "tags": [
+      "distance formula",
+      "point to line"
+    ]
+  },
+  {
+    "topic": "Differentiation",
+    "difficulty": "easy",
+    "stem": "What is $\\frac{d}{dx}(5x^4)$?",
+    "options": [
+      "$20x^4$",
+      "$5x^3$",
+      "$9x^3$",
+      "$20x^3$"
+    ],
+    "answer": 3,
+    "explanation": "By the power rule, $\\frac{d}{dx}(x^n) = nx^{n-1}$. So $\\frac{d}{dx}(5x^4) = 5 \\cdot 4x^3 = 20x^3$.",
+    "tags": [
+      "power rule"
+    ]
+  },
+  {
+    "topic": "Differentiation",
+    "difficulty": "medium",
+    "stem": "What is $\\frac{d}{dx}\\sin(x^2)$?",
+    "options": [
+      "$\\cos(x^2)$",
+      "$2x\\cos(x^2)$",
+      "$-2x\\cos(x^2)$",
+      "$\\cos(2x)$"
+    ],
+    "answer": 1,
+    "explanation": "Use the chain rule: derivative of the outer $\\sin u$ is $\\cos u$, multiplied by the derivative of the inner $u = x^2$, which is $2x$. Result: $2x\\cos(x^2)$.",
+    "tags": [
+      "chain rule"
+    ]
+  },
+  {
+    "topic": "Differentiation",
+    "difficulty": "easy",
+    "stem": "What is the slope of the tangent to $y = x^2 - 4x + 1$ at $x = 3$?",
+    "options": [
+      "2",
+      "-2",
+      "6",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "$\\frac{dy}{dx} = 2x - 4$. At $x = 3$ this is $6 - 4 = 2$. (Note $-2$ is the $y$-value at $x = 3$, not the slope.)",
+    "tags": [
+      "tangent",
+      "slope"
+    ]
+  },
+  {
+    "topic": "Differentiation",
+    "difficulty": "hard",
+    "stem": "What is the minimum value of $f(x) = x^2 - 6x + 13$?",
+    "options": [
+      "4",
+      "3",
+      "13",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "$f'(x) = 2x - 6 = 0$ gives $x = 3$, and $f''(x) = 2 > 0$ confirms a minimum. $f(3) = 9 - 18 + 13 = 4$.",
+    "tags": [
+      "maxima minima"
+    ]
+  },
+  {
+    "topic": "Integration",
+    "difficulty": "easy",
+    "stem": "What is $\\int 3x^2\\,dx$?",
+    "options": [
+      "$x^3 + C$",
+      "$6x + C$",
+      "$3x^3 + C$",
+      "$x^4 + C$"
+    ],
+    "answer": 0,
+    "explanation": "$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$. So $\\int 3x^2\\,dx = 3 \\cdot \\frac{x^3}{3} + C = x^3 + C$.",
+    "tags": [
+      "power rule",
+      "indefinite"
+    ]
+  },
+  {
+    "topic": "Integration",
+    "difficulty": "medium",
+    "stem": "Evaluate $\\int_0^2 (2x + 1)\\,dx$.",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "An antiderivative is $x^2 + x$. Evaluate: $(4 + 2) - (0 + 0) = 6$.",
+    "tags": [
+      "definite integral"
+    ]
+  },
+  {
+    "topic": "Integration",
+    "difficulty": "easy",
+    "stem": "What is $\\int e^{3x}\\,dx$?",
+    "options": [
+      "$3e^{3x} + C$",
+      "$e^{3x} + C$",
+      "$\\frac{e^{3x+1}}{3x+1} + C$",
+      "$\\frac{1}{3}e^{3x} + C$"
+    ],
+    "answer": 3,
+    "explanation": "Differentiating $e^{3x}$ gives $3e^{3x}$, so we must divide by 3: $\\int e^{3x}\\,dx = \\frac{1}{3}e^{3x} + C$.",
+    "tags": [
+      "exponential"
+    ]
+  },
+  {
+    "topic": "Integration",
+    "difficulty": "hard",
+    "stem": "What is the area enclosed between the curves $y = x$ and $y = x^2$?",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{5}{6}$"
+    ],
+    "answer": 0,
+    "explanation": "The curves meet at $x = 0$ and $x = 1$, and $x \\ge x^2$ there. Area $= \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$.",
+    "tags": [
+      "area between curves"
+    ]
+  },
+  {
+    "topic": "Vectors",
+    "difficulty": "easy",
+    "stem": "What is the magnitude of the vector $3\\hat{i} - 4\\hat{j}$?",
+    "options": [
+      "7",
+      "1",
+      "25",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "$|\\vec{v}| = \\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$.",
+    "tags": [
+      "magnitude"
+    ]
+  },
+  {
+    "topic": "Vectors",
+    "difficulty": "easy",
+    "stem": "What is the dot product of $\\vec{a} = 2\\hat{i} - \\hat{j} + 3\\hat{k}$ and $\\vec{b} = \\hat{i} + 4\\hat{j} + 2\\hat{k}$?",
+    "options": [
+      "12",
+      "8",
+      "0",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Multiply matching components and add: $2(1) + (-1)(4) + 3(2) = 2 - 4 + 6 = 4$.",
+    "tags": [
+      "dot product"
+    ]
+  },
+  {
+    "topic": "Vectors",
+    "difficulty": "medium",
+    "stem": "For what value of $m$ are $2\\hat{i} + m\\hat{j}$ and $3\\hat{i} - 6\\hat{j}$ perpendicular?",
+    "options": [
+      "-1",
+      "4",
+      "1",
+      "-4"
+    ],
+    "answer": 2,
+    "explanation": "Perpendicular vectors have zero dot product: $2(3) + m(-6) = 0$, so $6 - 6m = 0$ and $m = 1$. ($m = -4$ would make them parallel.)",
+    "tags": [
+      "perpendicular",
+      "dot product"
+    ]
+  },
+  {
+    "topic": "Vectors",
+    "difficulty": "hard",
+    "stem": "What is the area of the parallelogram with adjacent sides $\\vec{a} = \\hat{i} + 2\\hat{j}$ and $\\vec{b} = 3\\hat{i} + \\hat{j}$?",
+    "options": [
+      "7",
+      "10",
+      "$\\frac{5}{2}$",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Area $= |\\vec{a} \\times \\vec{b}|$. For plane vectors this is $|a_1 b_2 - a_2 b_1| = |1 \\cdot 1 - 2 \\cdot 3| = |-5| = 5$.",
+    "tags": [
+      "cross product",
+      "area"
+    ]
+  },
+  {
+    "topic": "Complex Numbers",
+    "difficulty": "easy",
+    "stem": "What is the value of $i^{23}$, where $i = \\sqrt{-1}$?",
+    "options": [
+      "$-i$",
+      "$i$",
+      "1",
+      "-1"
+    ],
+    "answer": 0,
+    "explanation": "Powers of $i$ repeat every 4. $23 = 4 \\times 5 + 3$, so $i^{23} = i^3 = -i$.",
+    "tags": [
+      "powers of i"
+    ]
+  },
+  {
+    "topic": "Complex Numbers",
+    "difficulty": "medium",
+    "stem": "Simplify $(2 + 3i)(1 - i)$.",
+    "options": [
+      "$5 + i$",
+      "$-1 + i$",
+      "$5 - i$",
+      "$-1 + 5i$"
+    ],
+    "answer": 0,
+    "explanation": "Expand: $2 - 2i + 3i - 3i^2 = 2 + i + 3 = 5 + i$, using $i^2 = -1$.",
+    "tags": [
+      "multiplication"
+    ]
+  },
+  {
+    "topic": "Complex Numbers",
+    "difficulty": "medium",
+    "stem": "What is the conjugate of $\\frac{1}{1 + i}$?",
+    "options": [
+      "$\\frac{1 - i}{2}$",
+      "$1 - i$",
+      "$\\frac{1 + i}{2}$",
+      "$\\frac{-1 + i}{2}$"
+    ],
+    "answer": 2,
+    "explanation": "Rationalise: $\\frac{1}{1+i} \\cdot \\frac{1-i}{1-i} = \\frac{1-i}{2}$. Its conjugate changes the sign of the imaginary part: $\\frac{1+i}{2}$.",
+    "tags": [
+      "conjugate",
+      "division"
+    ]
+  },
+  {
+    "topic": "Complex Numbers",
+    "difficulty": "hard",
+    "stem": "What is the principal argument of $z = -1 + \\sqrt{3}\\,i$?",
+    "options": [
+      "$\\frac{\\pi}{3}$",
+      "$-\\frac{\\pi}{3}$",
+      "$\\frac{2\\pi}{3}$",
+      "$\\frac{5\\pi}{6}$"
+    ],
+    "answer": 2,
+    "explanation": "$z$ lies in the second quadrant. The reference angle is $\\tan^{-1}(\\sqrt{3}/1) = \\frac{\\pi}{3}$, so $\\arg z = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}$.",
+    "tags": [
+      "argument",
+      "polar form"
+    ]
+  },
+  {
+    "topic": "Logarithms & Exponents",
+    "difficulty": "easy",
+    "stem": "What is $\\log_2 32$?",
+    "options": [
+      "4",
+      "16",
+      "6",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "$2^5 = 32$, so $\\log_2 32 = 5$.",
+    "tags": [
+      "logarithm basics"
+    ]
+  },
+  {
+    "topic": "Logarithms & Exponents",
+    "difficulty": "easy",
+    "stem": "Given $\\log_{10} 2 = 0.3010$, what is $\\log_{10} 8$?",
+    "options": [
+      "0.6020",
+      "2.4080",
+      "0.9030",
+      "1.2040"
+    ],
+    "answer": 2,
+    "explanation": "$\\log 8 = \\log 2^3 = 3\\log 2 = 3 \\times 0.3010 = 0.9030$.",
+    "tags": [
+      "log laws"
+    ]
+  },
+  {
+    "topic": "Logarithms & Exponents",
+    "difficulty": "medium",
+    "stem": "Solve $3^{x+1} = 81$.",
+    "options": [
+      "$x = 4$",
+      "$x = 2$",
+      "$x = 3$",
+      "$x = 27$"
+    ],
+    "answer": 2,
+    "explanation": "$81 = 3^4$, so $x + 1 = 4$ and $x = 3$.",
+    "tags": [
+      "exponential equation"
+    ]
+  },
+  {
+    "topic": "Logarithms & Exponents",
+    "difficulty": "hard",
+    "stem": "Solve $\\log_3 x + \\log_3 (x - 6) = 3$.",
+    "options": [
+      "$x = -3$",
+      "$x = 9$ or $x = -3$",
+      "$x = 9$",
+      "$x = 3$"
+    ],
+    "answer": 2,
+    "explanation": "Combine: $\\log_3[x(x-6)] = 3$, so $x^2 - 6x = 27$, i.e. $(x - 9)(x + 3) = 0$. Logarithms need positive arguments, so $x = -3$ is rejected and only $x = 9$ remains.",
+    "tags": [
+      "log equation",
+      "domain"
+    ]
+  }
+]

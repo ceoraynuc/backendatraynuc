@@ -1,0 +1,1002 @@
+[
+  {
+    "topic": "Cell Biology",
+    "difficulty": "easy",
+    "stem": "Which organelle is the main site of ATP production by aerobic respiration in eukaryotic cells?",
+    "options": [
+      "Mitochondrion",
+      "Ribosome",
+      "Golgi apparatus",
+      "Lysosome"
+    ],
+    "answer": 0,
+    "explanation": "The Krebs cycle runs in the mitochondrial matrix and the electron transport chain lies on the inner mitochondrial membrane. Together they produce most of the cell's ATP.",
+    "tags": [
+      "organelles",
+      "mitochondria"
+    ]
+  },
+  {
+    "topic": "Cell Biology",
+    "difficulty": "easy",
+    "stem": "Prokaryotic cells differ from eukaryotic cells because they lack:",
+    "options": [
+      "Ribosomes",
+      "A membrane-bound nucleus",
+      "A cell membrane",
+      "DNA"
+    ],
+    "answer": 1,
+    "explanation": "Prokaryotes such as bacteria keep their DNA in a nucleoid region without a nuclear envelope. They do have ribosomes, a plasma membrane and DNA.",
+    "tags": [
+      "prokaryotes",
+      "cell-types"
+    ]
+  },
+  {
+    "topic": "Cell Biology",
+    "difficulty": "medium",
+    "stem": "The fluid mosaic model of the cell membrane was proposed by:",
+    "options": [
+      "Watson and Crick",
+      "Schleiden and Schwann",
+      "Singer and Nicolson",
+      "Robert Hooke"
+    ],
+    "answer": 2,
+    "explanation": "In 1972 Singer and Nicolson described the membrane as a fluid phospholipid bilayer with proteins scattered in it like a mosaic. Watson and Crick described DNA; Schleiden and Schwann proposed cell theory.",
+    "tags": [
+      "cell-membrane"
+    ]
+  },
+  {
+    "topic": "Cell Biology",
+    "difficulty": "medium",
+    "stem": "During mitosis, sister chromatids separate and move to opposite poles in:",
+    "options": [
+      "Prophase",
+      "Metaphase",
+      "Telophase",
+      "Anaphase"
+    ],
+    "answer": 3,
+    "explanation": "In anaphase the centromeres split and spindle fibres pull the chromatids apart toward opposite poles. In metaphase they are lined up at the equator, and in telophase nuclei re-form.",
+    "tags": [
+      "mitosis",
+      "cell-division"
+    ]
+  },
+  {
+    "topic": "Cell Biology",
+    "difficulty": "hard",
+    "stem": "Crossing over between homologous chromosomes takes place during:",
+    "options": [
+      "Prophase I of meiosis",
+      "Metaphase II of meiosis",
+      "Anaphase I of meiosis",
+      "Prophase of mitosis"
+    ],
+    "answer": 0,
+    "explanation": "Homologous chromosomes pair (synapsis) only in prophase I of meiosis, and non-sister chromatids exchange segments at chiasmata. Homologues do not pair in mitosis, so crossing over does not normally occur there.",
+    "tags": [
+      "meiosis",
+      "crossing-over"
+    ]
+  },
+  {
+    "topic": "Cell Biology",
+    "difficulty": "hard",
+    "stem": "Ribosomes found inside mitochondria are most similar to:",
+    "options": [
+      "80S ribosomes of the eukaryotic cytoplasm",
+      "70S ribosomes of prokaryotes",
+      "60S ribosomal subunits only",
+      "Ribosomes attached to the rough ER"
+    ],
+    "answer": 1,
+    "explanation": "Mitochondria have 70S ribosomes, like bacteria, along with their own circular DNA. This is a key piece of evidence for the endosymbiotic origin of mitochondria.",
+    "tags": [
+      "ribosomes",
+      "endosymbiosis"
+    ]
+  },
+  {
+    "topic": "Biomolecules",
+    "difficulty": "easy",
+    "stem": "Proteins are polymers made up of:",
+    "options": [
+      "Nucleotides",
+      "Monosaccharides",
+      "Amino acids",
+      "Fatty acids"
+    ],
+    "answer": 2,
+    "explanation": "Amino acids are joined by peptide bonds to form polypeptides, which fold into proteins. Nucleotides build nucleic acids and monosaccharides build carbohydrates.",
+    "tags": [
+      "proteins",
+      "monomers"
+    ]
+  },
+  {
+    "topic": "Biomolecules",
+    "difficulty": "easy",
+    "stem": "The bond that joins two monosaccharide units together is called a:",
+    "options": [
+      "Peptide bond",
+      "Ester bond",
+      "Phosphodiester bond",
+      "Glycosidic bond"
+    ],
+    "answer": 3,
+    "explanation": "A condensation reaction between two monosaccharides forms a glycosidic bond and releases water. Peptide bonds join amino acids, and ester bonds join fatty acids to glycerol.",
+    "tags": [
+      "carbohydrates",
+      "bonds"
+    ]
+  },
+  {
+    "topic": "Biomolecules",
+    "difficulty": "medium",
+    "stem": "Which polysaccharide is the main storage form of glucose in animals?",
+    "options": [
+      "Glycogen",
+      "Starch",
+      "Cellulose",
+      "Sucrose"
+    ],
+    "answer": 0,
+    "explanation": "Animals store glucose as highly branched glycogen in the liver and muscles. Starch is the plant storage form, cellulose is structural in plants, and sucrose is a disaccharide.",
+    "tags": [
+      "carbohydrates",
+      "storage"
+    ]
+  },
+  {
+    "topic": "Biomolecules",
+    "difficulty": "medium",
+    "stem": "In double-stranded DNA, adenine pairs with:",
+    "options": [
+      "Guanine, through three hydrogen bonds",
+      "Thymine, through two hydrogen bonds",
+      "Cytosine, through two hydrogen bonds",
+      "Uracil, through two hydrogen bonds"
+    ],
+    "answer": 1,
+    "explanation": "Complementary base pairing in DNA is A with T (two H-bonds) and G with C (three H-bonds). Uracil replaces thymine only in RNA.",
+    "tags": [
+      "dna",
+      "base-pairing"
+    ]
+  },
+  {
+    "topic": "Biomolecules",
+    "difficulty": "medium",
+    "stem": "A fatty acid is described as unsaturated when it contains:",
+    "options": [
+      "Only C−C single bonds in its hydrocarbon chain",
+      "A phosphate group",
+      "One or more C=C double bonds in its hydrocarbon chain",
+      "More than one carboxyl group"
+    ],
+    "answer": 2,
+    "explanation": "Saturated fatty acids have only single bonds, so each carbon holds the maximum number of hydrogens. A double bond means fewer hydrogens (unsaturated) and creates a kink that keeps such fats liquid as oils.",
+    "tags": [
+      "lipids",
+      "fatty-acids"
+    ]
+  },
+  {
+    "topic": "Biomolecules",
+    "difficulty": "hard",
+    "stem": "The α-helix and β-pleated sheet (secondary structure) of proteins are mainly stabilized by:",
+    "options": [
+      "Disulphide bridges between cysteine residues",
+      "Peptide bonds between adjacent amino acids",
+      "Ionic bonds between R groups",
+      "Hydrogen bonds between C=O and N−H groups of the backbone"
+    ],
+    "answer": 3,
+    "explanation": "Secondary structure arises from regular hydrogen bonding along the polypeptide backbone. Disulphide and ionic bonds between R groups mainly stabilize tertiary structure, and peptide bonds define the primary structure.",
+    "tags": [
+      "proteins",
+      "protein-structure"
+    ]
+  },
+  {
+    "topic": "Enzymes",
+    "difficulty": "easy",
+    "stem": "Most enzymes are chemically:",
+    "options": [
+      "Proteins",
+      "Lipids",
+      "Carbohydrates",
+      "Nucleic acids only"
+    ],
+    "answer": 0,
+    "explanation": "Nearly all enzymes are globular proteins whose 3D shape forms an active site. A few RNA molecules (ribozymes) also act as catalysts, but they are exceptions.",
+    "tags": [
+      "enzyme-nature"
+    ]
+  },
+  {
+    "topic": "Enzymes",
+    "difficulty": "medium",
+    "stem": "A competitive inhibitor reduces enzyme activity by:",
+    "options": [
+      "Binding to an allosteric site, an effect that cannot be overcome by adding more substrate",
+      "Binding to the active site, an effect that can be overcome by increasing substrate concentration",
+      "Permanently denaturing the enzyme",
+      "Changing the substrate into the product"
+    ],
+    "answer": 1,
+    "explanation": "A competitive inhibitor resembles the substrate and competes for the active site. With enough substrate, the substrate outcompetes the inhibitor, so Vmax can still be reached.",
+    "tags": [
+      "inhibition"
+    ]
+  },
+  {
+    "topic": "Enzymes",
+    "difficulty": "medium",
+    "stem": "The induced-fit model of enzyme action was proposed by:",
+    "options": [
+      "Emil Fischer",
+      "Leonor Michaelis",
+      "Daniel Koshland",
+      "Eduard Buchner"
+    ],
+    "answer": 2,
+    "explanation": "Koshland (1958) suggested the active site changes shape slightly to fit the substrate. Fischer proposed the earlier rigid lock-and-key model.",
+    "tags": [
+      "enzyme-models"
+    ]
+  },
+  {
+    "topic": "Enzymes",
+    "difficulty": "medium",
+    "stem": "A non-protein organic molecule that binds loosely and temporarily to an enzyme to help it work is called a:",
+    "options": [
+      "Prosthetic group",
+      "Apoenzyme",
+      "Holoenzyme",
+      "Coenzyme"
+    ],
+    "answer": 3,
+    "explanation": "Coenzymes (such as NAD⁺) attach loosely and can detach after the reaction. A prosthetic group is bound tightly, the apoenzyme is the protein part alone, and the holoenzyme is the complete active enzyme.",
+    "tags": [
+      "cofactors"
+    ]
+  },
+  {
+    "topic": "Enzymes",
+    "difficulty": "medium",
+    "stem": "Enzyme activity falls sharply when the temperature rises well above the optimum because:",
+    "options": [
+      "Bonds holding the 3D shape break, so the active site changes and the enzyme is denatured",
+      "Substrate molecules move too slowly to collide with the enzyme",
+      "The enzyme is converted into its substrate",
+      "The activation energy of the reaction increases"
+    ],
+    "answer": 0,
+    "explanation": "High temperatures break hydrogen and ionic bonds that maintain tertiary structure. The active site loses its shape, substrates no longer fit, and activity drops, usually irreversibly.",
+    "tags": [
+      "temperature",
+      "denaturation"
+    ]
+  },
+  {
+    "topic": "Enzymes",
+    "difficulty": "hard",
+    "stem": "The Michaelis constant (Km) of an enzyme is the substrate concentration at which:",
+    "options": [
+      "The reaction velocity equals Vmax",
+      "The reaction velocity is half of its maximum value (Vmax)",
+      "All active sites are permanently blocked",
+      "The reaction velocity is zero"
+    ],
+    "answer": 1,
+    "explanation": "Km is defined as the substrate concentration giving ½Vmax. A low Km means the enzyme reaches half its maximum rate at low substrate concentration, indicating high affinity.",
+    "tags": [
+      "kinetics",
+      "km"
+    ]
+  },
+  {
+    "topic": "Genetics & Inheritance",
+    "difficulty": "easy",
+    "stem": "In Mendel's monohybrid cross, the phenotypic ratio in the F2 generation is:",
+    "options": [
+      "1 : 2 : 1",
+      "9 : 3 : 3 : 1",
+      "3 : 1",
+      "1 : 1"
+    ],
+    "answer": 2,
+    "explanation": "Crossing two heterozygotes (Tt × Tt) gives TT, Tt, Tt and tt. Three show the dominant trait and one the recessive, so the phenotypic ratio is 3 : 1 (1 : 2 : 1 is the genotypic ratio).",
+    "tags": [
+      "mendel",
+      "monohybrid"
+    ]
+  },
+  {
+    "topic": "Genetics & Inheritance",
+    "difficulty": "medium",
+    "stem": "The phenotypic ratio in the F2 generation of a dihybrid cross involving independently assorting genes is:",
+    "options": [
+      "3 : 1",
+      "1 : 2 : 1",
+      "1 : 1 : 1 : 1",
+      "9 : 3 : 3 : 1"
+    ],
+    "answer": 3,
+    "explanation": "Each gene alone gives 3 : 1. For two independent genes the ratios multiply: (3 : 1) × (3 : 1) = 9 : 3 : 3 : 1. A 1 : 1 : 1 : 1 ratio comes from a dihybrid test cross.",
+    "tags": [
+      "mendel",
+      "dihybrid"
+    ]
+  },
+  {
+    "topic": "Genetics & Inheritance",
+    "difficulty": "easy",
+    "stem": "A test cross involves crossing an individual showing the dominant phenotype with:",
+    "options": [
+      "A homozygous recessive individual",
+      "A homozygous dominant individual",
+      "A heterozygous individual",
+      "Another individual with the dominant phenotype"
+    ],
+    "answer": 0,
+    "explanation": "The recessive parent contributes only recessive alleles, so the offspring reveal the unknown parent's alleles directly. Any recessive offspring show the tested individual is heterozygous.",
+    "tags": [
+      "test-cross"
+    ]
+  },
+  {
+    "topic": "Genetics & Inheritance",
+    "difficulty": "medium",
+    "stem": "A colour-blind man marries a woman who is neither colour-blind nor a carrier. What can be expected among their children?",
+    "options": [
+      "All sons are colour-blind and daughters are normal",
+      "All daughters are carriers and no son is colour-blind",
+      "Half the sons and half the daughters are colour-blind",
+      "All children are colour-blind"
+    ],
+    "answer": 1,
+    "explanation": "Colour blindness is X-linked recessive. Sons get their X from the mother (normal), so they are unaffected. Daughters get the father's affected X and the mother's normal X, so all are carriers.",
+    "tags": [
+      "sex-linkage",
+      "colour-blindness"
+    ]
+  },
+  {
+    "topic": "Genetics & Inheritance",
+    "difficulty": "hard",
+    "stem": "A father with blood group A (genotype Iᴬi) and a mother with blood group B (genotype Iᴮi) have children. Which blood groups are possible among their children?",
+    "options": [
+      "A and B only",
+      "AB only",
+      "A, B, AB and O",
+      "A, B and AB only"
+    ],
+    "answer": 2,
+    "explanation": "The father gives Iᴬ or i; the mother gives Iᴮ or i. The combinations IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B) and ii (O) are all possible, each with probability 1/4.",
+    "tags": [
+      "blood-groups",
+      "codominance"
+    ]
+  },
+  {
+    "topic": "Genetics & Inheritance",
+    "difficulty": "hard",
+    "stem": "How many different codons are possible in the genetic code, and how many of them code for amino acids?",
+    "options": [
+      "64 codons, all of which code for amino acids",
+      "20 codons, one per amino acid",
+      "61 codons, of which 3 are stop codons",
+      "64 codons, of which 61 code for amino acids"
+    ],
+    "answer": 3,
+    "explanation": "With 4 bases read three at a time, there are $4^3 = 64$ codons. Three (UAA, UAG, UGA) are stop codons, leaving 61 that specify amino acids.",
+    "tags": [
+      "genetic-code",
+      "codons"
+    ]
+  },
+  {
+    "topic": "Circulatory System",
+    "difficulty": "easy",
+    "stem": "The natural pacemaker of the human heart is the:",
+    "options": [
+      "Sinoatrial (SA) node",
+      "Atrioventricular (AV) node",
+      "Bundle of His",
+      "Purkinje fibres"
+    ],
+    "answer": 0,
+    "explanation": "The SA node in the wall of the right atrium generates the impulses that start each heartbeat. The AV node, bundle of His and Purkinje fibres then pass the impulse to the ventricles.",
+    "tags": [
+      "heart",
+      "conduction"
+    ]
+  },
+  {
+    "topic": "Circulatory System",
+    "difficulty": "medium",
+    "stem": "The pulmonary veins carry:",
+    "options": [
+      "Deoxygenated blood from the heart to the lungs",
+      "Oxygenated blood from the lungs to the left atrium",
+      "Deoxygenated blood from the lungs to the right atrium",
+      "Oxygenated blood from the left ventricle to the body"
+    ],
+    "answer": 1,
+    "explanation": "Veins carry blood toward the heart. The pulmonary veins are the exception to the rule that veins carry deoxygenated blood: they return oxygen-rich blood from the lungs to the left atrium.",
+    "tags": [
+      "blood-vessels",
+      "pulmonary-circulation"
+    ]
+  },
+  {
+    "topic": "Circulatory System",
+    "difficulty": "easy",
+    "stem": "Which mature human blood cells lack a nucleus?",
+    "options": [
+      "Neutrophils",
+      "Lymphocytes",
+      "Red blood cells (erythrocytes)",
+      "Monocytes"
+    ],
+    "answer": 2,
+    "explanation": "Mammalian red blood cells lose their nucleus during development, giving more room for haemoglobin and a biconcave shape. All white blood cells keep their nuclei.",
+    "tags": [
+      "blood-cells"
+    ]
+  },
+  {
+    "topic": "Circulatory System",
+    "difficulty": "medium",
+    "stem": "The bicuspid (mitral) valve is located between the:",
+    "options": [
+      "Right atrium and right ventricle",
+      "Left ventricle and aorta",
+      "Right ventricle and pulmonary artery",
+      "Left atrium and left ventricle"
+    ],
+    "answer": 3,
+    "explanation": "The bicuspid valve has two flaps and prevents backflow from the left ventricle into the left atrium. The tricuspid valve sits on the right side, and semilunar valves guard the aorta and pulmonary artery.",
+    "tags": [
+      "heart-valves"
+    ]
+  },
+  {
+    "topic": "Circulatory System",
+    "difficulty": "hard",
+    "stem": "A person with blood group O has:",
+    "options": [
+      "Neither A nor B antigens on red cells, and both anti-A and anti-B antibodies in plasma",
+      "Both A and B antigens on red cells, and no antibodies in plasma",
+      "Only the O antigen on red cells, and no antibodies",
+      "Neither antigen on red cells, and no antibodies in plasma"
+    ],
+    "answer": 0,
+    "explanation": "Group O red cells carry no A or B antigens, which is why O-negative red cells can be given widely. The plasma contains both anti-A and anti-B antibodies, so a group O person can receive only group O blood.",
+    "tags": [
+      "blood-groups",
+      "transfusion"
+    ]
+  },
+  {
+    "topic": "Circulatory System",
+    "difficulty": "medium",
+    "stem": "Which chamber of the heart has the thickest muscular wall?",
+    "options": [
+      "Right ventricle",
+      "Left ventricle",
+      "Left atrium",
+      "Right atrium"
+    ],
+    "answer": 1,
+    "explanation": "The left ventricle pumps blood through the whole systemic circulation at high pressure, so it needs the thickest wall. The right ventricle pumps only to the nearby lungs, and the atria push blood just into the ventricles.",
+    "tags": [
+      "heart",
+      "structure"
+    ]
+  },
+  {
+    "topic": "Nervous System",
+    "difficulty": "easy",
+    "stem": "The structural and functional unit of the nervous system is the:",
+    "options": [
+      "Nephron",
+      "Neuroglia cell",
+      "Neuron",
+      "Synapse"
+    ],
+    "answer": 2,
+    "explanation": "Neurons receive, conduct and transmit nerve impulses. Neuroglia support neurons, a synapse is a junction between cells, and the nephron is the unit of the kidney.",
+    "tags": [
+      "neuron"
+    ]
+  },
+  {
+    "topic": "Nervous System",
+    "difficulty": "medium",
+    "stem": "The resting membrane potential of a typical neuron is about:",
+    "options": [
+      "+70 mV, with the inside positive relative to the outside",
+      "0 mV",
+      "−70 mV, with the outside negative relative to the inside",
+      "−70 mV, with the inside negative relative to the outside"
+    ],
+    "answer": 3,
+    "explanation": "The sodium-potassium pump and the membrane's greater permeability to K⁺ leave the inside of the resting neuron negative. A typical value is about −70 mV.",
+    "tags": [
+      "resting-potential"
+    ]
+  },
+  {
+    "topic": "Nervous System",
+    "difficulty": "medium",
+    "stem": "The rising (depolarization) phase of an action potential is caused by:",
+    "options": [
+      "Rapid influx of Na⁺ ions into the neuron",
+      "Rapid efflux of K⁺ ions out of the neuron",
+      "Influx of Cl⁻ ions into the neuron",
+      "Activity of the sodium-potassium pump"
+    ],
+    "answer": 0,
+    "explanation": "When threshold is reached, voltage-gated Na⁺ channels open and Na⁺ rushes in, making the inside positive. K⁺ efflux causes repolarization afterwards; the pump restores ion gradients over time.",
+    "tags": [
+      "action-potential"
+    ]
+  },
+  {
+    "topic": "Nervous System",
+    "difficulty": "medium",
+    "stem": "In the peripheral nervous system, the myelin sheath is formed by:",
+    "options": [
+      "Oligodendrocytes",
+      "Schwann cells",
+      "Astrocytes",
+      "Microglia"
+    ],
+    "answer": 1,
+    "explanation": "Schwann cells wrap around peripheral axons to form myelin, leaving gaps called nodes of Ranvier where saltatory conduction occurs. Oligodendrocytes form myelin in the central nervous system.",
+    "tags": [
+      "myelin",
+      "neuroglia"
+    ]
+  },
+  {
+    "topic": "Nervous System",
+    "difficulty": "hard",
+    "stem": "Which neurotransmitter is released at the neuromuscular junction of skeletal muscle?",
+    "options": [
+      "Dopamine",
+      "Serotonin",
+      "Acetylcholine",
+      "GABA"
+    ],
+    "answer": 2,
+    "explanation": "Motor neurons release acetylcholine, which binds receptors on the muscle membrane and triggers contraction. It is then broken down by acetylcholinesterase to end the signal.",
+    "tags": [
+      "neurotransmitters",
+      "synapse"
+    ]
+  },
+  {
+    "topic": "Nervous System",
+    "difficulty": "medium",
+    "stem": "Which sequence correctly shows the path of a nerve impulse in a simple spinal reflex arc?",
+    "options": [
+      "Receptor → motor neuron → relay neuron → sensory neuron → effector",
+      "Effector → sensory neuron → relay neuron → motor neuron → receptor",
+      "Receptor → relay neuron → sensory neuron → effector → motor neuron",
+      "Receptor → sensory neuron → relay neuron → motor neuron → effector"
+    ],
+    "answer": 3,
+    "explanation": "The receptor detects the stimulus and a sensory neuron carries it to the spinal cord. A relay neuron passes it to a motor neuron, which carries it to the effector (muscle or gland).",
+    "tags": [
+      "reflex-arc"
+    ]
+  },
+  {
+    "topic": "Respiration",
+    "difficulty": "easy",
+    "stem": "The final electron acceptor in the electron transport chain of aerobic respiration is:",
+    "options": [
+      "Oxygen",
+      "Carbon dioxide",
+      "NAD⁺",
+      "Pyruvate"
+    ],
+    "answer": 0,
+    "explanation": "At the end of the chain, electrons combine with oxygen and hydrogen ions to form water. Without oxygen the chain stops, which is why aerobic respiration requires it.",
+    "tags": [
+      "electron-transport-chain"
+    ]
+  },
+  {
+    "topic": "Respiration",
+    "difficulty": "easy",
+    "stem": "Glycolysis takes place in the:",
+    "options": [
+      "Mitochondrial matrix",
+      "Cytoplasm",
+      "Inner mitochondrial membrane",
+      "Nucleus"
+    ],
+    "answer": 1,
+    "explanation": "Glycolysis, the splitting of glucose into two pyruvate molecules, happens in the cytoplasm (cytosol). It does not need oxygen or mitochondria.",
+    "tags": [
+      "glycolysis"
+    ]
+  },
+  {
+    "topic": "Respiration",
+    "difficulty": "medium",
+    "stem": "What is the net gain of ATP from glycolysis per molecule of glucose?",
+    "options": [
+      "4 ATP",
+      "36 ATP",
+      "2 ATP",
+      "0 ATP"
+    ],
+    "answer": 2,
+    "explanation": "Glycolysis produces 4 ATP by substrate-level phosphorylation but uses 2 ATP in the early steps. The net gain is therefore 2 ATP (plus 2 NADH).",
+    "tags": [
+      "glycolysis",
+      "atp"
+    ]
+  },
+  {
+    "topic": "Respiration",
+    "difficulty": "medium",
+    "stem": "During intense exercise, anaerobic respiration in human skeletal muscle produces:",
+    "options": [
+      "Ethanol and carbon dioxide",
+      "Acetyl CoA and oxygen",
+      "Citric acid",
+      "Lactic acid (lactate)"
+    ],
+    "answer": 3,
+    "explanation": "When oxygen is short, pyruvate is reduced to lactate, which regenerates NAD⁺ so glycolysis can continue. Ethanol and CO₂ are the products of anaerobic respiration in yeast.",
+    "tags": [
+      "anaerobic-respiration"
+    ]
+  },
+  {
+    "topic": "Respiration",
+    "difficulty": "medium",
+    "stem": "In the first step of the Krebs cycle, acetyl CoA combines with oxaloacetate to form:",
+    "options": [
+      "Citrate",
+      "Pyruvate",
+      "Succinate",
+      "Malate"
+    ],
+    "answer": 0,
+    "explanation": "Acetyl CoA (2C) joins oxaloacetate (4C) to form citrate (6C), which is why it is also called the citric acid cycle. Oxaloacetate is regenerated at the end of the cycle.",
+    "tags": [
+      "krebs-cycle"
+    ]
+  },
+  {
+    "topic": "Respiration",
+    "difficulty": "hard",
+    "stem": "Most carbon dioxide is transported in human blood in the form of:",
+    "options": [
+      "Dissolved CO₂ in the plasma",
+      "Bicarbonate ions in the plasma",
+      "Carbaminohaemoglobin",
+      "Carbonic acid inside platelets"
+    ],
+    "answer": 1,
+    "explanation": "About 70% of CO₂ enters red cells and is converted by carbonic anhydrase to H₂CO₃, which dissociates into H⁺ and HCO₃⁻. The bicarbonate moves into the plasma. Smaller amounts travel dissolved or bound to haemoglobin.",
+    "tags": [
+      "gas-transport",
+      "blood"
+    ]
+  },
+  {
+    "topic": "Plant Biology",
+    "difficulty": "easy",
+    "stem": "In green plants, photosynthesis takes place in the:",
+    "options": [
+      "Mitochondria",
+      "Ribosomes",
+      "Chloroplasts",
+      "Vacuoles"
+    ],
+    "answer": 2,
+    "explanation": "Chloroplasts contain chlorophyll on their thylakoid membranes, which absorbs light energy. The enzymes for fixing CO₂ are in the chloroplast stroma.",
+    "tags": [
+      "photosynthesis",
+      "chloroplast"
+    ]
+  },
+  {
+    "topic": "Plant Biology",
+    "difficulty": "easy",
+    "stem": "Water and dissolved minerals are transported from roots to leaves through the:",
+    "options": [
+      "Phloem",
+      "Cortex",
+      "Epidermis",
+      "Xylem"
+    ],
+    "answer": 3,
+    "explanation": "Xylem vessels and tracheids carry water and minerals upward, driven mainly by transpiration pull. Phloem transports sugars and other organic substances.",
+    "tags": [
+      "transport",
+      "xylem"
+    ]
+  },
+  {
+    "topic": "Plant Biology",
+    "difficulty": "medium",
+    "stem": "Stomata open when:",
+    "options": [
+      "Guard cells take up water and become turgid",
+      "Guard cells lose water and become flaccid",
+      "Epidermal cells around them shrink",
+      "The concentration of K⁺ ions in the guard cells falls"
+    ],
+    "answer": 0,
+    "explanation": "K⁺ ions move into guard cells, lowering their water potential, so water enters by osmosis. The turgid guard cells bend apart because of their unevenly thickened walls, opening the pore.",
+    "tags": [
+      "stomata",
+      "transpiration"
+    ]
+  },
+  {
+    "topic": "Plant Biology",
+    "difficulty": "medium",
+    "stem": "The Calvin cycle (light-independent reactions) takes place in the:",
+    "options": [
+      "Thylakoid membranes",
+      "Stroma of the chloroplast",
+      "Cytoplasm of the cell",
+      "Inner mitochondrial membrane"
+    ],
+    "answer": 1,
+    "explanation": "The Calvin cycle uses ATP and NADPH from the light reactions to fix CO₂ into sugars. Its enzymes, including RuBisCO, are dissolved in the stroma.",
+    "tags": [
+      "calvin-cycle"
+    ]
+  },
+  {
+    "topic": "Plant Biology",
+    "difficulty": "hard",
+    "stem": "In C3 plants, the first stable product formed when CO₂ is fixed is:",
+    "options": [
+      "Oxaloacetate",
+      "Glucose",
+      "3-phosphoglycerate (PGA)",
+      "Ribulose bisphosphate"
+    ],
+    "answer": 2,
+    "explanation": "RuBisCO joins CO₂ to the 5-carbon RuBP, forming an unstable 6C compound that splits into two molecules of 3-carbon PGA. Oxaloacetate (4C) is the first product in C4 plants.",
+    "tags": [
+      "c3-pathway",
+      "calvin-cycle"
+    ]
+  },
+  {
+    "topic": "Plant Biology",
+    "difficulty": "medium",
+    "stem": "The oxygen released during photosynthesis comes from:",
+    "options": [
+      "Carbon dioxide",
+      "Glucose",
+      "Chlorophyll",
+      "Water"
+    ],
+    "answer": 3,
+    "explanation": "In the light reactions, water is split (photolysis) to replace electrons lost by photosystem II, releasing O₂. Experiments with the isotope ¹⁸O in water confirmed this.",
+    "tags": [
+      "photolysis",
+      "light-reactions"
+    ]
+  },
+  {
+    "topic": "Evolution",
+    "difficulty": "easy",
+    "stem": "The theory of evolution by natural selection was proposed by:",
+    "options": [
+      "Charles Darwin and Alfred Russel Wallace",
+      "Jean-Baptiste Lamarck",
+      "Gregor Mendel",
+      "Hugo de Vries"
+    ],
+    "answer": 0,
+    "explanation": "Darwin and Wallace independently arrived at natural selection and presented it together in 1858. Lamarck proposed inheritance of acquired characters and de Vries proposed mutation theory.",
+    "tags": [
+      "natural-selection",
+      "history"
+    ]
+  },
+  {
+    "topic": "Evolution",
+    "difficulty": "medium",
+    "stem": "The forelimbs of humans, bats and whales have the same basic bone structure but different functions. Such organs are:",
+    "options": [
+      "Analogous organs, indicating common ancestry",
+      "Homologous organs, indicating common ancestry",
+      "Vestigial organs, indicating loss of function",
+      "Analogous organs, indicating convergent evolution"
+    ],
+    "answer": 1,
+    "explanation": "Homologous organs share an underlying structure inherited from a common ancestor, even when their uses differ. This is evidence of divergent evolution.",
+    "tags": [
+      "homologous-organs",
+      "evidence"
+    ]
+  },
+  {
+    "topic": "Evolution",
+    "difficulty": "medium",
+    "stem": "The wings of a butterfly and the wings of a bird are an example of:",
+    "options": [
+      "Homologous organs resulting from divergent evolution",
+      "Vestigial organs",
+      "Analogous organs resulting from convergent evolution",
+      "Homologous organs resulting from convergent evolution"
+    ],
+    "answer": 2,
+    "explanation": "These wings perform the same function (flight) but have completely different structures and origins. Similar functions evolving separately in unrelated groups is convergent evolution.",
+    "tags": [
+      "analogous-organs",
+      "convergent-evolution"
+    ]
+  },
+  {
+    "topic": "Evolution",
+    "difficulty": "easy",
+    "stem": "Lamarck's theory of evolution is based mainly on:",
+    "options": [
+      "Natural selection of random variations",
+      "Sudden large mutations",
+      "Genetic drift in small populations",
+      "Inheritance of acquired characteristics"
+    ],
+    "answer": 3,
+    "explanation": "Lamarck proposed that traits developed by use or disuse during an organism's life are passed to offspring. Later research showed acquired body changes are generally not inherited.",
+    "tags": [
+      "lamarckism"
+    ]
+  },
+  {
+    "topic": "Evolution",
+    "difficulty": "hard",
+    "stem": "In a population in Hardy-Weinberg equilibrium, 16% of individuals show a recessive phenotype. What is the frequency of heterozygous individuals?",
+    "options": [
+      "0.48",
+      "0.16",
+      "0.36",
+      "0.24"
+    ],
+    "answer": 0,
+    "explanation": "q² = 0.16, so q = 0.4 and p = 1 − 0.4 = 0.6. Heterozygote frequency = 2pq = 2 × 0.6 × 0.4 = 0.48.",
+    "tags": [
+      "hardy-weinberg",
+      "population-genetics"
+    ]
+  },
+  {
+    "topic": "Evolution",
+    "difficulty": "medium",
+    "stem": "Which of the following is a condition required for a population to stay in Hardy-Weinberg equilibrium?",
+    "options": [
+      "A small population size",
+      "Random mating",
+      "Strong natural selection",
+      "Frequent migration (gene flow)"
+    ],
+    "answer": 1,
+    "explanation": "Hardy-Weinberg equilibrium needs a large population, random mating, no mutation, no migration and no selection. A small population causes genetic drift, and selection or migration change allele frequencies.",
+    "tags": [
+      "hardy-weinberg"
+    ]
+  },
+  {
+    "topic": "Microorganisms & Immunity",
+    "difficulty": "easy",
+    "stem": "Antibodies are produced and secreted by:",
+    "options": [
+      "Helper T lymphocytes",
+      "Red blood cells",
+      "Plasma cells derived from B lymphocytes",
+      "Platelets"
+    ],
+    "answer": 2,
+    "explanation": "When activated by an antigen, B lymphocytes divide and differentiate into plasma cells, which secrete large amounts of antibody. T cells help or kill but do not secrete antibodies.",
+    "tags": [
+      "antibodies",
+      "b-cells"
+    ]
+  },
+  {
+    "topic": "Microorganisms & Immunity",
+    "difficulty": "medium",
+    "stem": "Which statement about viruses is correct?",
+    "options": [
+      "They contain both DNA and RNA and have ribosomes",
+      "They can reproduce independently in nutrient broth",
+      "They are killed by antibiotics such as penicillin",
+      "They are obligate intracellular parasites containing either DNA or RNA"
+    ],
+    "answer": 3,
+    "explanation": "Viruses lack their own metabolic machinery and can replicate only inside a host cell. Each virus has either DNA or RNA as its genome. Antibiotics target bacterial structures that viruses do not have.",
+    "tags": [
+      "viruses"
+    ]
+  },
+  {
+    "topic": "Microorganisms & Immunity",
+    "difficulty": "medium",
+    "stem": "The immunity gained after receiving a vaccine is:",
+    "options": [
+      "Artificially acquired active immunity",
+      "Naturally acquired active immunity",
+      "Artificially acquired passive immunity",
+      "Naturally acquired passive immunity"
+    ],
+    "answer": 0,
+    "explanation": "A vaccine introduces antigens on purpose (artificial), and the person's own immune system makes antibodies and memory cells (active). Receiving ready-made antibodies would be passive immunity.",
+    "tags": [
+      "vaccination",
+      "immunity-types"
+    ]
+  },
+  {
+    "topic": "Microorganisms & Immunity",
+    "difficulty": "medium",
+    "stem": "Penicillin kills susceptible bacteria by:",
+    "options": [
+      "Destroying the bacterial nucleus",
+      "Inhibiting synthesis of the peptidoglycan cell wall",
+      "Blocking photosynthesis in the bacterium",
+      "Dissolving the bacterial ribosomes"
+    ],
+    "answer": 1,
+    "explanation": "Penicillin blocks the enzymes that cross-link peptidoglycan. The weakened wall cannot resist osmotic pressure and the growing bacterium bursts. Bacteria have no nucleus, and human cells have no peptidoglycan, which is why the drug is selective.",
+    "tags": [
+      "antibiotics",
+      "bacteria"
+    ]
+  },
+  {
+    "topic": "Microorganisms & Immunity",
+    "difficulty": "hard",
+    "stem": "HIV mainly infects and destroys which cells of the immune system?",
+    "options": [
+      "Red blood cells",
+      "Plasma cells",
+      "Helper T cells (CD4⁺ T lymphocytes)",
+      "Platelets"
+    ],
+    "answer": 2,
+    "explanation": "HIV binds the CD4 receptor on helper T cells and destroys them over time. Since helper T cells coordinate both antibody and cell-mediated responses, their loss leads to AIDS and opportunistic infections.",
+    "tags": [
+      "hiv",
+      "t-cells"
+    ]
+  },
+  {
+    "topic": "Microorganisms & Immunity",
+    "difficulty": "hard",
+    "stem": "Gram-positive bacteria retain the crystal violet stain during Gram staining because they have:",
+    "options": [
+      "An outer lipopolysaccharide membrane",
+      "No cell wall",
+      "A thin peptidoglycan layer covered by an outer membrane",
+      "A thick peptidoglycan layer in the cell wall"
+    ],
+    "answer": 3,
+    "explanation": "The thick peptidoglycan wall traps the crystal violet-iodine complex, so it is not washed out by alcohol and cells appear purple. Gram-negative bacteria have a thin peptidoglycan layer plus an outer membrane and lose the stain.",
+    "tags": [
+      "gram-stain",
+      "bacteria"
+    ]
+  }
+]

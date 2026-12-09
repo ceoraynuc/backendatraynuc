@@ -1,0 +1,995 @@
+[
+  {
+    "topic": "Atomic Structure",
+    "difficulty": "easy",
+    "stem": "What is the maximum number of electrons that the shell with n = 3 can hold?",
+    "options": [
+      "18",
+      "8",
+      "32",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "The maximum number of electrons in a shell is $2n^2$. For n = 3 this is 2 × 9 = 18 (3s², 3p⁶, 3d¹⁰).",
+    "tags": [
+      "shells",
+      "electron-capacity"
+    ]
+  },
+  {
+    "topic": "Atomic Structure",
+    "difficulty": "medium",
+    "stem": "Which values of the principal (n) and azimuthal (l) quantum numbers describe a 3d orbital?",
+    "options": [
+      "n = 3, l = 1",
+      "n = 3, l = 2",
+      "n = 3, l = 3",
+      "n = 2, l = 2"
+    ],
+    "answer": 1,
+    "explanation": "For d orbitals l = 2, and the number before the letter is n = 3. l = 3 would be an f orbital (not allowed for n = 3), and l must be less than n, so n = 2, l = 2 is impossible.",
+    "tags": [
+      "quantum-numbers"
+    ]
+  },
+  {
+    "topic": "Atomic Structure",
+    "difficulty": "easy",
+    "stem": "Isotopes of an element differ in the number of:",
+    "options": [
+      "Protons",
+      "Electrons in the neutral atom",
+      "Neutrons",
+      "Atomic number"
+    ],
+    "answer": 2,
+    "explanation": "Isotopes have the same atomic number (protons) but different mass numbers. The difference in mass number comes from a different number of neutrons.",
+    "tags": [
+      "isotopes"
+    ]
+  },
+  {
+    "topic": "Atomic Structure",
+    "difficulty": "hard",
+    "stem": "What is the ground-state electronic configuration of chromium (Z = 24)?",
+    "options": [
+      "[Ar] 3d⁴ 4s²",
+      "[Ar] 3d⁶",
+      "[Ar] 3d⁵ 4p¹",
+      "[Ar] 3d⁵ 4s¹"
+    ],
+    "answer": 3,
+    "explanation": "The expected 3d⁴ 4s² changes to 3d⁵ 4s¹ because a half-filled d subshell with six unpaired electrons is extra stable (exchange energy). Copper shows a similar exception (3d¹⁰ 4s¹).",
+    "tags": [
+      "electronic-configuration",
+      "exceptions"
+    ]
+  },
+  {
+    "topic": "Atomic Structure",
+    "difficulty": "medium",
+    "stem": "Which rule states that electrons fill degenerate orbitals singly, with parallel spins, before any pairing occurs?",
+    "options": [
+      "Hund's rule",
+      "Pauli exclusion principle",
+      "Aufbau principle",
+      "Heisenberg uncertainty principle"
+    ],
+    "answer": 0,
+    "explanation": "Hund's rule of maximum multiplicity governs filling of orbitals of equal energy. Pauli forbids two electrons with all four quantum numbers the same, and Aufbau says orbitals are filled in order of increasing energy.",
+    "tags": [
+      "hunds-rule"
+    ]
+  },
+  {
+    "topic": "Chemical Bonding",
+    "difficulty": "easy",
+    "stem": "The bond between sodium and chlorine in sodium chloride is:",
+    "options": [
+      "Covalent",
+      "Ionic",
+      "Metallic",
+      "Hydrogen bond"
+    ],
+    "answer": 1,
+    "explanation": "Sodium transfers its single valence electron to chlorine, forming Na⁺ and Cl⁻. These are held together by electrostatic attraction, which is an ionic bond.",
+    "tags": [
+      "ionic-bond"
+    ]
+  },
+  {
+    "topic": "Chemical Bonding",
+    "difficulty": "medium",
+    "stem": "According to VSEPR theory, the shape of the ammonia (NH₃) molecule is:",
+    "options": [
+      "Trigonal planar",
+      "Tetrahedral",
+      "Trigonal pyramidal",
+      "T-shaped"
+    ],
+    "answer": 2,
+    "explanation": "Nitrogen has three bond pairs and one lone pair, so the electron pairs are arranged tetrahedrally. Describing only the atom positions, the shape is trigonal pyramidal.",
+    "tags": [
+      "vsepr",
+      "molecular-shape"
+    ]
+  },
+  {
+    "topic": "Chemical Bonding",
+    "difficulty": "medium",
+    "stem": "What is the hybridization of each carbon atom in ethyne (C₂H₂)?",
+    "options": [
+      "sp²",
+      "sp³",
+      "dsp²",
+      "sp"
+    ],
+    "answer": 3,
+    "explanation": "Each carbon forms two σ bonds (one to H, one to C) and two π bonds. Two σ bonds need two hybrid orbitals, so the carbon is sp hybridized and the molecule is linear.",
+    "tags": [
+      "hybridization"
+    ]
+  },
+  {
+    "topic": "Chemical Bonding",
+    "difficulty": "medium",
+    "stem": "Which of the following molecules has a non-zero dipole moment?",
+    "options": [
+      "H₂O",
+      "CO₂",
+      "CCl₄",
+      "BF₃"
+    ],
+    "answer": 0,
+    "explanation": "CO₂ (linear), CCl₄ (tetrahedral) and BF₃ (trigonal planar) are symmetric, so their bond dipoles cancel. Water is bent, so its bond dipoles add to give a net dipole.",
+    "tags": [
+      "polarity",
+      "dipole-moment"
+    ]
+  },
+  {
+    "topic": "Chemical Bonding",
+    "difficulty": "hard",
+    "stem": "According to molecular orbital theory, the O₂ molecule is:",
+    "options": [
+      "Diamagnetic with a bond order of 2",
+      "Paramagnetic with a bond order of 2",
+      "Paramagnetic with a bond order of 3",
+      "Diamagnetic with a bond order of 1"
+    ],
+    "answer": 1,
+    "explanation": "O₂ has 8 bonding and 4 antibonding valence electrons, giving bond order (8 − 4)/2 = 2. Its two electrons in the degenerate π* orbitals are unpaired, which makes it paramagnetic.",
+    "tags": [
+      "mo-theory",
+      "bond-order"
+    ]
+  },
+  {
+    "topic": "Gases & States of Matter",
+    "difficulty": "easy",
+    "stem": "At constant temperature, if the pressure on a fixed mass of gas is doubled, its volume becomes:",
+    "options": [
+      "Double",
+      "Unchanged",
+      "Half",
+      "One quarter"
+    ],
+    "answer": 2,
+    "explanation": "Boyle's law states PV = constant at fixed temperature. Doubling P therefore halves V.",
+    "tags": [
+      "boyles-law"
+    ]
+  },
+  {
+    "topic": "Gases & States of Matter",
+    "difficulty": "medium",
+    "stem": "Real gases deviate most from ideal behaviour under conditions of:",
+    "options": [
+      "Low pressure and high temperature",
+      "Low pressure only",
+      "High temperature only",
+      "High pressure and low temperature"
+    ],
+    "answer": 3,
+    "explanation": "At high pressure molecules are close, so their own volume matters, and at low temperature intermolecular attractions become significant. Both ideal-gas assumptions break down under these conditions.",
+    "tags": [
+      "real-gases"
+    ]
+  },
+  {
+    "topic": "Gases & States of Matter",
+    "difficulty": "medium",
+    "stem": "Water (H₂O) has a much higher boiling point than hydrogen sulphide (H₂S) mainly because:",
+    "options": [
+      "Water molecules are held together by hydrogen bonds",
+      "Water has a larger molar mass",
+      "Water molecules are joined by ionic bonds",
+      "London dispersion forces are stronger in water"
+    ],
+    "answer": 0,
+    "explanation": "Oxygen is small and highly electronegative, so H₂O forms strong hydrogen bonds; sulphur does not. H₂S actually has the larger molar mass and stronger dispersion forces, so these cannot explain the difference.",
+    "tags": [
+      "hydrogen-bonding",
+      "intermolecular-forces"
+    ]
+  },
+  {
+    "topic": "Gases & States of Matter",
+    "difficulty": "hard",
+    "stem": "Under the same conditions, how does the rate of effusion of hydrogen gas compare with that of oxygen gas?",
+    "options": [
+      "Hydrogen effuses 16 times faster",
+      "Hydrogen effuses 4 times faster",
+      "Hydrogen effuses 2 times faster",
+      "Hydrogen effuses 4 times slower"
+    ],
+    "answer": 1,
+    "explanation": "Graham's law: rate ∝ $1/\\sqrt{M}$. Ratio = $\\sqrt{32/2} = \\sqrt{16} = 4$, so H₂ is 4 times faster.",
+    "tags": [
+      "grahams-law",
+      "diffusion"
+    ]
+  },
+  {
+    "topic": "Gases & States of Matter",
+    "difficulty": "easy",
+    "stem": "The volume occupied by one mole of an ideal gas at 0 °C and 1 atm is:",
+    "options": [
+      "11.2 dm³",
+      "44.8 dm³",
+      "22.4 dm³",
+      "1.0 dm³"
+    ],
+    "answer": 2,
+    "explanation": "At standard temperature and pressure (273 K, 1 atm), $V = nRT/P$ gives 22.4 dm³ for one mole. This is the molar volume used in STP calculations.",
+    "tags": [
+      "molar-volume",
+      "stp"
+    ]
+  },
+  {
+    "topic": "Stoichiometry & Mole Concept",
+    "difficulty": "easy",
+    "stem": "One mole of any substance contains how many elementary particles?",
+    "options": [
+      "$6.022 \\times 10^{22}$",
+      "$3.011 \\times 10^{23}$",
+      "$1.66 \\times 10^{-24}$",
+      "$6.022 \\times 10^{23}$"
+    ],
+    "answer": 3,
+    "explanation": "This number is the Avogadro constant. One mole of atoms, molecules or ions always contains $6.022 \\times 10^{23}$ of those particles.",
+    "tags": [
+      "avogadro",
+      "mole"
+    ]
+  },
+  {
+    "topic": "Stoichiometry & Mole Concept",
+    "difficulty": "easy",
+    "stem": "How many moles are present in 22 g of carbon dioxide (C = 12, O = 16)?",
+    "options": [
+      "0.5 mol",
+      "1 mol",
+      "2 mol",
+      "0.25 mol"
+    ],
+    "answer": 0,
+    "explanation": "Molar mass of CO₂ = 12 + 2(16) = 44 g mol⁻¹. Moles = 22 / 44 = 0.5 mol.",
+    "tags": [
+      "mole-calculation"
+    ]
+  },
+  {
+    "topic": "Stoichiometry & Mole Concept",
+    "difficulty": "medium",
+    "stem": "In a chemical reaction, the limiting reactant is the one that:",
+    "options": [
+      "Is present in excess at the end of the reaction",
+      "Is completely used up first and so controls the amount of product",
+      "Has the greatest mass in the mixture",
+      "Has the highest molar mass"
+    ],
+    "answer": 1,
+    "explanation": "The reaction stops once one reactant runs out. That reactant limits the maximum product; the others are left over in excess.",
+    "tags": [
+      "limiting-reactant"
+    ]
+  },
+  {
+    "topic": "Stoichiometry & Mole Concept",
+    "difficulty": "hard",
+    "stem": "4 g of H₂ is mixed with 16 g of O₂ and they react according to 2H₂ + O₂ → 2H₂O. What mass of water is formed (H = 1, O = 16)?",
+    "options": [
+      "20 g",
+      "36 g",
+      "18 g",
+      "9 g"
+    ],
+    "answer": 2,
+    "explanation": "Moles: H₂ = 4/2 = 2 mol, O₂ = 16/32 = 0.5 mol. 2 mol H₂ would need 1 mol O₂, so O₂ is limiting. 0.5 mol O₂ gives 1 mol H₂O = 18 g (1 g of H₂ is left over).",
+    "tags": [
+      "limiting-reactant",
+      "mass-calculation"
+    ]
+  },
+  {
+    "topic": "Stoichiometry & Mole Concept",
+    "difficulty": "medium",
+    "stem": "The empirical formula of glucose (C₆H₁₂O₆) is:",
+    "options": [
+      "C₆H₁₂O₆",
+      "C₂H₄O₂",
+      "CHO",
+      "CH₂O"
+    ],
+    "answer": 3,
+    "explanation": "The empirical formula is the simplest whole-number ratio of atoms. Dividing 6 : 12 : 6 by 6 gives 1 : 2 : 1, i.e. CH₂O.",
+    "tags": [
+      "empirical-formula"
+    ]
+  },
+  {
+    "topic": "Thermochemistry",
+    "difficulty": "easy",
+    "stem": "For an exothermic reaction, the enthalpy change ΔH is:",
+    "options": [
+      "Negative",
+      "Positive",
+      "Zero",
+      "Always equal to the activation energy"
+    ],
+    "answer": 0,
+    "explanation": "In an exothermic reaction heat is released, so the products have less enthalpy than the reactants. Hence $\\Delta H = H_{products} - H_{reactants} < 0$.",
+    "tags": [
+      "enthalpy",
+      "exothermic"
+    ]
+  },
+  {
+    "topic": "Thermochemistry",
+    "difficulty": "medium",
+    "stem": "Hess's law of constant heat summation is based on the law of conservation of:",
+    "options": [
+      "Mass",
+      "Energy",
+      "Mass action",
+      "Momentum"
+    ],
+    "answer": 1,
+    "explanation": "The total enthalpy change depends only on the initial and final states, not on the route. If two routes gave different values, energy could be created by cycling between them, violating conservation of energy.",
+    "tags": [
+      "hess-law"
+    ]
+  },
+  {
+    "topic": "Thermochemistry",
+    "difficulty": "easy",
+    "stem": "The standard enthalpy of formation of an element in its most stable form at standard conditions (e.g. O₂ gas) is:",
+    "options": [
+      "Always positive",
+      "Always negative",
+      "Zero",
+      "Equal to its bond energy"
+    ],
+    "answer": 2,
+    "explanation": "By convention, elements in their standard states are the reference point for enthalpies of formation. Forming an element from itself involves no change, so $\\Delta H_f^\\circ = 0$.",
+    "tags": [
+      "enthalpy-of-formation"
+    ]
+  },
+  {
+    "topic": "Thermochemistry",
+    "difficulty": "hard",
+    "stem": "Given: C(s) + O₂(g) → CO₂(g), ΔH = −394 kJ mol⁻¹ and CO(g) + ½O₂(g) → CO₂(g), ΔH = −283 kJ mol⁻¹. What is ΔH for C(s) + ½O₂(g) → CO(g)?",
+    "options": [
+      "−677 kJ mol⁻¹",
+      "+111 kJ mol⁻¹",
+      "−394 kJ mol⁻¹",
+      "−111 kJ mol⁻¹"
+    ],
+    "answer": 3,
+    "explanation": "Using Hess's law, write the first equation as is and reverse the second (ΔH = +283). Adding gives C + ½O₂ → CO with ΔH = −394 + 283 = −111 kJ mol⁻¹.",
+    "tags": [
+      "hess-law",
+      "calculation"
+    ]
+  },
+  {
+    "topic": "Thermochemistry",
+    "difficulty": "medium",
+    "stem": "The enthalpy of neutralization of a strong acid by a strong base is approximately constant at:",
+    "options": [
+      "−57.3 kJ mol⁻¹",
+      "−114.6 kJ mol⁻¹",
+      "+57.3 kJ mol⁻¹",
+      "−28.6 kJ mol⁻¹"
+    ],
+    "answer": 0,
+    "explanation": "Strong acids and bases are fully ionized, so the only reaction is H⁺ + OH⁻ → H₂O. Forming one mole of water this way releases about 57.3 kJ, whatever the acid or base.",
+    "tags": [
+      "neutralization"
+    ]
+  },
+  {
+    "topic": "Chemical Equilibrium",
+    "difficulty": "easy",
+    "stem": "When a reversible reaction reaches chemical equilibrium:",
+    "options": [
+      "The concentrations of reactants and products are equal",
+      "The rates of the forward and reverse reactions are equal",
+      "Both forward and reverse reactions stop",
+      "The equilibrium constant becomes 1"
+    ],
+    "answer": 1,
+    "explanation": "Equilibrium is dynamic: both reactions continue at the same rate, so concentrations stay constant. The concentrations need not be equal, and K can have any value.",
+    "tags": [
+      "dynamic-equilibrium"
+    ]
+  },
+  {
+    "topic": "Chemical Equilibrium",
+    "difficulty": "medium",
+    "stem": "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), increasing the pressure at constant temperature will:",
+    "options": [
+      "Shift the equilibrium towards nitrogen and hydrogen",
+      "Have no effect on the equilibrium position",
+      "Shift the equilibrium towards ammonia",
+      "Decrease the value of Kc"
+    ],
+    "answer": 2,
+    "explanation": "By Le Chatelier's principle, raising pressure favours the side with fewer gas moles. The left has 4 moles and the right has 2, so more NH₃ forms. K itself changes only with temperature.",
+    "tags": [
+      "le-chatelier",
+      "haber-process"
+    ]
+  },
+  {
+    "topic": "Chemical Equilibrium",
+    "difficulty": "medium",
+    "stem": "Adding a catalyst to a system at equilibrium:",
+    "options": [
+      "Increases the value of the equilibrium constant",
+      "Shifts the equilibrium towards the products",
+      "Decreases the value of the equilibrium constant",
+      "Does not change the equilibrium constant but helps equilibrium be reached faster"
+    ],
+    "answer": 3,
+    "explanation": "A catalyst lowers the activation energy of both the forward and reverse reactions equally. So equilibrium is reached sooner, but the position and K are unchanged.",
+    "tags": [
+      "catalyst",
+      "equilibrium-constant"
+    ]
+  },
+  {
+    "topic": "Chemical Equilibrium",
+    "difficulty": "hard",
+    "stem": "For the reaction A ⇌ B, Kc = 4 at a certain temperature. What is Kc for 2B ⇌ 2A at the same temperature?",
+    "options": [
+      "1/16",
+      "1/4",
+      "16",
+      "1/8"
+    ],
+    "answer": 0,
+    "explanation": "Reversing a reaction inverts K: B ⇌ A has K = 1/4. Multiplying the equation by 2 squares K: $(1/4)^2 = 1/16$.",
+    "tags": [
+      "equilibrium-constant",
+      "manipulation"
+    ]
+  },
+  {
+    "topic": "Chemical Equilibrium",
+    "difficulty": "medium",
+    "stem": "For which reaction is Kp equal to Kc?",
+    "options": [
+      "N₂(g) + 3H₂(g) ⇌ 2NH₃(g)",
+      "H₂(g) + I₂(g) ⇌ 2HI(g)",
+      "PCl₅(g) ⇌ PCl₃(g) + Cl₂(g)",
+      "2SO₂(g) + O₂(g) ⇌ 2SO₃(g)"
+    ],
+    "answer": 1,
+    "explanation": "$K_p = K_c(RT)^{\\Delta n}$, where Δn is the change in moles of gas. For H₂ + I₂ ⇌ 2HI, Δn = 2 − 2 = 0, so Kp = Kc. The others have Δn ≠ 0.",
+    "tags": [
+      "kp-kc"
+    ]
+  },
+  {
+    "topic": "Acids, Bases & Salts",
+    "difficulty": "easy",
+    "stem": "What is the pH of a 0.01 M solution of hydrochloric acid?",
+    "options": [
+      "1",
+      "12",
+      "2",
+      "0.01"
+    ],
+    "answer": 2,
+    "explanation": "HCl is a strong acid and ionizes completely, so [H⁺] = 0.01 = $10^{-2}$ M. pH = −log[H⁺] = 2.",
+    "tags": [
+      "ph",
+      "strong-acid"
+    ]
+  },
+  {
+    "topic": "Acids, Bases & Salts",
+    "difficulty": "medium",
+    "stem": "According to the Lewis concept, an acid is a species that:",
+    "options": [
+      "Donates an electron pair",
+      "Donates a proton",
+      "Produces OH⁻ ions in water",
+      "Accepts an electron pair"
+    ],
+    "answer": 3,
+    "explanation": "Lewis acids are electron-pair acceptors (e.g. BF₃, AlCl₃) and Lewis bases are electron-pair donors. Proton donation is the Brønsted-Lowry definition.",
+    "tags": [
+      "lewis-concept"
+    ]
+  },
+  {
+    "topic": "Acids, Bases & Salts",
+    "difficulty": "medium",
+    "stem": "What is the conjugate base of HSO₄⁻?",
+    "options": [
+      "SO₄²⁻",
+      "H₂SO₄",
+      "HSO₃⁻",
+      "SO₃²⁻"
+    ],
+    "answer": 0,
+    "explanation": "A conjugate base is formed when an acid loses one proton. HSO₄⁻ → H⁺ + SO₄²⁻. H₂SO₄ is its conjugate acid.",
+    "tags": [
+      "conjugate-pairs",
+      "bronsted-lowry"
+    ]
+  },
+  {
+    "topic": "Acids, Bases & Salts",
+    "difficulty": "hard",
+    "stem": "An aqueous solution of ammonium chloride (NH₄Cl) is:",
+    "options": [
+      "Basic, because NH₃ is released",
+      "Acidic, because NH₄⁺ ions hydrolyse to release H₃O⁺",
+      "Neutral, because it is a salt",
+      "Acidic, because Cl⁻ ions hydrolyse to release H₃O⁺"
+    ],
+    "answer": 1,
+    "explanation": "NH₄Cl is the salt of a weak base (NH₃) and a strong acid (HCl). NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ makes the solution acidic; Cl⁻ is the conjugate base of a strong acid and does not hydrolyse.",
+    "tags": [
+      "salt-hydrolysis"
+    ]
+  },
+  {
+    "topic": "Acids, Bases & Salts",
+    "difficulty": "medium",
+    "stem": "Which mixture forms an acidic buffer solution?",
+    "options": [
+      "Hydrochloric acid and sodium chloride",
+      "Sodium hydroxide and sodium chloride",
+      "Ethanoic acid and sodium ethanoate",
+      "Hydrochloric acid and sodium hydroxide"
+    ],
+    "answer": 2,
+    "explanation": "An acidic buffer contains a weak acid and its conjugate base (as a salt). CH₃COOH and CH₃COONa resist pH changes on adding small amounts of acid or base; HCl is a strong acid and cannot form a buffer with its salt.",
+    "tags": [
+      "buffer"
+    ]
+  },
+  {
+    "topic": "Electrochemistry",
+    "difficulty": "easy",
+    "stem": "In any electrochemical cell, oxidation takes place at the:",
+    "options": [
+      "Cathode",
+      "Salt bridge",
+      "Electrolyte surface only",
+      "Anode"
+    ],
+    "answer": 3,
+    "explanation": "By definition the anode is where oxidation (loss of electrons) occurs and the cathode is where reduction occurs. This holds for both galvanic and electrolytic cells.",
+    "tags": [
+      "electrodes"
+    ]
+  },
+  {
+    "topic": "Electrochemistry",
+    "difficulty": "medium",
+    "stem": "What is the oxidation number of manganese in KMnO₄?",
+    "options": [
+      "+7",
+      "+5",
+      "+6",
+      "+4"
+    ],
+    "answer": 0,
+    "explanation": "K is +1 and each O is −2. So +1 + x + 4(−2) = 0, giving x = +7.",
+    "tags": [
+      "oxidation-number"
+    ]
+  },
+  {
+    "topic": "Electrochemistry",
+    "difficulty": "medium",
+    "stem": "The main function of a salt bridge in a galvanic cell is to:",
+    "options": [
+      "Supply electrons to the cathode",
+      "Complete the circuit and keep the two half-cells electrically neutral",
+      "Increase the emf of the cell",
+      "Allow the two electrolytes to mix freely"
+    ],
+    "answer": 1,
+    "explanation": "Ions move through the salt bridge to balance the charge build-up in each half-cell. Without it, charge would accumulate and the current would stop quickly. Electrons flow through the external wire, not the bridge.",
+    "tags": [
+      "salt-bridge",
+      "galvanic-cell"
+    ]
+  },
+  {
+    "topic": "Electrochemistry",
+    "difficulty": "hard",
+    "stem": "During electrolysis of concentrated aqueous sodium chloride with inert electrodes, the product at the cathode is:",
+    "options": [
+      "Sodium metal",
+      "Chlorine gas",
+      "Hydrogen gas",
+      "Oxygen gas"
+    ],
+    "answer": 2,
+    "explanation": "Water is reduced more easily than Na⁺, so 2H₂O + 2e⁻ → H₂ + 2OH⁻ at the cathode. Chlorine forms at the anode, and sodium hydroxide remains in solution.",
+    "tags": [
+      "electrolysis",
+      "brine"
+    ]
+  },
+  {
+    "topic": "Electrochemistry",
+    "difficulty": "medium",
+    "stem": "How much charge is needed to deposit one mole of copper from a solution of Cu²⁺ ions? (1 F = 96 500 C mol⁻¹)",
+    "options": [
+      "96 500 C",
+      "48 250 C",
+      "289 500 C",
+      "193 000 C"
+    ],
+    "answer": 3,
+    "explanation": "Cu²⁺ + 2e⁻ → Cu, so one mole of copper needs 2 moles of electrons. That is 2 F = 2 × 96 500 = 193 000 C.",
+    "tags": [
+      "faraday-law"
+    ]
+  },
+  {
+    "topic": "Periodic Table & Periodicity",
+    "difficulty": "easy",
+    "stem": "Moving from left to right across a period, the atomic radius generally:",
+    "options": [
+      "Decreases",
+      "Increases",
+      "Remains the same",
+      "First decreases then increases sharply"
+    ],
+    "answer": 0,
+    "explanation": "Nuclear charge increases while electrons are added to the same shell. The stronger pull draws the electrons closer, so atoms get smaller.",
+    "tags": [
+      "atomic-radius",
+      "trends"
+    ]
+  },
+  {
+    "topic": "Periodic Table & Periodicity",
+    "difficulty": "easy",
+    "stem": "Which element has the highest electronegativity?",
+    "options": [
+      "Oxygen",
+      "Fluorine",
+      "Chlorine",
+      "Caesium"
+    ],
+    "answer": 1,
+    "explanation": "Fluorine is small with a high effective nuclear charge, so it attracts bonding electrons most strongly (Pauling value about 4.0). Caesium is among the least electronegative.",
+    "tags": [
+      "electronegativity"
+    ]
+  },
+  {
+    "topic": "Periodic Table & Periodicity",
+    "difficulty": "medium",
+    "stem": "The first ionization energy of nitrogen is higher than that of oxygen because:",
+    "options": [
+      "Nitrogen has a greater nuclear charge than oxygen",
+      "Oxygen has a smaller atomic radius than nitrogen",
+      "Nitrogen has a stable half-filled 2p subshell",
+      "Oxygen's outer electron is in a 3s orbital"
+    ],
+    "answer": 2,
+    "explanation": "Nitrogen (2p³) has a half-filled p subshell, which is extra stable. In oxygen (2p⁴) one 2p orbital holds a pair, and repulsion between the paired electrons makes one easier to remove.",
+    "tags": [
+      "ionization-energy",
+      "anomaly"
+    ]
+  },
+  {
+    "topic": "Periodic Table & Periodicity",
+    "difficulty": "hard",
+    "stem": "Which of the following oxides is amphoteric?",
+    "options": [
+      "Na₂O",
+      "SO₃",
+      "MgO",
+      "Al₂O₃"
+    ],
+    "answer": 3,
+    "explanation": "Aluminium oxide reacts with acids to form Al³⁺ salts and with strong bases to form aluminates. Na₂O and MgO are basic, while SO₃ is acidic.",
+    "tags": [
+      "oxides",
+      "amphoteric"
+    ]
+  },
+  {
+    "topic": "Periodic Table & Periodicity",
+    "difficulty": "easy",
+    "stem": "The elements of group 17 of the periodic table are called:",
+    "options": [
+      "Halogens",
+      "Noble gases",
+      "Alkali metals",
+      "Chalcogens"
+    ],
+    "answer": 0,
+    "explanation": "Group 17 (F, Cl, Br, I, At) are the halogens, meaning 'salt formers'. Noble gases are group 18, alkali metals group 1 and chalcogens group 16.",
+    "tags": [
+      "groups"
+    ]
+  },
+  {
+    "topic": "Organic Chemistry Basics",
+    "difficulty": "easy",
+    "stem": "The functional group present in alcohols is:",
+    "options": [
+      "−CHO (aldehyde)",
+      "−OH (hydroxyl)",
+      "−COOH (carboxyl)",
+      "−NH₂ (amino)"
+    ],
+    "answer": 1,
+    "explanation": "Alcohols are compounds in which a hydroxyl group is bonded to a saturated carbon atom. −CHO is found in aldehydes, −COOH in carboxylic acids and −NH₂ in amines.",
+    "tags": [
+      "functional-groups"
+    ]
+  },
+  {
+    "topic": "Organic Chemistry Basics",
+    "difficulty": "medium",
+    "stem": "Butane and 2-methylpropane are related as:",
+    "options": [
+      "Geometric isomers",
+      "Optical isomers",
+      "Chain (structural) isomers",
+      "Functional group isomers"
+    ],
+    "answer": 2,
+    "explanation": "Both have the formula C₄H₁₀ but differ in the carbon skeleton: one is a straight chain, the other branched. This is chain isomerism, a type of structural isomerism.",
+    "tags": [
+      "isomerism"
+    ]
+  },
+  {
+    "topic": "Organic Chemistry Basics",
+    "difficulty": "easy",
+    "stem": "Successive members of a homologous series differ by:",
+    "options": [
+      "A −CH₃ unit",
+      "A CH₄ unit",
+      "A C₂H₄ unit",
+      "A −CH₂− unit"
+    ],
+    "answer": 3,
+    "explanation": "Each member of a homologous series differs from the next by one −CH₂− group, i.e. 14 mass units. They share the same functional group and general formula.",
+    "tags": [
+      "homologous-series"
+    ]
+  },
+  {
+    "topic": "Organic Chemistry Basics",
+    "difficulty": "hard",
+    "stem": "Which of the following compounds can show optical isomerism?",
+    "options": [
+      "Butan-2-ol",
+      "Propan-2-ol",
+      "Ethanol",
+      "2-methylpropan-2-ol"
+    ],
+    "answer": 0,
+    "explanation": "Butan-2-ol has a carbon bonded to four different groups (H, OH, CH₃ and C₂H₅), which is a chiral centre. In propan-2-ol and 2-methylpropan-2-ol the central carbon carries two or more identical methyl groups, and ethanol has no chiral carbon.",
+    "tags": [
+      "optical-isomerism",
+      "chirality"
+    ]
+  },
+  {
+    "topic": "Organic Chemistry Basics",
+    "difficulty": "medium",
+    "stem": "Which of the following species acts as a nucleophile?",
+    "options": [
+      "H⁺",
+      "OH⁻",
+      "BF₃",
+      "NO₂⁺"
+    ],
+    "answer": 1,
+    "explanation": "A nucleophile donates an electron pair to an electron-poor centre. OH⁻ has lone pairs and a negative charge. H⁺, BF₃ and NO₂⁺ are electron-pair acceptors, so they are electrophiles.",
+    "tags": [
+      "nucleophile",
+      "reagents"
+    ]
+  },
+  {
+    "topic": "Hydrocarbons",
+    "difficulty": "easy",
+    "stem": "The general formula of the alkanes is:",
+    "options": [
+      "CₙH₂ₙ",
+      "CₙH₂ₙ₋₂",
+      "CₙH₂ₙ₊₂",
+      "CₙHₙ"
+    ],
+    "answer": 2,
+    "explanation": "Alkanes are saturated hydrocarbons with only single bonds. Each carbon chain has 2n + 2 hydrogens, e.g. CH₄, C₂H₆, C₃H₈. CₙH₂ₙ is the formula of alkenes.",
+    "tags": [
+      "alkanes",
+      "general-formula"
+    ]
+  },
+  {
+    "topic": "Hydrocarbons",
+    "difficulty": "medium",
+    "stem": "The characteristic reaction of alkenes is:",
+    "options": [
+      "Nucleophilic substitution",
+      "Free radical substitution",
+      "Electrophilic substitution",
+      "Electrophilic addition"
+    ],
+    "answer": 3,
+    "explanation": "The C=C double bond is an electron-rich π bond that attracts electrophiles. Atoms add across the double bond, converting it to a single bond. Electrophilic substitution is typical of benzene.",
+    "tags": [
+      "alkenes",
+      "mechanism"
+    ]
+  },
+  {
+    "topic": "Hydrocarbons",
+    "difficulty": "medium",
+    "stem": "Benzene prefers substitution reactions over addition reactions because:",
+    "options": [
+      "Substitution keeps its stable delocalized π electron system intact",
+      "Benzene has no π electrons",
+      "Benzene is a saturated hydrocarbon",
+      "Addition reactions are always slower than substitution"
+    ],
+    "answer": 0,
+    "explanation": "Benzene's six π electrons are delocalized over the ring, giving extra stability (resonance energy). Addition would destroy this aromatic system, while substitution preserves it.",
+    "tags": [
+      "benzene",
+      "aromaticity"
+    ]
+  },
+  {
+    "topic": "Hydrocarbons",
+    "difficulty": "hard",
+    "stem": "Propene reacts with HBr in the absence of peroxides. The major product is:",
+    "options": [
+      "1-bromopropane",
+      "2-bromopropane",
+      "1,2-dibromopropane",
+      "Propane"
+    ],
+    "answer": 1,
+    "explanation": "By Markovnikov's rule, H adds to the carbon that already has more hydrogens. This gives the more stable secondary carbocation, which then bonds to Br⁻, forming 2-bromopropane.",
+    "tags": [
+      "markovnikov",
+      "addition"
+    ]
+  },
+  {
+    "topic": "Hydrocarbons",
+    "difficulty": "medium",
+    "stem": "Which compound rapidly decolourises bromine water at room temperature?",
+    "options": [
+      "Ethane",
+      "Methane",
+      "Ethene",
+      "Benzene"
+    ],
+    "answer": 2,
+    "explanation": "Ethene has a C=C bond that readily adds bromine, removing the orange-brown colour. Alkanes are saturated, and benzene resists addition because of its aromatic stability.",
+    "tags": [
+      "test",
+      "unsaturation"
+    ]
+  },
+  {
+    "topic": "Reaction Kinetics",
+    "difficulty": "easy",
+    "stem": "A catalyst increases the rate of a reaction by:",
+    "options": [
+      "Raising the activation energy",
+      "Increasing the enthalpy change of the reaction",
+      "Shifting the equilibrium towards products",
+      "Providing a pathway with a lower activation energy"
+    ],
+    "answer": 3,
+    "explanation": "A catalyst offers an alternative mechanism with a lower energy barrier. More molecules then have enough energy to react; ΔH and the equilibrium position stay the same.",
+    "tags": [
+      "catalysis",
+      "activation-energy"
+    ]
+  },
+  {
+    "topic": "Reaction Kinetics",
+    "difficulty": "medium",
+    "stem": "The units of the rate constant k for a first-order reaction are:",
+    "options": [
+      "s⁻¹",
+      "mol dm⁻³ s⁻¹",
+      "dm³ mol⁻¹ s⁻¹",
+      "It has no units"
+    ],
+    "answer": 0,
+    "explanation": "For first order, rate = k[A]. Rate has units mol dm⁻³ s⁻¹ and [A] has mol dm⁻³, so k = rate/[A] has units s⁻¹.",
+    "tags": [
+      "rate-constant",
+      "order"
+    ]
+  },
+  {
+    "topic": "Reaction Kinetics",
+    "difficulty": "medium",
+    "stem": "The half-life of a first-order reaction:",
+    "options": [
+      "Is directly proportional to the initial concentration",
+      "Is independent of the initial concentration",
+      "Is inversely proportional to the initial concentration",
+      "Is proportional to the square of the initial concentration"
+    ],
+    "answer": 1,
+    "explanation": "For a first-order reaction, $t_{1/2} = 0.693/k$. It contains no concentration term, so each half-life takes the same time regardless of the starting amount.",
+    "tags": [
+      "half-life",
+      "first-order"
+    ]
+  },
+  {
+    "topic": "Reaction Kinetics",
+    "difficulty": "hard",
+    "stem": "For a reaction with rate = k[A]²[B], the concentration of A is doubled and that of B is halved. The rate becomes:",
+    "options": [
+      "4 times the original",
+      "Unchanged",
+      "2 times the original",
+      "8 times the original"
+    ],
+    "answer": 2,
+    "explanation": "New rate = $k(2[A])^2(\\tfrac{1}{2}[B]) = k \\cdot 4[A]^2 \\cdot \\tfrac{1}{2}[B]$. That is 2 times the original rate.",
+    "tags": [
+      "rate-law"
+    ]
+  },
+  {
+    "topic": "Reaction Kinetics",
+    "difficulty": "medium",
+    "stem": "Raising the temperature increases the rate of a reaction mainly because:",
+    "options": [
+      "The activation energy of the reaction decreases",
+      "The equilibrium constant of the reaction increases",
+      "The reaction becomes more exothermic",
+      "A larger fraction of molecules have energy equal to or greater than the activation energy"
+    ],
+    "answer": 3,
+    "explanation": "Higher temperature shifts the energy distribution of molecules so many more exceed Ea. This increase in effective collisions is the main cause; activation energy itself does not change with temperature.",
+    "tags": [
+      "temperature",
+      "collision-theory"
+    ]
+  }
+]
