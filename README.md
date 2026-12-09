@@ -32,7 +32,7 @@ php artisan serve               # http://localhost:8000
 - Admin panel: <http://localhost:8000/admin> — sign in with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` from `.env` (defaults in `.env.example`: `admin@raynuclearning.local` / `change-me-now`; **local use only — change them before deploying**).
 - API docs: <http://localhost:8000/docs/api>
 - Live counts: <http://localhost:8000/api/v1/stats>
-- Tests: `php artisan test` (37 feature tests). Style: `vendor/bin/pint`.
+- Tests: `php artisan test` (38 tests). Style: `vendor/bin/pint`.
 
 ### Docker
 

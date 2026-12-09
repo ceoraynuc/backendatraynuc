@@ -4,7 +4,7 @@ _Last updated: 9 Dec 2026 (Part 1 run). Read this first in Part 2 (frontend, Mon
 
 Legend: ✅ done and covered by tests or verified in the browser · 🚧 partly done / needs owner input · ⬜ not started
 
-**Test status:** 37 feature tests, 907 assertions, all passing (`php artisan test`). CI: `.github/workflows/ci.yml` (composer install → migrate + seed on SQLite → Pint → tests).
+**Test status:** 38 tests (37 feature + 1 unit), 911 assertions, all passing locally and in GitHub Actions. CI: `.github/workflows/ci.yml` (composer install → migrate + seed on SQLite → Pint → tests).
 
 ## Students
 
