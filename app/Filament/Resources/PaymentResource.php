@@ -9,7 +9,6 @@ use App\Models\Payment;
 use App\Services\Payments\PaymentService;
 use BackedEnum;
 use Filament\Actions\Action;
-use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
@@ -110,7 +109,9 @@ class PaymentResource extends Resource
                 TextColumn::make('coupon.code')->placeholder('—')->label('Coupon'),
                 TextColumn::make('method')->badge()->color('gray'),
                 TextColumn::make('reference')->searchable()->copyable(),
-                TextColumn::make('status')->badge()->color(fn ($state) => match ($state) { 'approved' => 'success', 'rejected' => 'danger', default => 'warning' }),
+                TextColumn::make('status')->badge()->color(fn ($state) => match ($state) {
+                    'approved' => 'success', 'rejected' => 'danger', default => 'warning'
+                }),
                 TextColumn::make('reviewer.name')->label('Reviewed by')->toggleable(),
             ])
             ->defaultSort('created_at', 'desc')

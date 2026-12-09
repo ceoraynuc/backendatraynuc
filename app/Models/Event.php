@@ -25,25 +25,45 @@ class Event extends Model
         ];
     }
 
-    public function entryTest(): BelongsTo { return $this->belongsTo(EntryTest::class); }
-    public function mock(): BelongsTo { return $this->belongsTo(Mock::class); }
-    public function registrations(): HasMany { return $this->hasMany(EventRegistration::class); }
+    public function entryTest(): BelongsTo
+    {
+        return $this->belongsTo(EntryTest::class);
+    }
+
+    public function mock(): BelongsTo
+    {
+        return $this->belongsTo(Mock::class);
+    }
+
+    public function registrations(): HasMany
+    {
+        return $this->hasMany(EventRegistration::class);
+    }
 
     public function status(): string
     {
         $now = now();
-        if ($now->lt($this->starts_at)) return 'upcoming';
-        if ($now->gt($this->ends_at)) return 'finished';
+        if ($now->lt($this->starts_at)) {
+            return 'upcoming';
+        }
+        if ($now->gt($this->ends_at)) {
+            return 'finished';
+        }
+
         return 'live';
     }
 
-    public function isLive(): bool { return $this->status() === 'live'; }
+    public function isLive(): bool
+    {
+        return $this->status() === 'live';
+    }
 
     public function registrationOpen(): bool
     {
         $now = now();
         $opens = $this->registration_opens_at ?? $this->created_at;
         $closes = $this->registration_closes_at ?? $this->ends_at;
+
         return $now->between($opens, $closes);
     }
 }

@@ -72,7 +72,9 @@ class UserResource extends Resource
             ->columns([
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('email')->searchable(),
-                TextColumn::make('role')->badge()->color(fn ($state) => match ($state) { 'admin' => 'danger', 'editor' => 'warning', default => 'gray' }),
+                TextColumn::make('role')->badge()->color(fn ($state) => match ($state) {
+                    'admin' => 'danger', 'editor' => 'warning', default => 'gray'
+                }),
                 TextColumn::make('city')->toggleable(),
                 TextColumn::make('plan')->state(fn (User $r) => $r->currentPlan()?->name)->badge()->color(fn ($state) => $state === 'Pro' ? 'success' : 'gray'),
                 IconColumn::make('email_verified_at')->boolean()->label('Verified')->getStateUsing(fn (User $r) => $r->email_verified_at !== null),

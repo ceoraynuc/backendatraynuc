@@ -21,7 +21,18 @@ class AttemptAnswer extends Model
         ];
     }
 
-    public function attempt(): BelongsTo { return $this->belongsTo(Attempt::class); }
-    public function question(): BelongsTo { return $this->belongsTo(Question::class); }
-    public function section(): BelongsTo { return $this->belongsTo(TestSection::class, 'test_section_id'); }
+    public function attempt(): BelongsTo
+    {
+        return $this->belongsTo(Attempt::class);
+    }
+
+    public function question(): BelongsTo
+    {
+        return $this->belongsTo(Question::class);
+    }
+
+    public function section(): BelongsTo
+    {
+        return $this->belongsTo(TestSection::class, 'test_section_id');
+    }
 }

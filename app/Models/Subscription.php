@@ -20,8 +20,23 @@ class Subscription extends Model
         ];
     }
 
-    public function user(): BelongsTo { return $this->belongsTo(User::class); }
-    public function plan(): BelongsTo { return $this->belongsTo(Plan::class); }
-    public function payment(): BelongsTo { return $this->belongsTo(Payment::class); }
-    public function isActive(): bool { return $this->status === 'active' && ($this->ends_at === null || $this->ends_at->isFuture()); }
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function plan(): BelongsTo
+    {
+        return $this->belongsTo(Plan::class);
+    }
+
+    public function payment(): BelongsTo
+    {
+        return $this->belongsTo(Payment::class);
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === 'active' && ($this->ends_at === null || $this->ends_at->isFuture());
+    }
 }

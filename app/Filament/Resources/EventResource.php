@@ -73,7 +73,9 @@ class EventResource extends Resource
                 TextColumn::make('starts_at')->dateTime('d M Y, H:i')->sortable(),
                 TextColumn::make('ends_at')->dateTime('d M Y, H:i'),
                 TextColumn::make('status')->state(fn (Event $r) => $r->status())->badge()
-                    ->color(fn ($state) => match ($state) { 'live' => 'success', 'upcoming' => 'info', default => 'gray' }),
+                    ->color(fn ($state) => match ($state) {
+                        'live' => 'success', 'upcoming' => 'info', default => 'gray'
+                    }),
                 TextColumn::make('registrations_count')->counts('registrations')->label('Registered'),
             ])
             ->defaultSort('starts_at', 'desc')

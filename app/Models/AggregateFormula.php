@@ -20,5 +20,8 @@ class AggregateFormula extends Model
         ];
     }
 
-    public function entryTest(): BelongsTo { return $this->belongsTo(EntryTest::class); }
+    public function entryTest(): BelongsTo
+    {
+        return $this->belongsTo(EntryTest::class);
+    }
 }

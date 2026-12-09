@@ -22,7 +22,18 @@ class Plan extends Model
         ];
     }
 
-    public function subscriptions(): HasMany { return $this->hasMany(Subscription::class); }
-    public function limit(string $key): mixed { return $this->limits[$key] ?? null; }
-    public static function free(): ?self { return static::query()->where('is_default', true)->first(); }
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function limit(string $key): mixed
+    {
+        return $this->limits[$key] ?? null;
+    }
+
+    public static function free(): ?self
+    {
+        return static::query()->where('is_default', true)->first();
+    }
 }

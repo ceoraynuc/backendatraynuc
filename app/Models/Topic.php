@@ -13,7 +13,18 @@ class Topic extends Model
 
     protected $guarded = ['id'];
 
-    public function subject(): BelongsTo { return $this->belongsTo(Subject::class); }
-    public function questions(): HasMany { return $this->hasMany(Question::class); }
-    public function libraryItems(): HasMany { return $this->hasMany(LibraryItem::class); }
+    public function subject(): BelongsTo
+    {
+        return $this->belongsTo(Subject::class);
+    }
+
+    public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class);
+    }
+
+    public function libraryItems(): HasMany
+    {
+        return $this->hasMany(LibraryItem::class);
+    }
 }

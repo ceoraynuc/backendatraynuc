@@ -23,9 +23,28 @@ class EntryTest extends Model
         ];
     }
 
-    public function sections(): HasMany { return $this->hasMany(TestSection::class)->orderBy('sort_order'); }
-    public function questions(): BelongsToMany { return $this->belongsToMany(Question::class); }
-    public function mocks(): HasMany { return $this->hasMany(Mock::class); }
-    public function aggregateFormulas(): HasMany { return $this->hasMany(AggregateFormula::class); }
-    public function getRouteKeyName(): string { return 'slug'; }
+    public function sections(): HasMany
+    {
+        return $this->hasMany(TestSection::class)->orderBy('sort_order');
+    }
+
+    public function questions(): BelongsToMany
+    {
+        return $this->belongsToMany(Question::class);
+    }
+
+    public function mocks(): HasMany
+    {
+        return $this->hasMany(Mock::class);
+    }
+
+    public function aggregateFormulas(): HasMany
+    {
+        return $this->hasMany(AggregateFormula::class);
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 }

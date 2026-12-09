@@ -20,7 +20,18 @@ class UserTopicStat extends Model
         ];
     }
 
-    public function user(): BelongsTo { return $this->belongsTo(User::class); }
-    public function topic(): BelongsTo { return $this->belongsTo(Topic::class); }
-    public function accuracy(): float { return $this->attempted ? $this->correct / $this->attempted : 0.0; }
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function topic(): BelongsTo
+    {
+        return $this->belongsTo(Topic::class);
+    }
+
+    public function accuracy(): float
+    {
+        return $this->attempted ? $this->correct / $this->attempted : 0.0;
+    }
 }

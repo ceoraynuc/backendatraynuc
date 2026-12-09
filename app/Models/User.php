@@ -23,6 +23,8 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     protected $hidden = ['password', 'remember_token', 'google_id'];
 
+    protected $attributes = ['role' => 'student', 'current_streak' => 0, 'longest_streak' => 0, 'is_banned' => false];
+
     protected function casts(): array
     {
         return [

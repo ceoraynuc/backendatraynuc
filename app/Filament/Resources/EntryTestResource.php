@@ -84,7 +84,9 @@ class EntryTestResource extends Resource
                 TextColumn::make('duration_minutes')->suffix(' min')->label('Time'),
                 TextColumn::make('negative_marking')->label('Negative'),
                 TextColumn::make('sections_count')->counts('sections')->label('Sections'),
-                TextColumn::make('confidence')->badge()->color(fn ($state) => match ($state) { 'high' => 'success', 'medium' => 'warning', default => 'danger' }),
+                TextColumn::make('confidence')->badge()->color(fn ($state) => match ($state) {
+                    'high' => 'success', 'medium' => 'warning', default => 'danger'
+                }),
                 IconColumn::make('is_active')->boolean(),
                 TextColumn::make('updated_at')->since()->label('Pattern updated'),
             ])

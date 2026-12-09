@@ -22,10 +22,10 @@ class FakeDriver implements AiDriver
         $firstLine = strtok($last, "\n") ?: 'your question';
 
         $text = "[Demo reply — fake AI driver, no model connected]\n"
-            ."1. Read what is asked: ".mb_strimwidth($firstLine, 0, 120, '…')."\n"
+            .'1. Read what is asked: '.mb_strimwidth($firstLine, 0, 120, '…')."\n"
             ."2. Recall the rule or formula the topic uses.\n"
             ."3. Apply it step by step and check each option.\n"
-            ."Connect Ollama or an OpenAI-compatible endpoint in .env (AI_DRIVER) for real explanations.";
+            .'Connect Ollama or an OpenAI-compatible endpoint in .env (AI_DRIVER) for real explanations.';
 
         return new AiResponse($text, 'fake-1', mb_strlen($last) / 4 | 0, mb_strlen($text) / 4 | 0);
     }

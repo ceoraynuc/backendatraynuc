@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\LibraryItem;
+use App\Models\Topic;
 use App\Models\User;
 use App\Models\UserTopicStat;
 
@@ -21,7 +22,7 @@ class RecommendationService
 
             return [
                 'reason' => 'not_enough_data',
-                'items' => \App\Models\Topic::query()->with('subject')
+                'items' => Topic::query()->with('subject')
                     ->whereNotIn('id', $seen)->whereHas('questions')
                     ->inRandomOrder()->limit($limit)->get()
                     ->map(fn ($t) => [

@@ -20,8 +20,23 @@ class TestSection extends Model
         ];
     }
 
-    public function entryTest(): BelongsTo { return $this->belongsTo(EntryTest::class); }
-    public function subject(): BelongsTo { return $this->belongsTo(Subject::class); }
-    public function marksPerCorrect(): float { return (float) ($this->marks_per_correct ?? $this->entryTest->marks_per_correct); }
-    public function negativeMarking(): float { return (float) ($this->negative_marking ?? $this->entryTest->negative_marking); }
+    public function entryTest(): BelongsTo
+    {
+        return $this->belongsTo(EntryTest::class);
+    }
+
+    public function subject(): BelongsTo
+    {
+        return $this->belongsTo(Subject::class);
+    }
+
+    public function marksPerCorrect(): float
+    {
+        return (float) ($this->marks_per_correct ?? $this->entryTest->marks_per_correct);
+    }
+
+    public function negativeMarking(): float
+    {
+        return (float) ($this->negative_marking ?? $this->entryTest->negative_marking);
+    }
 }

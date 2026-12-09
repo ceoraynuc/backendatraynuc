@@ -21,6 +21,13 @@ class FlashcardDeck extends Model
         ];
     }
 
-    public function cards(): HasMany { return $this->hasMany(Flashcard::class)->orderBy('sort_order'); }
-    public function subject(): BelongsTo { return $this->belongsTo(Subject::class); }
+    public function cards(): HasMany
+    {
+        return $this->hasMany(Flashcard::class)->orderBy('sort_order');
+    }
+
+    public function subject(): BelongsTo
+    {
+        return $this->belongsTo(Subject::class);
+    }
 }

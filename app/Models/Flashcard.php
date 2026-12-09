@@ -12,5 +12,8 @@ class Flashcard extends Model
 
     protected $guarded = ['id'];
 
-    public function deck(): BelongsTo { return $this->belongsTo(FlashcardDeck::class, 'flashcard_deck_id'); }
+    public function deck(): BelongsTo
+    {
+        return $this->belongsTo(FlashcardDeck::class, 'flashcard_deck_id');
+    }
 }

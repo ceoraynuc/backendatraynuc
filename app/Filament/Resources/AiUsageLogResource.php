@@ -45,7 +45,9 @@ class AiUsageLogResource extends Resource
                 TextColumn::make('prompt_tokens')->label('In tok.'),
                 TextColumn::make('completion_tokens')->label('Out tok.'),
                 TextColumn::make('latency_ms')->suffix(' ms'),
-                TextColumn::make('status')->badge()->color(fn ($state) => match ($state) { 'ok' => 'success', 'blocked' => 'warning', default => 'danger' }),
+                TextColumn::make('status')->badge()->color(fn ($state) => match ($state) {
+                    'ok' => 'success', 'blocked' => 'warning', default => 'danger'
+                }),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([

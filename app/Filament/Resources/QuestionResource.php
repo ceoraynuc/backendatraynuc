@@ -99,7 +99,9 @@ class QuestionResource extends Resource
                 TextColumn::make('stem')->limit(70)->searchable()->wrap(),
                 TextColumn::make('subject.name')->badge()->sortable(),
                 TextColumn::make('topic.name')->toggleable(),
-                TextColumn::make('difficulty')->badge()->color(fn ($state) => match ($state) { 'easy' => 'success', 'hard' => 'danger', default => 'warning' }),
+                TextColumn::make('difficulty')->badge()->color(fn ($state) => match ($state) {
+                    'easy' => 'success', 'hard' => 'danger', default => 'warning'
+                }),
                 TextColumn::make('correct_option')->label('Key'),
                 TextColumn::make('status')->badge()->color(fn ($state) => $state === 'published' ? 'success' : 'gray'),
                 IconColumn::make('is_sample')->boolean()->label('Sample'),

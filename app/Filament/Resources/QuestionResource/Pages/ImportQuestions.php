@@ -75,7 +75,7 @@ class ImportQuestions extends Page
 
     public function downloadTemplate(): StreamedResponse
     {
-        return response()->streamDownload(fn () => print(QuestionImporter::templateCsv()), 'raynuc-questions-template.csv');
+        return response()->streamDownload(fn () => print (QuestionImporter::templateCsv()), 'raynuc-questions-template.csv');
     }
 
     public function getValidCount(): int

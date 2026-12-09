@@ -19,7 +19,18 @@ class ErrorReport extends Model
         ];
     }
 
-    public function user(): BelongsTo { return $this->belongsTo(User::class); }
-    public function question(): BelongsTo { return $this->belongsTo(Question::class); }
-    public function resolver(): BelongsTo { return $this->belongsTo(User::class, 'resolved_by'); }
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function question(): BelongsTo
+    {
+        return $this->belongsTo(Question::class);
+    }
+
+    public function resolver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'resolved_by');
+    }
 }

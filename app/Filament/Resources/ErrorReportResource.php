@@ -73,7 +73,9 @@ class ErrorReportResource extends Resource
                 TextColumn::make('reason')->badge(),
                 TextColumn::make('message')->limit(60),
                 TextColumn::make('user.name')->label('Reported by'),
-                TextColumn::make('status')->badge()->color(fn ($state) => match ($state) { 'open' => 'danger', 'resolved' => 'success', default => 'gray' }),
+                TextColumn::make('status')->badge()->color(fn ($state) => match ($state) {
+                    'open' => 'danger', 'resolved' => 'success', default => 'gray'
+                }),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([SelectFilter::make('status')->options(['open' => 'Open', 'resolved' => 'Resolved', 'dismissed' => 'Dismissed'])->default('open')])

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Models\Plan;
 use App\Models\Setting;
+use App\Models\User;
 use App\Services\Payments\PaymentService;
 use App\Services\PlanLimitService;
 use App\Support\Present;
@@ -129,7 +130,7 @@ class BillingController extends Controller
         }
         $payment->update(['gateway_payload' => array_merge($payment->gateway_payload ?? [], ['webhook' => $result['payload']])]);
         if ($result['success'] && $payment->status === 'pending') {
-            $system = \App\Models\User::query()->where('role', 'admin')->orderBy('id')->firstOrFail();
+            $system = User::query()->where('role', 'admin')->orderBy('id')->firstOrFail();
             $this->payments->approve($payment, $system, 'Approved automatically by verified gateway webhook.');
         }
 

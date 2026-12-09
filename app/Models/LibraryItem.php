@@ -21,8 +21,24 @@ class LibraryItem extends Model
     }
 
     public const TYPES = ['note' => 'Notes', 'slide' => 'Slides', 'lecture' => 'Lecture', 'formula_sheet' => 'Formula sheet', 'past_paper' => 'Past paper'];
-    public function subject(): BelongsTo { return $this->belongsTo(Subject::class); }
-    public function topic(): BelongsTo { return $this->belongsTo(Topic::class); }
-    public function entryTest(): BelongsTo { return $this->belongsTo(EntryTest::class); }
-    public function isPro(): bool { return $this->access === 'pro'; }
+
+    public function subject(): BelongsTo
+    {
+        return $this->belongsTo(Subject::class);
+    }
+
+    public function topic(): BelongsTo
+    {
+        return $this->belongsTo(Topic::class);
+    }
+
+    public function entryTest(): BelongsTo
+    {
+        return $this->belongsTo(EntryTest::class);
+    }
+
+    public function isPro(): bool
+    {
+        return $this->access === 'pro';
+    }
 }

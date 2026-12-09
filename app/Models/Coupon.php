@@ -20,7 +20,10 @@ class Coupon extends Model
         ];
     }
 
-    public function plan(): BelongsTo { return $this->belongsTo(Plan::class); }
+    public function plan(): BelongsTo
+    {
+        return $this->belongsTo(Plan::class);
+    }
 
     public function isUsableFor(Plan $plan): bool
     {
@@ -33,6 +36,7 @@ class Coupon extends Model
     public function apply(int $price): int
     {
         $discount = $this->type === 'percent' ? intdiv($price * min($this->value, 100), 100) : $this->value;
+
         return max(0, $price - $discount);
     }
 }

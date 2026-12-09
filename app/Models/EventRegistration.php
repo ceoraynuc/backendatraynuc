@@ -19,7 +19,18 @@ class EventRegistration extends Model
         ];
     }
 
-    public function event(): BelongsTo { return $this->belongsTo(Event::class); }
-    public function user(): BelongsTo { return $this->belongsTo(User::class); }
-    public function attempt(): BelongsTo { return $this->belongsTo(Attempt::class); }
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(Event::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function attempt(): BelongsTo
+    {
+        return $this->belongsTo(Attempt::class);
+    }
 }
