@@ -1,10 +1,10 @@
 # PROGRESS — Raynuc Learning backend (Part 1 of 3)
 
-_Last updated: 9 Dec 2026 (Part 1 run). Read this first in Part 2 (frontend, Mon 14 Dec 9:00) and Part 3 (finish + integrate, Mon 14 Dec 15:30)._
+_Last updated: 14 Dec 2026 (day planner + habits added; Part 1 run 9 Dec). Read this first in Part 2 (frontend, Mon 14 Dec 9:00) and Part 3 (finish + integrate, Mon 14 Dec 15:30)._
 
 Legend: ✅ done and covered by tests or verified in the browser · 🚧 partly done / needs owner input · ⬜ not started
 
-**Test status:** 38 tests (37 feature + 1 unit), 911 assertions, all passing locally and in GitHub Actions. CI: `.github/workflows/ci.yml` (composer install → migrate + seed on SQLite → Pint → tests).
+**Test status:** 61 tests (60 feature + 1 unit), 1277 assertions, all passing locally and in GitHub Actions. CI: `.github/workflows/ci.yml` (composer install → migrate + seed on SQLite → Pint → tests).
 
 ## Students
 
@@ -32,6 +32,25 @@ Legend: ✅ done and covered by tests or verified in the browser · 🚧 partly 
 | Aggregate calculator (formulas in DB) | ✅ | 11 formulas seeded; `POST /aggregate/calculate`. |
 | Raynuc AI side panel (ask + "Explain with Raynuc"), no answers in live exams, daily limits | ✅ | Drivers: `fake`, `ollama`, `openai_compatible`. Guard tested (no key/explanation sent to model during live mock; explain → 423). |
 | Pages data: Home, Pricing, About, Team, FAQs, Contact, Privacy, Terms | 🚧 | API covers FAQs, plans, contact form, announcements, settings, stats. About/Team/Privacy/Terms are static pages for Part 2 (no fake team members or stats). |
+
+## Day planner + habits (14 Dec)
+
+Contract shared with the frontend and its demo engine: `docs/planner-api.md` in `ceoraynuc/raynuclearning` (mirrored in `docs/openapi.yaml`, tags *Planner* and *Habits*). Dates are the student's local `Y-m-d` sent by the client; weekdays `0..6` with 0 = Sunday; weeks are Mon–Sun.
+
+| Feature | Status | Notes |
+|---|---|---|
+| Profile: `test_date`, `onboarded_at` | ✅ | In the `/auth/me` user. `PUT /auth/me` takes `test_date` (Y-m-d or null) and `onboarded` (true → `onboarded_at = now`, false → null). |
+| Planner blocks CRUD | ✅ | `GET/POST /planner/blocks`, `PUT/DELETE /planner/blocks/{id}`. Validation: end after start, topic must belong to subject (subject filled in from a lone topic), palette colours, reminder 0–240, range ≤ 62 days (default: current week). |
+| Recurrence (none / daily / weekdays / custom, repeat_until, skip one day) | ✅ | `App\Services\PlannerService`. `DELETE /planner/blocks/{id}?date=` on a repeating block adds a skip date (and clears that day's status). |
+| Per-day status (planned / done / skipped) | ✅ | `POST /planner/blocks/{id}/status`; 422 if the block doesn't occur on that date. |
+| Copy a day | ✅ | `POST /planner/copy` copies one-off blocks only. |
+| Planner stats | ✅ | `GET /planner/stats`: minutes exclude `break` blocks; block counts include them; `days` has every date in the range. |
+| Habits CRUD + pause/archive | ✅ | `GET/POST /habits`, `PUT/DELETE /habits/{id}`; list filters `status=active|paused|archived|all`. |
+| Check-ins (add / set / undo) | ✅ | `POST /habits/{id}/checkins` (`count`, `set`), `DELETE /habits/{id}/checkins/{date}`. Count 0 removes the day. |
+| Streaks + stats (daily / days / weekly) | ✅ | `App\Services\HabitStats`. Unfinished today doesn't break a streak; the current week counts once met; paused/archived never due. Every habit endpoint accepts `today` (client date); default is the server date (`config('app.timezone')`), or a check-in `date` up to 1 day ahead of it. |
+| Ownership | ✅ | Other students' blocks/habits → 404 `not_found` (same as attempts). |
+| Reminders (push/email) | ⬜ | `reminder_minutes` is stored and returned only; the frontend shows reminders. No server-side notifications. |
+| Admin (Filament) screens for planner/habits | ⬜ | Not needed for students; data is personal. |
 
 ## Plans & payments
 
@@ -145,6 +164,12 @@ Legend: ✅ done and covered by tests or verified in the browser · 🚧 partly 
 | `GET` | `/api/v1/faqs` |  |
 | `GET` | `/api/v1/flashcard-decks` |  |
 | `GET` | `/api/v1/flashcard-decks/{slug}` |  |
+| `GET` | `/api/v1/habits` | 🔒 |
+| `POST` | `/api/v1/habits` | 🔒 |
+| `PUT` | `/api/v1/habits/{id}` | 🔒 |
+| `DELETE` | `/api/v1/habits/{id}` | 🔒 |
+| `POST` | `/api/v1/habits/{id}/checkins` | 🔒 |
+| `DELETE` | `/api/v1/habits/{id}/checkins/{date}` | 🔒 |
 | `GET` | `/api/v1/library` |  |
 | `GET` | `/api/v1/library/{slug}` |  |
 | `GET` | `/api/v1/library/{slug}/file` |  |
@@ -154,6 +179,13 @@ Legend: ✅ done and covered by tests or verified in the browser · 🚧 partly 
 | `GET` | `/api/v1/payment-methods` |  |
 | `POST` | `/api/v1/payments/webhook` |  |
 | `GET` | `/api/v1/plans` |  |
+| `GET` | `/api/v1/planner/blocks` | 🔒 |
+| `POST` | `/api/v1/planner/blocks` | 🔒 |
+| `PUT` | `/api/v1/planner/blocks/{id}` | 🔒 |
+| `DELETE` | `/api/v1/planner/blocks/{id}` | 🔒 |
+| `POST` | `/api/v1/planner/blocks/{id}/status` | 🔒 |
+| `POST` | `/api/v1/planner/copy` | 🔒 |
+| `GET` | `/api/v1/planner/stats` | 🔒 |
 | `POST` | `/api/v1/practice/sessions` | 🔒 |
 | `GET` | `/api/v1/settings` |  |
 | `GET` | `/api/v1/stats` |  |

@@ -6,7 +6,9 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BillingController;
 use App\Http\Controllers\Api\V1\CatalogController;
 use App\Http\Controllers\Api\V1\EventController;
+use App\Http\Controllers\Api\V1\HabitController;
 use App\Http\Controllers\Api\V1\LibraryController;
+use App\Http\Controllers\Api\V1\PlannerController;
 use App\Http\Controllers\Api\V1\PracticeController;
 use App\Http\Controllers\Api\V1\SiteController;
 use Illuminate\Support\Facades\Route;
@@ -86,6 +88,22 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('analytics/topics', [AnalyticsController::class, 'topics']);
         Route::get('analytics/history', [AnalyticsController::class, 'history']);
         Route::get('analytics/study-next', [AnalyticsController::class, 'studyNext']);
+
+        // Day planner + habits (contract: raynuclearning docs/planner-api.md)
+        Route::get('planner/blocks', [PlannerController::class, 'index']);
+        Route::post('planner/blocks', [PlannerController::class, 'store']);
+        Route::put('planner/blocks/{block}', [PlannerController::class, 'update'])->whereNumber('block');
+        Route::delete('planner/blocks/{block}', [PlannerController::class, 'destroy'])->whereNumber('block');
+        Route::post('planner/blocks/{block}/status', [PlannerController::class, 'status'])->whereNumber('block');
+        Route::post('planner/copy', [PlannerController::class, 'copy']);
+        Route::get('planner/stats', [PlannerController::class, 'stats']);
+
+        Route::get('habits', [HabitController::class, 'index']);
+        Route::post('habits', [HabitController::class, 'store']);
+        Route::put('habits/{habit}', [HabitController::class, 'update'])->whereNumber('habit');
+        Route::delete('habits/{habit}', [HabitController::class, 'destroy'])->whereNumber('habit');
+        Route::post('habits/{habit}/checkins', [HabitController::class, 'checkin'])->whereNumber('habit');
+        Route::delete('habits/{habit}/checkins/{date}', [HabitController::class, 'uncheckin'])->whereNumber('habit');
 
         // Raynuc AI
         Route::middleware('throttle:ai')->group(function () {

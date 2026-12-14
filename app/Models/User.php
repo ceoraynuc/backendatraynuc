@@ -19,7 +19,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     public const ROLES = ['admin' => 'Admin', 'editor' => 'Content editor', 'student' => 'Student'];
 
-    protected $fillable = ['name', 'email', 'password', 'phone', 'city', 'class_level', 'target_universities', 'avatar_path'];
+    protected $fillable = ['name', 'email', 'password', 'phone', 'city', 'class_level', 'target_universities', 'avatar_path', 'test_date'];
 
     protected $hidden = ['password', 'remember_token', 'google_id'];
 
@@ -32,6 +32,8 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             'password' => 'hashed',
             'target_universities' => 'array',
             'last_active_on' => 'date',
+            'test_date' => 'date',
+            'onboarded_at' => 'datetime',
             'is_banned' => 'boolean',
         ];
     }
@@ -69,6 +71,16 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     public function bookmarks(): HasMany
     {
         return $this->hasMany(Bookmark::class);
+    }
+
+    public function plannerBlocks(): HasMany
+    {
+        return $this->hasMany(PlannerBlock::class);
+    }
+
+    public function habits(): HasMany
+    {
+        return $this->hasMany(Habit::class);
     }
 
     public function subscriptions(): HasMany

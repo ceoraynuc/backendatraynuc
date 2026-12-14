@@ -32,6 +32,8 @@ class Present
             'streak' => ['current' => $u->current_streak, 'longest' => $u->longest_streak, 'last_active_on' => $u->last_active_on?->toDateString()],
             'plan' => $plan ? ['slug' => $plan->slug, 'name' => $plan->name, 'is_pro' => ! $plan->is_default] : null,
             'subscription' => $sub ? ['plan' => $sub->plan->slug, 'ends_at' => $sub->ends_at?->toIso8601String()] : null,
+            'test_date' => $u->test_date?->toDateString(),
+            'onboarded_at' => $u->onboarded_at?->toIso8601String(),
             'created_at' => $u->created_at?->toIso8601String(),
         ];
     }

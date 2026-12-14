@@ -38,6 +38,8 @@ tags:
   - name: Mocks & attempts
   - name: Events
   - name: Analytics
+  - name: Planner
+  - name: Habits
   - name: Library
   - name: Raynuc AI
   - name: Billing
@@ -109,6 +111,8 @@ paths:
                 city: { type: string }
                 class_level: { type: string }
                 target_universities: { type: array, items: { type: string } }
+                test_date: { type: string, format: date, nullable: true, description: Target entry-test date }
+                onboarded: { type: boolean, description: 'true sets onboarded_at to now, false clears it' }
       responses: { '200': { description: OK } }
   /auth/password:
     put:
@@ -430,6 +434,142 @@ paths:
           description: OK
           content: { application/json: { example: { data: { aggregate: 79.25, breakdown: [{ key: net, label: NET score, weight: 75, contribution: 56.25 }] } } } }
 
+  /planner/blocks:
+    get:
+      tags: [Planner]
+      summary: Planner occurrences between two dates (repeating blocks expanded, skipped dates left out)
+      description: Sorted by date then start_time. Without from/to, the current Mon–Sun week (server date).
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date }, description: 'Y-m-d, inclusive' }
+        - { name: to, in: query, schema: { type: string, format: date }, description: 'Y-m-d, inclusive; at most 62 days after from' }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { type: array, items: { $ref: '#/components/schemas/PlannerOccurrence' } } } } } } }
+        '422': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [Planner]
+      summary: Create a planner block
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PlannerBlockInput' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/PlannerBlock' } } } } } }
+        '422': { $ref: '#/components/responses/Error' }
+  /planner/blocks/{id}:
+    put:
+      tags: [Planner]
+      summary: Update a block (any field; checked against the stored values)
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/PlannerBlockInput' } } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/PlannerBlock' } } } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Planner]
+      summary: Delete a block, or only one day of a repeating block
+      parameters:
+        - { $ref: '#/components/parameters/id' }
+        - { name: date, in: query, schema: { type: string, format: date }, description: 'Repeating block: remove only this day (added to skip dates)' }
+      responses: { '204': { description: Deleted }, '404': { $ref: '#/components/responses/Error' } }
+  /planner/blocks/{id}/status:
+    post:
+      tags: [Planner]
+      summary: Mark one occurrence planned / done / skipped
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [date, status]
+              properties:
+                date: { type: string, format: date, description: Must be a day the block occurs on }
+                status: { type: string, enum: [planned, done, skipped] }
+      responses:
+        '200': { description: OK, content: { application/json: { example: { data: { block_id: 12, date: '2026-12-14', status: done } } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /planner/copy:
+    post:
+      tags: [Planner]
+      summary: Copy the one-off (non-repeating) blocks of one day to another
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [from_date, to_date], properties: { from_date: { type: string, format: date }, to_date: { type: string, format: date } } } } }
+      responses:
+        '200': { description: OK, content: { application/json: { example: { data: { copied: 3 } } } } }
+        '422': { $ref: '#/components/responses/Error' }
+  /planner/stats:
+    get:
+      tags: [Planner]
+      summary: Planned vs done minutes and blocks per day (breaks are not counted in the minutes)
+      description: '`days` has one entry per date in the range (including empty days). `blocks`/`done_blocks` count every block, breaks included.'
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/PlannerStats' } } } } } }
+        '422': { $ref: '#/components/responses/Error' }
+  /habits:
+    get:
+      tags: [Habits]
+      summary: My habits with streaks and recent check-ins
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [active, paused, archived, all], default: active } }
+        - { name: today, in: query, schema: { type: string, format: date }, description: "The client's local date, used for streaks/today stats (default: server date). Accepted by every habit endpoint." }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { type: array, items: { $ref: '#/components/schemas/Habit' } } } } } } }
+    post:
+      tags: [Habits]
+      summary: Create a habit
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/HabitInput' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Habit' } } } } } }
+        '422': { $ref: '#/components/responses/Error' }
+  /habits/{id}:
+    put:
+      tags: [Habits]
+      summary: Update a habit (any field, including status)
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/HabitInput' } } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Habit' } } } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [Habits]
+      summary: Delete a habit and its check-ins
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses: { '204': { description: Deleted }, '404': { $ref: '#/components/responses/Error' } }
+  /habits/{id}/checkins:
+    post:
+      tags: [Habits]
+      summary: Check in (adds `count`, default 1; with `set` true sets the day's count)
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date: { type: string, format: date, description: 'Default: today' }
+                count: { type: integer, description: 'Amount to add (default 1), or the new count when set is true. A count of 0 removes the day.' }
+                set: { type: boolean, default: false }
+                today: { type: string, format: date }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Habit' } } } } } }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /habits/{id}/checkins/{date}:
+    delete:
+      tags: [Habits]
+      summary: Undo a day (count back to 0)
+      parameters:
+        - { $ref: '#/components/parameters/id' }
+        - { name: date, in: path, required: true, schema: { type: string, format: date } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Habit' } } } } } }
+        '404': { $ref: '#/components/responses/Error' }
+
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer }
@@ -474,6 +614,8 @@ components:
         streak: { type: object, properties: { current: { type: integer }, longest: { type: integer } } }
         plan: { type: object, properties: { slug: { type: string }, name: { type: string }, is_pro: { type: boolean } } }
         subscription: { type: object, nullable: true, properties: { plan: { type: string }, ends_at: { type: string, format: date-time } } }
+        test_date: { type: string, format: date, nullable: true }
+        onboarded_at: { type: string, format: date-time, nullable: true }
     EntryTest:
       type: object
       properties:
@@ -530,3 +672,114 @@ components:
               is_correct: { type: boolean, nullable: true }
               flagged: { type: boolean }
               time_spent_seconds: { type: integer }
+    PlannerBlockInput:
+      type: object
+      required: [title, type, start_date, start_time, end_time]
+      description: All required fields are optional on PUT.
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        type: { type: string, enum: [study, practice, test, revision, break, class, prayer, other] }
+        start_date: { type: string, format: date }
+        start_time: { type: string, example: '16:00', description: HH:MM 24-hour }
+        end_time: { type: string, example: '17:00', description: Must be after start_time (same day) }
+        subject_id: { type: integer, nullable: true }
+        topic_id: { type: integer, nullable: true, description: Must belong to subject_id when both are given (subject is filled in from the topic otherwise) }
+        description: { type: string, nullable: true, maxLength: 2000 }
+        color: { type: string, nullable: true, enum: [blue, green, orange, pink, purple, teal, yellow, gray] }
+        repeat: { type: string, enum: [none, daily, weekdays, custom], default: none }
+        repeat_days: { type: array, items: { type: integer, minimum: 0, maximum: 6 }, description: 'repeat = custom: weekdays, 0 = Sunday' }
+        repeat_until: { type: string, format: date, nullable: true, description: Last day (inclusive) }
+        reminder_minutes: { type: integer, nullable: true, minimum: 0, maximum: 240 }
+    PlannerBlock:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        type: { type: string, enum: [study, practice, test, revision, break, class, prayer, other] }
+        start_date: { type: string, format: date }
+        start_time: { type: string, example: '16:00' }
+        end_time: { type: string, example: '17:00' }
+        subject: { type: object, nullable: true, properties: { id: { type: integer }, name: { type: string } } }
+        topic: { type: object, nullable: true, properties: { id: { type: integer }, name: { type: string } } }
+        description: { type: string, nullable: true }
+        color: { type: string, nullable: true }
+        repeat: { type: string, enum: [none, daily, weekdays, custom] }
+        repeat_days: { type: array, items: { type: integer }, description: '[] unless repeat = custom' }
+        repeat_until: { type: string, format: date, nullable: true }
+        reminder_minutes: { type: integer, nullable: true }
+        created_at: { type: string, format: date-time }
+    PlannerOccurrence:
+      allOf:
+        - { $ref: '#/components/schemas/PlannerBlock' }
+        - type: object
+          properties:
+            date: { type: string, format: date }
+            status: { type: string, enum: [planned, done, skipped] }
+            minutes: { type: integer, description: end - start }
+    PlannerStats:
+      type: object
+      properties:
+        planned_minutes: { type: integer }
+        done_minutes: { type: integer }
+        blocks: { type: integer }
+        done_blocks: { type: integer }
+        days:
+          type: array
+          items:
+            type: object
+            properties:
+              date: { type: string, format: date }
+              planned_minutes: { type: integer }
+              done_minutes: { type: integer }
+              blocks: { type: integer }
+              done_blocks: { type: integer }
+    HabitInput:
+      type: object
+      required: [name, frequency]
+      description: All fields are optional on PUT.
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        icon: { type: string, nullable: true, example: book }
+        color: { type: string, nullable: true, enum: [blue, green, orange, pink, purple, teal, yellow, gray] }
+        frequency: { type: string, enum: [daily, days, weekly] }
+        days: { type: array, items: { type: integer, minimum: 0, maximum: 6 }, description: 'Required for frequency = days (0 = Sunday)' }
+        times_per_week: { type: integer, minimum: 1, maximum: 7, description: Required for frequency = weekly }
+        target_count: { type: integer, minimum: 1, default: 1 }
+        unit: { type: string, nullable: true, example: MCQs }
+        time_of_day: { type: string, nullable: true, example: '21:00' }
+        status: { type: string, enum: [active, paused, archived] }
+    Habit:
+      type: object
+      description: |
+        A day counts when its check-in count >= target_count.
+        daily: consecutive counting days ending today (an unfinished today does not break the streak).
+        days: the same over scheduled weekdays only. weekly: consecutive Mon–Sun weeks with >= times_per_week
+        counting days; the current week counts once met. Paused/archived habits keep history; due_today is false.
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        icon: { type: string, nullable: true }
+        color: { type: string, nullable: true }
+        frequency: { type: string, enum: [daily, days, weekly] }
+        days: { type: array, items: { type: integer } }
+        times_per_week: { type: integer, nullable: true }
+        target_count: { type: integer }
+        unit: { type: string, nullable: true }
+        time_of_day: { type: string, nullable: true }
+        status: { type: string, enum: [active, paused, archived] }
+        created_at: { type: string, format: date-time }
+        stats:
+          type: object
+          properties:
+            current_streak: { type: integer }
+            best_streak: { type: integer }
+            streak_unit: { type: string, enum: [day, week] }
+            total_days: { type: integer }
+            today_count: { type: integer }
+            today_done: { type: boolean }
+            due_today: { type: boolean }
+            week_done: { type: integer, description: Counting days this Mon–Sun week }
+        recent:
+          type: array
+          description: Last 120 days with count > 0
+          items: { type: object, properties: { date: { type: string, format: date }, count: { type: integer } } }

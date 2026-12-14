@@ -97,4 +97,25 @@ class AuthTest extends TestCase
         $this->actingAs($user)->putJson('/api/v1/auth/me', ['city' => 'Quetta', 'class_level' => 'FSc Part 2', 'target_universities' => ['UET']])
             ->assertOk()->assertJsonPath('user.city', 'Quetta')->assertJsonPath('user.target_universities.0', 'UET');
     }
+
+    public function test_profile_test_date_and_onboarding(): void
+    {
+        $user = $this->student();
+        $this->actingAs($user)->getJson('/api/v1/auth/me')->assertOk()
+            ->assertJsonPath('user.test_date', null)->assertJsonPath('user.onboarded_at', null);
+
+        $this->putJson('/api/v1/auth/me', ['test_date' => '2027-07-05', 'onboarded' => true])->assertOk()
+            ->assertJsonPath('user.test_date', '2027-07-05')
+            ->assertJsonPath('user.onboarded_at', fn ($v) => is_string($v) && str_starts_with($v, now()->toDateString()));
+        $this->getJson('/api/v1/auth/me')->assertJsonPath('user.test_date', '2027-07-05');
+
+        $this->putJson('/api/v1/auth/me', ['city' => 'Lahore'])->assertOk()
+            ->assertJsonPath('user.test_date', '2027-07-05')->assertJsonPath('user.onboarded_at', fn ($v) => $v !== null);
+        $this->putJson('/api/v1/auth/me', ['test_date' => null, 'onboarded' => false])->assertOk()
+            ->assertJsonPath('user.test_date', null)->assertJsonPath('user.onboarded_at', null);
+
+        $this->putJson('/api/v1/auth/me', ['test_date' => '05/07/2027'])->assertStatus(422)
+            ->assertJsonValidationErrors('test_date', 'error.details.fields');
+        $this->putJson('/api/v1/auth/me', ['onboarded' => 'maybe'])->assertStatus(422);
+    }
 }

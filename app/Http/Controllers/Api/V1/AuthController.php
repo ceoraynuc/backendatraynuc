@@ -107,8 +107,14 @@ class AuthController extends Controller
             'target_universities' => ['nullable', 'array', 'max:10'],
             'target_universities.*' => ['string', 'max:60'],
             'avatar' => ['nullable', 'image', 'max:2048'],
+            'test_date' => ['nullable', 'date_format:Y-m-d'],
+            'onboarded' => ['sometimes', 'boolean'],
         ]);
         $user = $request->user();
+        if (array_key_exists('onboarded', $data)) {
+            $user->onboarded_at = $request->boolean('onboarded') ? now() : null; // false resets onboarding
+            unset($data['onboarded']);
+        }
         if ($request->hasFile('avatar')) {
             $data['avatar_path'] = $request->file('avatar')->store('avatars', 'public');
         }
