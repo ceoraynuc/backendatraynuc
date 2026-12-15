@@ -1,5 +1,7 @@
 # PROGRESS — Raynuc Learning backend (Part 1 of 3)
 
+> **15 Dec, hosting:** deploys to Wasmer Edge from `main` (https://backendatraynuc.wasmer.app). Added `/api/v1/health`, automatic content seeding on the first production migrate, CORS defaults for the Vercel site and its previews, and merged `claude/frontend-token-auth` (Bearer-only Sanctum, `replay_mock`). Still needed in the Wasmer dashboard: a MySQL database + `APP_KEY` and the other secrets in [`docs/DEPLOY.md`](docs/DEPLOY.md). 63 tests passing.
+
 _Last updated: 14 Dec 2026 (day planner + habits added; Part 1 run 9 Dec). Read this first in Part 2 (frontend, Mon 14 Dec 9:00) and Part 3 (finish + integrate, Mon 14 Dec 15:30)._
 
 Legend: ✅ done and covered by tests or verified in the browser · 🚧 partly done / needs owner input · ⬜ not started

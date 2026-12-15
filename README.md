@@ -1,5 +1,7 @@
 # Raynuc Learning — backend & admin
 
+**Deploy:** Wasmer Edge (API) + Vercel (site), step by step in [`docs/DEPLOY.md`](docs/DEPLOY.md). Health check: `/api/v1/health`.
+
 Laravel 13 API + Filament 5 admin panel for **Raynuc Learning**, an AI-assisted prep platform for Pakistani university entry tests (NUST NET, FAST, NED, GIKI, UET ECAT, IBA, LUMS, PIEAS, COMSATS, Air, MDCAT).
 The student app is the Next.js site in [`ceoraynuc/raynuclearning`](https://github.com/ceoraynuc/raynuclearning).
 

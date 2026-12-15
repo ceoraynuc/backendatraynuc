@@ -24,7 +24,8 @@ return [
         'https://raynuclearning.vercel.app,http://localhost:3000,http://127.0.0.1:3000'
     ))))),
 
-    'allowed_origins_patterns' => array_filter([env('CORS_ALLOWED_ORIGIN_PATTERN')]), // e.g. #^https://raynuclearning-.*\.vercel\.app$# for preview deploys
+    // Vercel production + its preview deploys (raynuclearning-git-<branch>-<team>.vercel.app) by default.
+    'allowed_origins_patterns' => array_filter([env('CORS_ALLOWED_ORIGIN_PATTERN') ?: '#^https://raynuclearning(-[a-z0-9-]+)?\.vercel\.app$#']),
 
     'allowed_headers' => ['*'],
 

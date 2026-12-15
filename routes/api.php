@@ -11,12 +11,35 @@ use App\Http\Controllers\Api\V1\LibraryController;
 use App\Http\Controllers\Api\V1\PlannerController;
 use App\Http\Controllers\Api\V1\PracticeController;
 use App\Http\Controllers\Api\V1\SiteController;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 
 /*
 | Raynuc Learning REST API v1. Full reference: docs/openapi.yaml (served at /docs/api).
 */
 Route::prefix('v1')->name('api.v1.')->group(function () {
+    // Deploy check (no secrets): is the app key set, is the database reachable, migrated and seeded?
+    Route::get('health', function () {
+        $db = ['driver' => config('database.default'), 'ok' => false, 'migrated' => false, 'questions' => 0];
+        try {
+            DB::connection()->getPdo();
+            $db['ok'] = true;
+            $db['migrated'] = Schema::hasTable('migrations') && Schema::hasTable('plans');
+            $db['questions'] = $db['migrated'] ? DB::table('questions')->count() : 0;
+        } catch (Throwable) {
+            // reported as ok = false
+        }
+        $ok = filled(config('app.key')) && $db['ok'] && $db['migrated'];
+
+        return response()->json([
+            'status' => $ok ? 'ok' : 'needs_setup',
+            'app_key' => filled(config('app.key')),
+            'env' => app()->environment(),
+            'database' => $db,
+            'cache_store' => config('cache.default'),
+        ], $ok ? 200 : 503);
+    })->withoutMiddleware('throttle:api')->name('health');
 
     // ---- Auth ----------------------------------------------------------
     Route::prefix('auth')->middleware('throttle:auth')->group(function () {
