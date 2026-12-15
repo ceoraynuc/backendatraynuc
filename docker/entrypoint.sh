@@ -2,6 +2,9 @@
 set -e
 cd /var/www/html
 
+# Railway, Render, Fly etc. pass the port to listen on in $PORT (default 8080).
+sed -i "s/listen [0-9]* default_server/listen ${PORT:-8080} default_server/" /etc/nginx/sites-available/default
+
 if [ "${RUN_MIGRATIONS:-true}" = "true" ] && [ "${CONTAINER_ROLE:-app}" = "app" ]; then
   php artisan migrate --force
 fi

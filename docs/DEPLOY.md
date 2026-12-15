@@ -30,6 +30,18 @@ Wasmer builds the repo itself (it detects `composer.json`), runs `php artisan mi
    CORS already allows `https://raynuclearning.vercel.app` and every `raynuclearning-*.vercel.app` preview; add others with `CORS_ALLOWED_ORIGINS`.
 3. **Redeploy** (push to `main`, or "Redeploy" in the dashboard), then open `/api/v1/health`.
 
+## Backend on Railway (alternative)
+
+Railway finds the `Dockerfile` and builds it by itself (PHP-FPM + Nginx; the container listens on Railway's `$PORT`).
+
+1. New Project → **Deploy from GitHub repo** → `ceoraynuc/backendatraynuc`.
+2. In the same project: **+ New → Database → MySQL** (or PostgreSQL).
+3. App service → **Variables**: the same secrets as the Wasmer table above, with the database ones taken from the Railway database
+   (`DB_CONNECTION=mysql`, `DB_HOST=${{MySQL.MYSQLHOST}}`, `DB_PORT=${{MySQL.MYSQLPORT}}`, `DB_DATABASE=${{MySQL.MYSQLDATABASE}}`, `DB_USERNAME=${{MySQL.MYSQLUSER}}`, `DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}`), and `APP_URL` = the Railway domain.
+4. Settings → Networking → **Generate Domain**. Migrations run on every start (`RUN_MIGRATIONS=true`). Check `/api/v1/health`.
+
+Vercel is not a fit for this Laravel app (no PHP runtime with a database and queues); use Wasmer or Railway for the API and Vercel for the Next.js site.
+
 ## Frontend on Vercel
 
 The Vercel project is imported from GitHub; `main` deploys to production and every branch/PR gets a preview.
