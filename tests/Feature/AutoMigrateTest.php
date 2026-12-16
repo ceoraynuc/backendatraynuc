@@ -7,12 +7,23 @@ use Tests\TestCase;
 
 class AutoMigrateTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->forgetMarkers(); // a local server may have left one behind
+    }
+
     protected function tearDown(): void
+    {
+        $this->forgetMarkers();
+        parent::tearDown();
+    }
+
+    private function forgetMarkers(): void
     {
         foreach (glob(storage_path('framework/cache/migrated-*')) ?: [] as $marker) {
             @unlink($marker);
         }
-        parent::tearDown();
     }
 
     public function test_first_request_creates_the_tables_on_an_empty_database(): void
