@@ -85,7 +85,8 @@ class QuestionResource extends Resource
                     Toggle::make('has_latex')->label('Contains LaTeX')->inline(false),
                     Toggle::make('is_sample')->label('Sample / seed content')->inline(false),
                 ]),
-                MarkdownEditor::make('explanation')->helperText('Step-by-step explanation shown after answering'),
+                MarkdownEditor::make('explanation')->required()
+                    ->helperText('Step-by-step explanation shown after answering. "Explain with Raynuc" shows this text instead of calling the AI, and still counts as one of the student\'s Raynuc requests.'),
                 TagsInput::make('tags'),
             ]),
         ]);
@@ -105,6 +106,8 @@ class QuestionResource extends Resource
                 TextColumn::make('correct_option')->label('Key'),
                 TextColumn::make('status')->badge()->color(fn ($state) => $state === 'published' ? 'success' : 'gray'),
                 IconColumn::make('is_sample')->boolean()->label('Sample'),
+                IconColumn::make('has_explanation')->label('Explained')->boolean()
+                    ->state(fn (Question $r) => trim((string) $r->explanation) !== ''),
                 TextColumn::make('accuracy')->label('Students correct')
                     ->state(fn (Question $r) => $r->times_answered ? round(100 * $r->times_correct / $r->times_answered).'% of '.$r->times_answered : '—'),
                 TextColumn::make('error_reports_count')->counts(['errorReports' => fn ($q) => $q->where('status', 'open')])->label('Open reports')->toggleable(),
@@ -117,6 +120,12 @@ class QuestionResource extends Resource
                 SelectFilter::make('status')->options(['published' => 'Published', 'draft' => 'Draft', 'archived' => 'Archived']),
                 SelectFilter::make('entryTests')->relationship('entryTests', 'short_name')->label('Exam'),
                 TernaryFilter::make('is_sample')->label('Sample content'),
+                TernaryFilter::make('has_explanation')->label('Explanation')
+                    ->trueLabel('Has an explanation')->falseLabel('Missing an explanation')
+                    ->queries(
+                        true: fn ($q) => $q->whereNotNull('explanation')->where('explanation', '!=', ''),
+                        false: fn ($q) => $q->where(fn ($w) => $w->whereNull('explanation')->orWhere('explanation', '')),
+                    ),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([

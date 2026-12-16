@@ -54,6 +54,7 @@ class AiTest extends TestCase
     {
         ['topics' => $topics] = $this->bank(1, 3);
         $user = $this->student();
+        Question::query()->update(['explanation' => null]); // no stored explanation, so the model is asked
         $data = $this->actingAs($user)->postJson('/api/v1/practice/sessions', ['topic_id' => $topics[0]->id, 'count' => 2])->json('data');
         $qid = $data['items'][0]['question']['id'];
 
@@ -91,8 +92,39 @@ class AiTest extends TestCase
 
         // After submitting, explanations unlock
         $this->postJson("/api/v1/attempts/{$data['id']}/submit")->assertOk();
+        $res = $this->postJson('/api/v1/ai/explain', ['question_id' => $q->id, 'attempt_id' => $data['id']])->assertOk();
+        $this->assertSame('stored', $res->json('data.driver'));
+        $this->assertCount(1, self::$seen); // the stored explanation needed no model call
+
+        $q->update(['explanation' => null]);
         $this->postJson('/api/v1/ai/explain', ['question_id' => $q->id, 'attempt_id' => $data['id']])->assertOk();
         $this->assertStringContainsString('Correct answer: '.$q->correct_option, json_encode(self::$seen[1]));
+    }
+
+    public function test_stored_explanation_skips_the_model_but_counts_as_a_raynuc_request(): void
+    {
+        $this->useSpyDriver();
+        $this->free->update(['limits' => array_merge($this->free->limits, ['daily_ai_requests' => 2])]);
+        ['topics' => $topics] = $this->bank(1, 3);
+        Question::query()->update(['explanation' => 'Use $F = ma$, so the force doubles.']);
+        $user = $this->student();
+        $data = $this->actingAs($user)->postJson('/api/v1/practice/sessions', ['topic_id' => $topics[0]->id, 'count' => 3])->json('data');
+
+        foreach ([0, 1] as $i) {
+            $qid = $data['items'][$i]['question']['id'];
+            $this->postJson("/api/v1/attempts/{$data['id']}/answers", ['question_id' => $qid, 'selected_option' => 'A']);
+            $res = $this->postJson('/api/v1/ai/explain', ['question_id' => $qid, 'attempt_id' => $data['id']])->assertOk();
+            $this->assertSame('stored', $res->json('data.driver'));
+            $this->assertStringContainsString('the force doubles', $res->json('data.reply'));
+            $this->assertSame(1 - $i, $res->json('data.usage.remaining'));
+        }
+        $this->assertSame([], self::$seen);
+        $this->assertSame(2, AiUsageLog::query()->where('driver', 'stored')->where('status', 'ok')->count());
+
+        $qid = $data['items'][2]['question']['id'];
+        $this->postJson("/api/v1/attempts/{$data['id']}/answers", ['question_id' => $qid, 'selected_option' => 'A']);
+        $this->postJson('/api/v1/ai/explain', ['question_id' => $qid, 'attempt_id' => $data['id']])
+            ->assertStatus(429)->assertJsonPath('error.details.limit_key', 'daily_ai_requests');
     }
 
     public function test_daily_ai_limit(): void

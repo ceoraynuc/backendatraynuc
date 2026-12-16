@@ -19,7 +19,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     public const ROLES = ['admin' => 'Admin', 'editor' => 'Content editor', 'student' => 'Student'];
 
-    protected $fillable = ['name', 'email', 'password', 'phone', 'city', 'class_level', 'target_universities', 'avatar_path', 'test_date'];
+    protected $fillable = ['name', 'email', 'password', 'phone', 'city', 'class_level', 'target_universities', 'avatar_path', 'test_date', 'prep'];
 
     protected $hidden = ['password', 'remember_token', 'google_id'];
 
@@ -31,6 +31,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'target_universities' => 'array',
+            'prep' => 'array',
             'last_active_on' => 'date',
             'test_date' => 'date',
             'onboarded_at' => 'datetime',

@@ -57,6 +57,12 @@ class RaynucTutor
             throw new ApiException('Raynuc can explain this after you submit the test.', 'ai_blocked_live_exam', 423);
         }
 
+        // An admin-written explanation answers straight from the bank: no model call and no AI cost,
+        // but it still counts as one of the student's daily Raynuc requests.
+        if (trim((string) $question->explanation) !== '') {
+            return $this->stored($user, $question, $attempt, $studentOption);
+        }
+
         $prompt = $this->questionBlock($question)
             ."\nStudent's answer: ".($studentOption ? $studentOption.') '.$question->optionText($studentOption) : 'not answered')
             ."\nCorrect answer: ".$question->correct_option.') '.$question->optionText($question->correct_option)
@@ -145,6 +151,40 @@ class RaynucTutor
             'reply' => $response->content,
             'driver' => $driver->name(),
             'model' => $response->model,
+            'usage' => ['limit' => $check['limit'], 'remaining' => $remaining],
+        ];
+    }
+
+    private function stored(User $user, Question $question, ?Attempt $attempt, ?string $studentOption): array
+    {
+        $check = $this->limits->check($user, 'daily_ai_requests');
+        if (! $check['allowed']) {
+            throw ApiException::limit('daily_ai_requests', $check);
+        }
+
+        AiUsageLog::query()->create([
+            'user_id' => $user->id,
+            'question_id' => $question->id,
+            'attempt_id' => $attempt?->id,
+            'kind' => 'explain',
+            'driver' => 'stored',
+            'model' => null,
+            'prompt_tokens' => 0,
+            'completion_tokens' => 0,
+            'latency_ms' => 0,
+            'status' => 'ok',
+        ]);
+
+        $wrong = $studentOption && ! $question->isCorrect($studentOption);
+        $intro = $wrong
+            ? "You chose {$studentOption}; the correct answer is {$question->correct_option}."
+            : "The correct answer is {$question->correct_option}.";
+        $remaining = $check['remaining'] === null ? null : max(0, $check['remaining'] - 1);
+
+        return [
+            'reply' => $intro."\n\n".trim((string) $question->explanation),
+            'driver' => 'stored',
+            'model' => null,
             'usage' => ['limit' => $check['limit'], 'remaining' => $remaining],
         ];
     }

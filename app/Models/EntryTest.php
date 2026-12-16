@@ -17,6 +17,8 @@ class EntryTest extends Model
     {
         return [
             'source_urls' => 'array',
+            'fields' => 'array',
+            'rounds' => 'array',
             'is_active' => 'boolean',
             'marks_per_correct' => 'float',
             'negative_marking' => 'float',

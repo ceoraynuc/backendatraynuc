@@ -33,6 +33,7 @@ class Present
             'plan' => $plan ? ['slug' => $plan->slug, 'name' => $plan->name, 'is_pro' => ! $plan->is_default] : null,
             'subscription' => $sub ? ['plan' => $sub->plan->slug, 'ends_at' => $sub->ends_at?->toIso8601String()] : null,
             'test_date' => $u->test_date?->toDateString(),
+            'prep' => $u->prep,
             'onboarded_at' => $u->onboarded_at?->toIso8601String(),
             'created_at' => $u->created_at?->toIso8601String(),
         ];
@@ -126,6 +127,9 @@ class Present
             'total_mcqs' => $t->total_mcqs,
             'marks_per_correct' => $t->marks_per_correct,
             'negative_marking' => $t->negative_marking,
+            'logo_url' => $t->logo_path ? Storage::disk('public')->url($t->logo_path) : null,
+            'fields' => array_values($t->fields ?? []),
+            'rounds' => array_values($t->rounds ?? []),
         ];
         if ($full) {
             $t->loadMissing('sections.subject');
