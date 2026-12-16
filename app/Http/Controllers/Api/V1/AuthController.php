@@ -109,8 +109,30 @@ class AuthController extends Controller
             'avatar' => ['nullable', 'image', 'max:2048'],
             'test_date' => ['nullable', 'date_format:Y-m-d'],
             'onboarded' => ['sometimes', 'boolean'],
+            'prep' => ['nullable', 'array'],
+            'prep.active' => ['sometimes', 'integer', 'min:0'],
+            'prep.targets' => ['required_with:prep', 'array', 'max:5'],
+            'prep.targets.*.test' => ['required', 'string', 'max:80'],
+            'prep.targets.*.field' => ['nullable', 'string', 'max:80'],
+            'prep.targets.*.subjects' => ['nullable', 'array', 'max:12'],
+            'prep.targets.*.subjects.*' => ['string', 'max:60'],
+            'prep.targets.*.round' => ['nullable', 'string', 'max:60'],
+            'prep.targets.*.test_date' => ['nullable', 'date_format:Y-m-d'],
         ]);
         $user = $request->user();
+        if (array_key_exists('prep', $data) && is_array($data['prep'])) {
+            // Keep only the known keys so the column can't grow arbitrary data.
+            $data['prep'] = [
+                'active' => (int) ($data['prep']['active'] ?? 0),
+                'targets' => array_map(fn ($t) => [
+                    'test' => $t['test'],
+                    'field' => $t['field'] ?? null,
+                    'subjects' => array_values($t['subjects'] ?? []),
+                    'round' => $t['round'] ?? null,
+                    'test_date' => $t['test_date'] ?? null,
+                ], array_values($data['prep']['targets'] ?? [])),
+            ];
+        }
         if (array_key_exists('onboarded', $data)) {
             $user->onboarded_at = $request->boolean('onboarded') ? now() : null; // false resets onboarding
             unset($data['onboarded']);

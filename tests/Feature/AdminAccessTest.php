@@ -31,12 +31,14 @@ class AdminAccessTest extends TestCase
 
     public function test_admin_can_open_every_main_page(): void
     {
-        $this->bank(1, 3);
+        ['subject' => $s] = $this->bank(1, 3);
+        $test = $this->entryTestWith($s, 3);
+        $test->update(['fields' => [['name' => 'Engineering', 'subjects' => [$s->slug]]], 'rounds' => [['name' => 'Series 1', 'test_date' => '2027-01-10']]]);
         $admin = $this->student(['role' => 'admin']);
         $payment = Payment::query()->create(['user_id' => $this->student()->id, 'plan_id' => $this->pro->id, 'amount' => 399, 'method' => 'jazzcash', 'status' => 'pending']);
         $this->actingAs($admin);
         foreach (['/admin', '/admin/questions', '/admin/questions/create', '/admin/questions/import', '/admin/questions/'.Question::query()->first()->id.'/edit',
-            '/admin/subjects', '/admin/topics', '/admin/entry-tests', '/admin/mocks', '/admin/events', '/admin/library-items', '/admin/flashcard-decks',
+            '/admin/subjects', '/admin/topics', '/admin/entry-tests', '/admin/entry-tests/'.$test->slug.'/edit', '/admin/entry-tests/create', '/admin/mocks', '/admin/events', '/admin/library-items', '/admin/flashcard-decks',
             '/admin/plans', '/admin/coupons', '/admin/payments', '/admin/payments/'.$payment->id.'/edit', '/admin/subscriptions', '/admin/users',
             '/admin/error-reports', '/admin/announcements', '/admin/faqs', '/admin/settings', '/admin/ai-usage-logs', '/admin/aggregate-formulas'] as $url) {
             $this->get($url)->assertOk();

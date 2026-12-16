@@ -7,8 +7,11 @@ use App\Filament\Resources\EntryTestResource\Pages\CreateEntryTest;
 use App\Filament\Resources\EntryTestResource\Pages\EditEntryTest;
 use App\Filament\Resources\EntryTestResource\Pages\ListEntryTests;
 use App\Models\EntryTest;
+use App\Models\Subject;
 use BackedEnum;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -20,6 +23,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -48,6 +52,24 @@ class EntryTestResource extends Resource
                 TextInput::make('university')->required()->columnSpan(2),
                 Textarea::make('description')->columnSpanFull(),
             ]),
+            Section::make('University page')
+                ->description('What students see when they pick this university: its official logo, the fields they can apply for (with the subjects each needs), and the admission rounds with test dates.')
+                ->columns(2)->schema([
+                    FileUpload::make('logo_path')->label('Official logo')->image()->disk('public')->directory('university-logos')
+                        ->visibility('public')->maxSize(1024)->imageEditor()->helperText('Square PNG or SVG on a transparent or white background works best.'),
+                    Repeater::make('rounds')->label('Admission rounds')->columns(2)->defaultItems(0)->reorderable()
+                        ->schema([
+                            TextInput::make('name')->required()->placeholder('Series 1')->maxLength(60),
+                            DatePicker::make('test_date')->native(false)->displayFormat('d M Y')->format('Y-m-d'),
+                        ])->itemLabel(fn (array $state) => $state['name'] ?? null),
+                    Repeater::make('fields')->label('Fields of study')->columnSpanFull()->columns(3)->defaultItems(0)->reorderable()
+                        ->schema([
+                            TextInput::make('name')->required()->placeholder('Engineering')->maxLength(80),
+                            Select::make('subjects')->multiple()->columnSpan(2)
+                                ->options(fn () => Subject::query()->orderBy('name')->pluck('name', 'slug')->all())
+                                ->helperText('Subjects this field is tested on.'),
+                        ])->itemLabel(fn (array $state) => $state['name'] ?? null),
+                ]),
             Section::make('Pattern')->description('Keep this in sync with the official notice each admission cycle.')->columns(4)->schema([
                 TextInput::make('total_mcqs')->numeric()->required(),
                 TextInput::make('duration_minutes')->numeric()->required()->suffix('min'),
@@ -78,6 +100,7 @@ class EntryTestResource extends Resource
     {
         return $table
             ->columns([
+                ImageColumn::make('logo_path')->disk('public')->label('Logo')->square()->size(36),
                 TextColumn::make('short_name')->searchable()->sortable()->weight('bold'),
                 TextColumn::make('university')->limit(40),
                 TextColumn::make('total_mcqs')->label('MCQs'),
