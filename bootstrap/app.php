@@ -1,6 +1,7 @@
 <?php
 
 use App\Exceptions\ApiException;
+use App\Http\Middleware\RunPendingMigrations;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
@@ -21,7 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Create tables on the first request after a deploy (Wasmer runs no migrate step).
-        $middleware->prepend(\App\Http\Middleware\RunPendingMigrations::class);
+        $middleware->prepend(RunPendingMigrations::class);
         $middleware->statefulApi(); // Sanctum SPA cookie auth for the Next.js frontend
         $middleware->throttleApi('api');
         $middleware->trustProxies(at: '*');

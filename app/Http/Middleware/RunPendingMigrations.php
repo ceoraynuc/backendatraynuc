@@ -47,7 +47,7 @@ class RunPendingMigrations
                 return;
             }
 
-            $this->withLock(function () use ($marker) {
+            $this->withLock(function () {
                 // Another request may have finished while we waited for the lock.
                 if (! $this->hasPending()) {
                     return;
