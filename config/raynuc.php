@@ -3,6 +3,12 @@
 return [
 
     /*
+    | Run pending migrations on the first request after a deploy, for hosts
+    | with no migrate step (Wasmer Edge). See App\Http\Middleware\RunPendingMigrations.
+    */
+    'auto_migrate' => (bool) env('AUTO_MIGRATE', true),
+
+    /*
     | Frontend origins allowed by CORS and used in emailed links.
     */
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
