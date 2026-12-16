@@ -97,7 +97,7 @@ class QuestionResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('id')->sortable(),
-                TextColumn::make('stem')->limit(70)->searchable()->wrap(),
+                TextColumn::make('stem')->limit(90)->searchable()->wrap()->width('32rem'),
                 TextColumn::make('subject.name')->badge()->sortable(),
                 TextColumn::make('topic.name')->toggleable(),
                 TextColumn::make('difficulty')->badge()->color(fn ($state) => match ($state) {
@@ -105,11 +105,12 @@ class QuestionResource extends Resource
                 }),
                 TextColumn::make('correct_option')->label('Key'),
                 TextColumn::make('status')->badge()->color(fn ($state) => $state === 'published' ? 'success' : 'gray'),
-                IconColumn::make('is_sample')->boolean()->label('Sample'),
+                IconColumn::make('is_sample')->boolean()->label('Sample')->toggleable(isToggledHiddenByDefault: true),
                 IconColumn::make('has_explanation')->label('Explained')->boolean()
                     ->state(fn (Question $r) => trim((string) $r->explanation) !== ''),
                 TextColumn::make('accuracy')->label('Students correct')
-                    ->state(fn (Question $r) => $r->times_answered ? round(100 * $r->times_correct / $r->times_answered).'% of '.$r->times_answered : '—'),
+                    ->state(fn (Question $r) => $r->times_answered ? round(100 * $r->times_correct / $r->times_answered).'% of '.$r->times_answered : '—')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('error_reports_count')->counts(['errorReports' => fn ($q) => $q->where('status', 'open')])->label('Open reports')->toggleable(),
             ])
             ->defaultSort('id', 'desc')
