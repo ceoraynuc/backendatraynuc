@@ -14,6 +14,9 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class PlatformStats extends StatsOverviewWidget
 {
+    /** No automatic refresh: the numbers update when the page is opened. */
+    protected ?string $pollingInterval = null;
+
     protected static ?int $sort = 1;
 
     protected function getStats(): array
